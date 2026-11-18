@@ -28,7 +28,7 @@
 
 ## 🧣 Bookshelf Spline Module
 
-Create smooth curves from control points, with Bézier, Catmull-Rom, B-Spline, and Hermite interpolation.
+Create smooth curves from control points, with Bézier, B-spline, Catmull-Rom, Hermite and linear interpolation.
 
 > *"Do not go where the path may lead, go instead where there is no path and leave a trail."*
 >
