@@ -1,9 +1,8 @@
 import os
 
 from docutils import nodes
-from docutils.statemachine import StringList
 
-from mcbookshelf import workspace
+from mcbookshelf import constants, workspace
 from mcbookshelf.meta import Feature
 from sphinx import addnodes
 from sphinx.util.docutils import SphinxDirective
@@ -11,6 +10,7 @@ from sphinx.util.docutils import SphinxDirective
 from . import markdown
 
 FORMS = ("storage", "macro")
+HINT = "Drag to turn, right-drag to move, click then scroll to zoom, double-click to reset"
 
 
 def released_build() -> bool:
@@ -79,11 +79,24 @@ class FeatureDirective(SphinxDirective):
         if switch:
             signature += nodes.raw("", self.switch(form), format="html")
         content = addnodes.desc_content()
-        content += self.parse(markdown.render(feature, macro=macro))
-        content += self.extra()
+        content += self.parse_text_to_nodes(markdown.render(feature, macro=macro))
+        if feature.resource == "structure":
+            content += self.viewer(feature)
+        content += self.parse_content_to_nodes()
         desc += signature
         desc += content
         return desc
+
+    @staticmethod
+    def viewer(feature: Feature) -> nodes.Node:
+        """A 3D view of a structure, drawn by `structure.js` from its file in the static files."""
+        html = (
+            f'<div class="bs-structure" data-structure="{feature.module}/{feature.name}"'
+            f' data-version="{constants.GAME_VERSION}">'
+            f'<canvas tabindex="0" aria-label="{HINT}" title="{HINT}"></canvas>'
+            "</div>"
+        )
+        return nodes.raw("", html, format="html")
 
     @staticmethod
     def switch(selected: str) -> str:
@@ -94,18 +107,3 @@ class FeatureDirective(SphinxDirective):
             for form in FORMS
         )
         return f'<span class="bs-switch" role="group">{buttons}</span>'
-
-    def parse(self, text: str) -> list[nodes.Node]:
-        source = self.get_source_info()[0] or ""
-        lines = text.split("\n")
-        body = StringList(lines, items=[(source, i) for i in range(len(lines))])
-        container = nodes.container()
-        self.state.nested_parse(body, self.content_offset, container)
-        return list(container.children)
-
-    def extra(self) -> list[nodes.Node]:
-        if not self.content:
-            return []
-        container = nodes.container()
-        self.state.nested_parse(self.content, self.content_offset, container)
-        return list(container.children)

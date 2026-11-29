@@ -69,6 +69,10 @@ function #bs.schedule:clear
 
 ### Schedule
 
+```{tip}
+The [cooldown guide](../guides/cooldown.md) schedules a command again and again to fill the experience bar of a player.
+```
+
 :::::{tab-set}
 ::::{tab-item} Append
 

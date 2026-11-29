@@ -23,7 +23,7 @@ def cached[**P, R](
 
 
 class Workspace:
-    """The repository as read once: its modules, bundles and examples."""
+    """The repository as read once: its modules, bundles and guides."""
 
     def __init__(self) -> None:
         self.cache: dict[Hashable, Any] = {}
@@ -40,11 +40,15 @@ class Workspace:
         """Ids of the modules at 1.0.0 or above."""
         return tuple(m for m in self.modules() if self.load_module(m).released)
 
-    def examples(self) -> tuple[str, ...]:
-        """Names of the lectern examples."""
-        if not constants.EXAMPLES_DIR.is_dir():
-            return ()
-        return tuple(sorted(f.stem for f in constants.EXAMPLES_DIR.glob("*.md")))
+    def unported(self) -> tuple[str, ...]:
+        """Ids of the modules not ported yet: a folder with no metadata."""
+        folders = (d.name for d in constants.MODULES_DIR.glob("bs.*") if d.is_dir())
+        return tuple(sorted(name for name in folders if name not in self._modules()))
+
+    def guides(self) -> tuple[str, ...]:
+        """Names of the guides: the Lectern documents of the docs, but for their index."""
+        files = constants.GUIDES_DIR.glob("*.md")
+        return tuple(sorted(f.stem for f in files if f.stem != "index"))
 
     def directory(self, name: str) -> Path:
         """Locate the sources of a module or bundle by its id."""
@@ -80,8 +84,8 @@ class Workspace:
         bundle = self.load_bundle(name)
         selected = select(bundle, (self.load_module(m) for m in self.modules()))
         if not selected:
-            where = meta.diagnostics.locate(self.file(name), None)
-            raise ValueError(f"{where}: no module carries the tags {', '.join(bundle.tags)}")
+            location = meta.diagnostics.locate(self.file(name), None)
+            raise ValueError(f"{location}: no module carries the tags {', '.join(bundle.tags)}")
         return tuple(m.id for m in selected)
 
     @cached

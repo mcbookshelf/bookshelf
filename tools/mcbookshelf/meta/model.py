@@ -57,10 +57,6 @@ class Bundle:
     tags: tuple[str, ...]
 
     @property
-    def short(self) -> str:
-        return self.id[4:]
-
-    @property
     def suite(self) -> bool:
         return "*" in self.tags
 
@@ -131,7 +127,6 @@ class Feature:
     authors: tuple[str, ...]
     contributors: tuple[str, ...]
     created: Stamp
-    updated: Stamp
     slots: tuple[Slot, ...]
     line: int
     deprecated: bool = False

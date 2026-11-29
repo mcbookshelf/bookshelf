@@ -45,12 +45,6 @@ def tags(value: str) -> tuple[str, ...]:
     return found
 
 
-def boolean(value: str) -> bool:
-    if value not in ("true", "false"):
-        raise ValueError(f"'{value}' is not 'true' or 'false'")
-    return value == "true"
-
-
 def stamp(value: str) -> tuple[str, str]:
     """A date and the Minecraft version of that day, as in `2022/04/14 1.18.2`."""
     match = STAMP.match(value)
@@ -64,30 +58,28 @@ def stamp(value: str) -> tuple[str, str]:
     return match[1], match[2]
 
 
-BUNDLE_PROPERTIES = {
+PACK_PROPERTIES = {
     "name": Field(str, required=True),
     "slug": Field(slug, required=True),
     "version": Field(version, required=True),
-    "tags": Field(tags, required=True, default=()),
     "documentation": Field(str),
 }
 
+BUNDLE_PROPERTIES = {
+    **PACK_PROPERTIES,
+    "tags": Field(tags, required=True, default=()),
+}
+
 MODULE_PROPERTIES = {
-    "name": Field(str, required=True),
-    "slug": Field(slug, required=True),
-    "version": Field(version, required=True),
-    "documentation": Field(str),
+    **PACK_PROPERTIES,
     "tags": Field(tags, default=()),
     "weak_dependencies": Field(names, default=()),
 }
 
-FEATURE_PROPERTIES = {
+FEATURE_METADATA = {
     "authors": Field(names, required=True, default=()),
-    "created": Field(stamp, required=True, default=("", "")),
-    "updated": Field(stamp, required=True, default=("", "")),
+    "since": Field(stamp, required=True, default=("", "")),
     "contributors": Field(names, default=()),
-    "deprecated": Field(boolean, default=False),
-    "experimental": Field(boolean, default=False),
 }
 
 
@@ -123,6 +115,8 @@ CONTEXTS = frozenset({Kind.EXECUTOR, Kind.POSITION, Kind.ROTATION, Kind.DIMENSIO
 INPUTS = frozenset({Kind.STATE, Kind.ARGUMENTS, Kind.MACRO, Kind.STORAGE})
 OUTPUTS = frozenset({Kind.STATE, Kind.SUCCESS, Kind.RESULT, Kind.STORAGE})
 
+READS = frozenset({Kind.STATE, Kind.STORAGE})
+
 CONTEXT_ONLY = frozenset({
     PrimitiveKind.ENTITY,
     PrimitiveKind.PLAYER,
@@ -148,6 +142,7 @@ CONTEXT_TYPES = {
 REGISTRIES = {
     "block_tag": Registry("tags/block"),
     "entity_type_tag": Registry("tags/entity_type"),
+    "structure": Registry("structure"),
     "function": Registry(
         "tags/function",
         contexts=CONTEXTS,
@@ -158,20 +153,20 @@ REGISTRIES = {
     "predicate": Registry(
         "predicate",
         contexts=CONTEXTS,
-        inputs=frozenset({Kind.STATE, Kind.STORAGE}),
+        inputs=READS,
         outputs=frozenset({Kind.SUCCESS}),
         requires=Kind.SUCCESS,
     ),
     "loot_table": Registry(
         "loot_table",
         contexts=CONTEXTS,
-        inputs=frozenset({Kind.STATE, Kind.STORAGE}),
+        inputs=READS,
         outputs=frozenset({Kind.STATE}),
     ),
     "context_int_provider": Registry(
         "context_int_provider",
         contexts=CONTEXTS,
-        inputs=frozenset({Kind.STATE, Kind.STORAGE}),
+        inputs=READS,
         outputs=frozenset({Kind.RESULT}),
         requires=Kind.RESULT,
         result=PrimitiveKind.INT,
@@ -179,7 +174,7 @@ REGISTRIES = {
     "context_float_provider": Registry(
         "context_float_provider",
         contexts=CONTEXTS,
-        inputs=frozenset({Kind.STATE, Kind.STORAGE}),
+        inputs=READS,
         outputs=frozenset({Kind.RESULT}),
         requires=Kind.RESULT,
         result=PrimitiveKind.FLOAT,
