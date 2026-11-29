@@ -76,16 +76,16 @@ def bundle_config(name: str, options: Build, *, output: Path | None = None) -> P
     )
 
 
-def example_config(name: str, options: Build, *, output: Path | None = None) -> ProjectConfig:
+def guide_config(name: str, options: Build, *, output: Path | None = None) -> ProjectConfig:
+    """A guide as a pack: its Lectern document, and the Bookshelf features it references."""
     return _config(
         name,
-        pack=f"example-{name}",
-        directory=constants.EXAMPLES_DIR,
+        pack=f"guide-{name}",
+        directory=constants.GUIDES_DIR,
         version=release.version(workspace.current()),
         build=options,
         output=output,
-        pipeline=("lectern",),
-        require=("lectern.contrib.require",),
+        pipeline=("lectern", f"{PLUGINS}.update_mcmeta", f"{PLUGINS}.include_modules"),
         meta={"lectern": {"load": f"{name}.md"}},
     )
 

@@ -10,8 +10,8 @@ BUNDLE_FILE = "bundle.bs"
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 MODULES_DIR = ROOT_DIR / "modules"
-EXAMPLES_DIR = ROOT_DIR / "examples"
 DOCS_DIR = ROOT_DIR / "docs"
+GUIDES_DIR = DOCS_DIR / "guides"
 BUILD_DIR = ROOT_DIR / "build"
 STUB_DIR = ROOT_DIR / "stub"
 FINGERPRINT_FILE = "fingerprint"

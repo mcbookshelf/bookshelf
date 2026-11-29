@@ -112,7 +112,8 @@ def weighted_choice(module: str) -> Generated:
     for b in range(len(blocks)):
         starts = range(b * block, (b + 1) * block, group)
         yield f"{folder}/{b}", max_(*map(later_group if b else first_group, starts))
-    yield f"{folder}/index", min_(reached(0, len(blocks)) % size, length - 1)
+    yield f"{folder}/key", reached(0, len(blocks))
+    yield f"{folder}/index", min_(score("bs.ctx", "#k") % size, length - 1)
 
 
 def grid_position(folder: str, source: str) -> Generated:

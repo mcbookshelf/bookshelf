@@ -1,6 +1,5 @@
 from collections.abc import Iterable, Iterator
 from pathlib import Path
-from time import strftime
 
 import click
 import watchfiles
@@ -19,7 +18,7 @@ STUB = Build(stub=True)
 @click.command()
 @click.argument("names", default=lambda: workspace.current().modules(), nargs=-1)
 def build(names: tuple[str, ...]) -> None:
-    """Build modules, bundles, or examples."""
+    """Build modules, bundles, or guides."""
     ui.heading("🔨 BUILDING…")
     ui.summary(run(names, LINKED, constants.BUILD_DIR))
 
@@ -27,13 +26,13 @@ def build(names: tuple[str, ...]) -> None:
 @click.command()
 @click.argument("names", default=lambda: workspace.current().modules(), nargs=-1)
 def watch(names: tuple[str, ...]) -> None:
-    """Build, then rebuild what changed when a module or example changes, reloading the world."""
+    """Build, then rebuild what changed when a module or guide changes, reloading the world."""
     ui.heading("👀 WATCHING…")
     try:
         with livereload() as reload:
             run(names, LINKED, constants.BUILD_DIR)
             reload()
-            for _ in changes(constants.MODULES_DIR, constants.EXAMPLES_DIR):
+            for _ in changes(constants.MODULES_DIR, constants.GUIDES_DIR):
                 run([name for name in names if is_stale(name, LINKED)], LINKED, constants.BUILD_DIR)
                 reload()
     except KeyboardInterrupt:
@@ -62,10 +61,8 @@ def stub(names: tuple[str, ...], *, watch: bool) -> None:
 
 
 def changes(*directories: Path) -> Iterator[None]:
-    """Wait for each change of the directories, tell its files and read the workspace again."""
-    for batch in watchfiles.watch(*directories):
-        files = ", ".join(sorted({Path(f).name for _, f in batch}))
-        ui.dim(f"{strftime('%H:%M:%S')} changed: {files}")
+    """Wait for each change of the directories and read the workspace again."""
+    for _ in watchfiles.watch(*directories):
         workspace.current.cache_clear()
         yield
 

@@ -500,7 +500,7 @@ Bookshelf providers give one box. Your own providers may give several.
 ```{admonition} Flags
 :class: note
 
-A flag is a number that tells what a box is, as for [block providers](#block-providers). Bookshelf providers use `1` for every box. Your own providers can use any convention, to tell the head of an entity from its body for example.
+A flag is a number that tells what a box is, as for [block providers](#block-providers). Bookshelf providers use `1` for every box. Your own providers can use any convention, to tell the head of an entity from its body for example, as the [headshot guide](../guides/headshot.md) does.
 ```
 
 ```{admonition} Limit of 8 boxes
@@ -512,7 +512,7 @@ Only the first 8 boxes of an entity are read. Bookshelf providers stay well unde
 ```{admonition} Boxes outside the entity
 :class: warning
 
-Bookshelf expects the boxes of a provider to stay inside the entity's own hitbox, so it can find the entity cheaply. An entity whose boxes go beyond it, or that has no hitbox of its own, such as a display entity, must be tagged `bs.hitbox.unbounded`. Otherwise it can be missed.
+Bookshelf expects the boxes of a provider to stay inside the entity's own hitbox, so it can find the entity cheaply. An entity whose boxes go beyond it, or that has no hitbox of its own, such as a display entity, must be tagged `bs.hitbox.unbounded`. Otherwise it can be missed. The [target guide](../guides/target.md) gives a box to a display entity.
 ```
 
 Bookshelf has the following entity providers:

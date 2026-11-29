@@ -827,6 +827,12 @@ function #bs.generation:on_cuboid/xyz
 ::::
 :::::
 
+```{admonition} Noise at each position
+:class: tip
+
+The indexes can be the coordinates of a noise of [bs.random](random.md): see the [terrain guide](../guides/terrain.md).
+```
+
 ---
 
 ```{include} ../_templates/comments.md

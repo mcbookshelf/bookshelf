@@ -72,7 +72,7 @@ Want to help? See the [contribution](https://docs.mcbookshelf.dev/en/latest/cont
 
 quickstart
 modules/index
-examples/index
+guides/index
 contribute/index
 changelog/index
 related

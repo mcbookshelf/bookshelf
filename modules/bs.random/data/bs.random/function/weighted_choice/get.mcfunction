@@ -13,4 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
+$execute unless data storage bs.random:weighted_choice in.options[$(i)] run return fail
 $data modify storage bs.random:weighted_choice out set from storage bs.random:weighted_choice in.options[$(i)]
+return run data get storage bs.random: i

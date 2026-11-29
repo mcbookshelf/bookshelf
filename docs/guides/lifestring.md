@@ -22,7 +22,6 @@ Before we begin, make sure you have:
 - Minecraft Java Edition
 - A basic understanding of Minecraft datapacks, including functions, tags, and scoreboards
 - The Bookshelf `bs.health` module installed (see [Quickstart](https://docs.mcbookshelf.dev/en/latest/quickstart.html) for instructions)
-  - `@require bookshelf.module.health`
 
 ---
 
@@ -114,13 +113,14 @@ schedule function lifestring:tick 1t
 
 `@function lifestring:check`
 ```mcfunction
-execute store result score #this lifestring.health run function #bs.health:get_health {scale:1000}
+function #bs.health:get_health
+execute store result score #this lifestring.health run data get storage bs.health:get_health out 1000
 scoreboard players operation #this lifestring.health -= @s lifestring.health
 execute unless score #this lifestring.health matches 0 if score @s lifestring.health matches 0.. run function lifestring:change
 scoreboard players operation @s lifestring.health += #this lifestring.health
 ```
 
-> We get the current health (with a scaling of 1000, which we'll use for health in this system), then subtract the previous health to obtain the difference in *`#this`*. If the score is not 0 then the health changed and we run the change function. The second if check is here to ensure the player has a *`lifestring.health`* score. Then we add this change to the player's health score.
+> Bookshelf writes the current health to the `bs.health:get_health` storage. We read it with a scale of 1000 (which we'll use for health in this system), then subtract the previous health to obtain the difference in *`#this`*. If the score is not 0 then the health changed and we run the change function. The second if check is here to ensure the player has a *`lifestring.health`* score. Then we add this change to the player's health score.
 
 **➔ create the `change` function**
 
@@ -144,26 +144,16 @@ Now that we know when a player's health changes, we need to find all other playe
 `@predicate lifestring:is_linked`
 ```json
 {
-  "condition": "minecraft:entity_scores",
+  "type": "minecraft:entity_scores",
   "entity": "this",
   "scores": {
     "lifestring.link": {
-      "min": {
-        "type": "minecraft:score",
-        "target": {
-          "type": "minecraft:fixed",
-          "name": "#this"
-        },
-        "score": "lifestring.link"
+      "type": "minecraft:score",
+      "target": {
+        "type": "minecraft:fixed",
+        "name": "#this"
       },
-      "max": {
-        "type": "minecraft:score",
-        "target": {
-          "type": "minecraft:fixed",
-          "name": "#this"
-        },
-        "score": "lifestring.link"
-      }
+      "score": "lifestring.link"
     }
   }
 }
@@ -196,7 +186,7 @@ scoreboard players operation #this lifestring.link >< @s lifestring.link
 
 ### 5. Update Players Health
 
-Now we'll apply the health change to all the linked players. We'll do this by using the health difference stored in *`#this`* and applying it using Bookshelf's `#bs.health:add_health` function in a new `lifestring:update` function.
+Now we'll apply the health change to all the linked players. We'll do this by writing the health difference stored in *`#this`* to the input of Bookshelf's `#bs.health:add_health` function, the `bs.health:add_health` storage, and calling it in a new `lifestring:update` function.
 
 ---
 
@@ -204,7 +194,7 @@ Now we'll apply the health change to all the linked players. We'll do this by us
 
 `@function lifestring:change`
 ```mcfunction
-execute store result storage lifestring:update points double 0.001 run scoreboard players get #this lifestring.health
+execute store result storage bs.health:add_health in.points float 0.001 run scoreboard players get #this lifestring.health
 
 scoreboard players operation #this lifestring.link >< @s lifestring.link
 execute as @a[predicate=lifestring:is_linked] run function lifestring:update
@@ -215,7 +205,7 @@ scoreboard players operation #this lifestring.link >< @s lifestring.link
 
 `@function lifestring:update`
 ```mcfunction
-function #bs.health:add_health with storage lifestring:update
+function #bs.health:add_health
 scoreboard players operation @s lifestring.health += #this lifestring.health
 ```
 
@@ -225,7 +215,7 @@ However, there’s a potential issue with this approach. The `#bs.health:add_hea
 
 `@function lifestring:update`
 ```mcfunction
-function #bs.health:add_health with storage lifestring:update
+function #bs.health:add_health
 scoreboard players operation @s lifestring.health += #this lifestring.health
 execute store result score #max lifestring.health run attribute @s minecraft:max_health get 1000
 scoreboard players operation @s lifestring.health < #max lifestring.health
@@ -244,3 +234,8 @@ The system is a great example of how Bookshelf simplifies tasks that might other
 3. **Player Login:** What happens when a linked player leaves the game and comes back? Should their health be saved and synced with the group?
 
 Try experimenting with these ideas to make the lifestring system work the way you want it to!
+
+---
+
+```{include} ../_templates/comments.md
+```

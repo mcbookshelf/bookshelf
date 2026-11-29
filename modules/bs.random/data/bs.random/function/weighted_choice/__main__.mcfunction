@@ -14,6 +14,9 @@
 # ------------------------------------------------------------------------------------------------------------
 
 execute store result score #n bs.ctx run data get storage bs.random:weighted_choice in.weights
+execute unless score #n bs.ctx matches 1.. run return fail
+# the best key stays under 256 when no weight is above 0
+execute store result score #k bs.ctx run compute default integer bs.random:_weighted_choice/key
+execute if score #k bs.ctx matches ..255 run return fail
 execute store result storage bs.random: i int 1 run compute default integer bs.random:_weighted_choice/index
-function bs.random:weighted_choice/get with storage bs.random:
-return run data get storage bs.random: i
+return run function bs.random:weighted_choice/get with storage bs.random:

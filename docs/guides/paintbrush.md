@@ -21,8 +21,6 @@ Before we start, make sure you have:
 - Minecraft Java Edition
 - A basic understanding of Minecraft datapacks, including functions, tags, and scoreboards
 - Bookshelf `bs.block` and `bs.view` modules installed (see [Quickstart](https://docs.mcbookshelf.dev/en/latest/quickstart.html) for instructions)
-  - `@require bookshelf.module.block`
-  - `@require bookshelf.module.view`
 
 ---
 
@@ -309,3 +307,8 @@ Congratulations! You've successfully created a functional paintbrush using Books
 - Use Bookshelf's block module for block manipulation
 
 The paintbrush is not only a useful tool but also a great example of how Bookshelf simplifies complex datapack development. Feel free to experiment with the code and add your own features to make it even more powerful!
+
+---
+
+```{include} ../_templates/comments.md
+```

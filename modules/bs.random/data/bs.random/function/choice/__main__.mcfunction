@@ -14,6 +14,7 @@
 # ------------------------------------------------------------------------------------------------------------
 
 execute store result score #n bs.ctx run data get storage bs.random:choice in.options
+execute unless score #n bs.ctx matches 1.. run return fail
 execute store result storage bs.random: i int 1 run compute default integer {type:"uniform",min:0,max:{type:"sub",left:{type:"score",score:"bs.ctx",target:{type:"fixed",name:"#n"}},right:1}}
 function bs.random:choice/get with storage bs.random:
 return run data get storage bs.random: i

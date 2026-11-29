@@ -30,7 +30,7 @@ The `modules` folder contains the source files of every module. These commands b
 *   - `uv run watch`
     - Build all modules, then build them again each time a file changes
 *   - `uv run <build|watch> <name1> ...`
-    - Build or watch only the modules, bundles, or examples you name
+    - Build or watch only the modules, bundles, or guides you name
 :::
 
 ```{admonition} Watch one module

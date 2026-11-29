@@ -9,6 +9,7 @@
 - ⚠️ `#bs.random:fractal_noise/2d` takes at most 16 octaves, a `persistence` and a `lacunarity` as floats instead of values scaled by 1000 ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
 - ⚠️ Removed `#bs.random:white_noise_mat_1d`, `#bs.random:white_noise_mat_2d`, `#bs.random:simplex_noise_mat_2d` and `#bs.random:fractal_noise_mat_2d`: call the noise from a loop of your own, or use `uniform` for white noise ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
 - ⚠️ `#bs.random:weighted_choice` takes at most 256 values ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
+- ♻️ `#bs.random:choice` and `#bs.random:weighted_choice` fail when there is nothing to choose: an empty list, no weight above 0, or a weight with no value ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
 - ✨ `bs.random:binomial` takes any number of trials, no longer limited to 1000 ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
 - ✨ `bs.random:geometric` counts up to 65536 trials instead of 1000 ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
 - ✨ `bs.random:uniform` is also a float provider: compute it with `compute default float bs.random:uniform` to get fractions ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))

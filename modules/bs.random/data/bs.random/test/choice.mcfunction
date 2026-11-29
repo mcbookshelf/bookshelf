@@ -32,3 +32,7 @@ execute store result score #2 bs.ctx run function #bs.random:choice
 execute store result score #3 bs.ctx run function #bs.random:choice
 execute store result score #4 bs.ctx run function #bs.random:choice
 execute if score #0 bs.ctx = #1 bs.ctx if score #1 bs.ctx = #2 bs.ctx if score #2 bs.ctx = #3 bs.ctx if score #3 bs.ctx = #4 bs.ctx run fail "choice should not always choose the same index"
+
+# An empty list has nothing to choose from
+execute store success score #s bs.ctx run function #bs.random:choice.in {options:[]}
+assert score #s bs.ctx matches 0

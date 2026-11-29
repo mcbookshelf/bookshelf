@@ -53,7 +53,7 @@ def watch(output_dir: str, builder: str, lang: str, host: str, port: int, *, bro
 
     ws = workspace.current()
     metadata = [ws.file(name) for name in (*ws.modules(), *ws.bundles())]
-    watched = [constants.DOCS_DIR, constants.EXAMPLES_DIR, *metadata]
+    watched = [constants.DOCS_DIR, *metadata]
     worker = livereload.Worker(constants.DOCS_DIR / output_dir, builder, lang)
     url = f"http://{host}:{port}"
 

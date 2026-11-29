@@ -25,7 +25,7 @@ def save(ctx: Context) -> None:
         for path, file in ctx.data.list_files()
         if path.startswith(f"data/{module.id}/") and path not in sources
     }
-    files[f"mcdoc/{module.short}.mcdoc"] = render_module(module)
+    files[f"mcdoc/{module.short}.mcdoc"] = render_module(module, strict=False)
     pack = {**ctx.data.mcmeta.data["pack"], "description": "Files the Bookshelf modules generate."}
     files["pack.mcmeta"] = orjson.dumps({"pack": pack})
     files[f"data/{module.id}/{constants.FINGERPRINT_FILE}"] = ctx.meta["fingerprint"]

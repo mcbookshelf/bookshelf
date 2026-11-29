@@ -267,3 +267,18 @@ execute store result score #i bs.ctx run function #bs.random:weighted_choice
 execute store result score #v bs.ctx run data get storage bs.random:weighted_choice out
 assert score #i bs.ctx = #v bs.ctx
 assert score #i bs.ctx matches 0..249
+
+# Nothing is chosen when no weight is above 0
+execute store success score #s bs.ctx run function #bs.random:weighted_choice.in {options:[10,11,12],weights:[0,0,0]}
+assert score #s bs.ctx matches 0
+execute store success score #s bs.ctx run function #bs.random:weighted_choice.in {options:[],weights:[]}
+assert score #s bs.ctx matches 0
+
+# Nothing is chosen when the weight picked has no value
+execute store success score #s bs.ctx run function #bs.random:weighted_choice.in {options:[10],weights:[0,5]}
+assert score #s bs.ctx matches 0
+
+# The first value can be chosen: an index of 0 is still a success
+execute store success score #s bs.ctx run function #bs.random:weighted_choice.in {options:[10,11],weights:[5,0]}
+assert score #s bs.ctx matches 1
+assert data storage bs.random:weighted_choice {out:10}

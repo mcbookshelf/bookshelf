@@ -26,7 +26,9 @@ The command shows each issue with its file and line. Most messages tell you how 
 *   - **Changelog**
     - The [changelog](project:changelog.md) has an `Unreleased` section. It has a line for each change since the last release
 *   - **Documentation**
-    - The module has a documentation page. Each feature has its [feature directive](#contribute-feature-directive)
+    - The module has a documentation page. Each feature has its [feature directive](#contribute-feature-directive). Each Bookshelf ID on the page belongs to a known feature
+*   - **Guides**
+    - Each [guide](project:documentation.md) builds, and each Bookshelf ID in it belongs to a known feature
 :::
 
 ---

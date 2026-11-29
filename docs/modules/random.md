@@ -229,6 +229,8 @@ data get storage bs.random:fractal_noise out
 :class: tip
 
 Call the function once per cell, from a loop of your own. Each call is cheap, so a whole area can be filled in a single tick.
+
+To run it over a region with [bs.generation](generation.md), see the [terrain guide](../guides/terrain.md).
 ```
 
 ---

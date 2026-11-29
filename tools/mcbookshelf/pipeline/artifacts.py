@@ -134,9 +134,16 @@ def _module(ws: Workspace, analysis: Ownership, ctx: Context) -> ModuleEntry:
         **_pack(ws, module, ctx),
         dependencies=_ids(analysis.dependencies(analysis.shared)),
         weak_dependencies=list(module.weak_dependencies),
-        files=analysis.files.get(analysis.shared, []),
+        files=[*analysis.files.get(analysis.shared, []), *_loader(ws, ctx)],
         features=[_feature(ws, analysis, f) for f in _shipped(module, ctx)],
     )
+
+
+def _loader(ws: Workspace, ctx: Context) -> list[str]:
+    """The data of a pack outside its modules: without it, an imported module never loads."""
+    modules = tuple(f"data/{name}/" for name in ws.modules())
+    paths = (path for path, _ in ctx.data.list_files() if path.startswith("data/"))
+    return sorted(path for path in paths if not path.startswith(modules))
 
 
 def _feature(ws: Workspace, analysis: Ownership, feature: Feature) -> FeatureEntry:
