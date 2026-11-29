@@ -8,6 +8,7 @@
 - ⚠️ `spacing` is removed: positions are next to each other. A negative number in `size` goes the other way on its axis ([#602](https://github.com/mcbookshelf/bookshelf/pull/602))
 - ⚠️ `limit` is renamed to `batch` ([#602](https://github.com/mcbookshelf/bookshelf/pull/602))
 - ⚠️ The indexes of a position are the `bs.generation:i`, `bs.generation:j` and `bs.generation:k` integer providers, instead of scores ([#602](https://github.com/mcbookshelf/bookshelf/pull/602))
+- ⚠️ The `fractal_noise_2d` and `simplex_noise_2d` callbacks are removed: a command reads the noise of `bs.random` from the indexes of its position, as the documentation shows ([#612](https://github.com/mcbookshelf/bookshelf/pull/612))
 - ✨ A command can start another generation without breaking the one that runs it: it starts at the next tick ([#602](https://github.com/mcbookshelf/bookshelf/pull/602))
 - ✨ Added `#bs.generation:on_cuboid_outline/*` and `#bs.generation:on_rectangle_outline/*` to run a command only on the outside of a cuboid, or on the edge of a rectangle ([#602](https://github.com/mcbookshelf/bookshelf/pull/602))
 - ✨ Added `#bs.generation:on_ellipsoid/*` and `#bs.generation:on_ellipse/*` to run a command inside an ellipsoid or an ellipse, such as a sphere or a disc ([#602](https://github.com/mcbookshelf/bookshelf/pull/602))

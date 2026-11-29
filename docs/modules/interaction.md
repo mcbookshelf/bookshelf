@@ -84,7 +84,7 @@ execute as @n[tag=my_pack.button] run function #bs.interaction:on_hover.in {run:
 ```mcfunction
 # Once
 summon minecraft:interaction ~ ~ ~ {Tags:["my_pack.button"],width:1f,height:1f}
-summon minecraft:block_display ~-.5 ~ ~-.5 {Tags:["my_pack.icon"],block_state:{Name:"minecraft:slime_block"}}
+summon minecraft:block_display ~-.5 ~ ~-.5 {Tags:["my_pack.icon"],block_state:{id:"minecraft:slime_block"}}
 execute as @n[tag=my_pack.button] run function #bs.interaction:on_hover_enter.in {run:"data modify entity @s Glowing set value true",executor:"@n[tag=my_pack.icon]",with:{lazy:false}}
 execute as @n[tag=my_pack.button] run function #bs.interaction:on_hover_leave.in {run:"data modify entity @s Glowing set value false",executor:"@n[tag=my_pack.icon]",with:{lazy:false}}
 
@@ -153,7 +153,7 @@ The following tags are available in this module.
 Interactions that at least one player looks at.
 
 ```{note}
-`on_hover_enter` and `on_hover_leave` run for each player. In their command, check this tag to know whether another player still looks at the interaction, such as to make a display glow only while someone looks at it.
+`on_hover_enter` and `on_hover_leave` run for each player. In their command, check this tag to know whether another player still looks at the interaction, such as to make a display glow only while someone looks at it. The [button guide](../guides/button.md) lights up a button this way.
 ```
 
 ---

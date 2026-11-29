@@ -42,6 +42,26 @@ Use the rest of the page for what the metadata can't say: ideas that several fea
 
 ---
 
+## Guides
+
+Some content does not belong to one module page. It gets a page in `docs/guides`, and a card in the index of that folder:
+
+- A **short guide** answers "how do I do this?" for one task, in a few commands, with one or more modules. Link to it from the pages of the modules it uses.
+- A **full example** is a complete datapack, explained step by step.
+
+A guide is a [Lectern](https://github.com/mcbeet/lectern) document: write `` `@function my_pack:name` `` on the line before a code block to make it a file of the pack. A block with no such line is only shown to the reader. The pack is made of the blocks that have one, so put every command it needs in a function.
+
+:::{list-table}
+*   - `uv run build <guide>`
+    - Build the pack of a guide. It imports the Bookshelf features the guide references, from the modules of the repository
+*   - `uv run check`
+    - Also check that each guide builds, and that every `bs.` reference in it names a feature that exists
+:::
+
+A guide that uses a module not yet ported is not checked.
+
+---
+
 ## Build the documentation
 
 To check your changes, build the documentation on your computer.

@@ -27,6 +27,10 @@ The following functions are available in this module.
 A ray never hits an entity tagged `bs.raycast.omit`, such as the entity that casts it: run `tag @s add bs.raycast.omit` on it once.
 ```
 
+```{tip}
+The [target](../guides/target.md) and [headshot](../guides/headshot.md) guides cast a ray from the eyes of a player, at boxes of their own.
+```
+
 *Example: check if there is a block within 10 blocks in front of you*
 
 ```mcfunction
