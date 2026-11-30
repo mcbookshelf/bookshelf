@@ -266,6 +266,11 @@ def max_(*operands: Operand) -> Expression:
     return _inputs("max", _kind_of(*operands), operands)
 
 
+def length(*operands: Operand) -> Expression:
+    """The length of the vector that has these components."""
+    return _inputs("length", "float", operands)
+
+
 def clamp(value: Operand, low: Operand, high: Operand) -> Expression:
     return min_(max_(value, low), high)
 

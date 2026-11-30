@@ -23,3 +23,13 @@ execute rotated -45 -35.265 run function #bs.position:convert/canonical_to_local
 assert score @s bs.pos.x matches -1..1
 assert score @s bs.pos.y matches -1..1
 assert score @s bs.pos.z matches 999..1001
+
+scoreboard players set @s bs.pos.x 2810
+scoreboard players set @s bs.pos.y 975
+scoreboard players set @s bs.pos.z -2270
+
+execute rotated 35 -18 run function #bs.position:convert/canonical_to_local
+
+assert score @s bs.pos.x matches 999..1001
+assert score @s bs.pos.y matches 1999..2001
+assert score @s bs.pos.z matches -3001..-2999

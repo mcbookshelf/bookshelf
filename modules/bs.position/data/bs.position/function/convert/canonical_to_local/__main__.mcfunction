@@ -16,30 +16,7 @@
 rotate B5-0-0-0-1 ~ ~
 data modify storage bs.position: rotation set from entity B5-0-0-0-1 Rotation
 
-# X' = z * sin(h) + x * cos(h)
-execute store result score #x bs.ctx run compute default float {type:"add",inputs:[\
-    {type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.z",target:"this"}},{type:"sin",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[0]"}]}}]},\
-    {type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.x",target:"this"}},{type:"cos",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[0]"}]}}]}\
-    ]}
-
-# Y' = (z * cos(h) - x * sin(h)) * sin(v) + y * cos(v)
-execute store result score #y bs.ctx run compute default float {type:"add",inputs:[\
-    {type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.y",target:"this"}},{type:"cos",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[1]"}]}}]},\
-    {type:"mul",inputs:[{type:"sin",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[1]"}]}},\
-        {type:"sub",\
-        left:{type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.z",target:"this"}},{type:"cos",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[0]"}]}}]},\
-        right:{type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.x",target:"this"}},{type:"sin",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[0]"}]}}]}\
-}]}]}
-
-# Z' = (z * cos(h) - x * sin(h)) * cos(v) - y * sin(v)
-execute store result score #z bs.ctx run compute default float {type:"sub",\
-    right:{type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.y",target:"this"}},{type:"sin",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[1]"}]}}]},\
-    left:{type:"mul",inputs:[{type:"cos",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[1]"}]}},\
-        {type:"sub",\
-        left:{type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.z",target:"this"}},{type:"cos",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[0]"}]}}]},\
-        right:{type:"mul",inputs:[{type:"from_int",input:{type:"score",score:"bs.pos.x",target:"this"}},{type:"sin",input:{type:"mul",inputs:[0.01745329252,{type:"storage",storage:"bs.position:",path:"rotation[0]"}]}}]}\
-}]}}
-
-scoreboard players operation @s bs.pos.x = #x bs.ctx
-scoreboard players operation @s bs.pos.y = #y bs.ctx
+execute store result score #z bs.ctx run compute default float bs.position:_convert/canonical_to_local/z
+execute store result score @s bs.pos.y run compute default float bs.position:_convert/canonical_to_local/y
+execute store result score @s bs.pos.x run compute default float bs.position:_convert/canonical_to_local/x
 scoreboard players operation @s bs.pos.z = #z bs.ctx

@@ -13,12 +13,10 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute store result storage bs.position: x int 1 run scoreboard players get @s bs.pos.x
-execute store result storage bs.position: y int 1 run scoreboard players get @s bs.pos.y
-execute store result storage bs.position: z int 1 run scoreboard players get @s bs.pos.z
+rotate B5-0-0-0-1 ~ ~
+data modify storage bs.position: rotation set from entity B5-0-0-0-1 Rotation
 
-execute in minecraft:overworld as B5-0-0-0-1 run function bs.position:convert/local_to_canonical/compute with storage bs.position:
-
-execute store result score @s bs.pos.x run data get storage bs.position: pos[0]
-execute store result score @s bs.pos.y run data get storage bs.position: pos[1]
-execute store result score @s bs.pos.z run data get storage bs.position: pos[2]
+execute store result score #z bs.ctx run compute default float bs.position:_convert/local_to_canonical/z
+execute store result score @s bs.pos.x run compute default float bs.position:_convert/local_to_canonical/x
+execute store result score @s bs.pos.y run compute default float bs.position:_convert/local_to_canonical/y
+scoreboard players operation @s bs.pos.z = #z bs.ctx

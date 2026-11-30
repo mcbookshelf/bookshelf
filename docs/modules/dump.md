@@ -38,7 +38,7 @@ Dump the content of given variables to the chat.
 
 ```{code-block} mcfunction
 :force:
-function #bs.position:get_pos {scale:1}
+function #bs.position:get_pos/xyz.in {scale:1}
 function #bs.dump:var {var: ["@s bs.pos.x", "@s bs.pos.y", "@s bs.pos.z"]}
 ```
 
