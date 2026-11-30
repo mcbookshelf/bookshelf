@@ -21,6 +21,4 @@
 :::{list-table} Special functions
 *   - **`*.in`**
     - The function tag that takes the inputs of a feature as macro arguments, instead of reading them from its storage.
-*   - **`*_ata`**
-    - Shortened from "as to at." These functions take two positions: one given through a positional argument (e.g., `positioned`, `at`), and the other from the executor's position.
 :::

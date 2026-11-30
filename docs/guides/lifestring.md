@@ -62,15 +62,15 @@ Adding `lifestring:load` to this tag ensures it runs automatically whenever the 
 ### 2. Link Players Together
 
 
-To make two players share health, they need the same *`lifestring.link`* score. We'll create a function called `lifestring:create_link_ata`. The "ata" part stands for "as to at", a Bookshelf convention for functions that run in the context of one entity (*`as`*) while targeting another (*`at`*). This makes it easy to link one player to another with a single command:
+To make two players share health, they need the same *`lifestring.link`* score. We'll create a function called `lifestring:create_link`. It runs as one player (*`as`*) at another (*`at`*), so a single command links one player to another:
 
 ```mcfunction
-execute as <source_players> at <target_player> run function lifestring:create_link_ata
+execute as <source_players> at <target_player> run function lifestring:create_link
 ```
 
-**➔ create the `create_link_ata` function**
+**➔ create the `create_link` function**
 
-`@function lifestring:create_link_ata`
+`@function lifestring:create_link`
 ```mcfunction
 execute as @p \
   unless score @s lifestring.link matches 1.. \

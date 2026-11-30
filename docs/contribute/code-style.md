@@ -24,9 +24,9 @@ Bookshelf follows a few conventions. They make the code easier to read and under
 
       *Example: `#x bs.ctx` or `#<module>.<my_key> bs.data`*
 *   - **Functions**
-    - Use snake_case. Add the `_ata` suffix ("as to at") to a function that needs two positions. It uses the position of the executor and the position of the execution
+    - Use snake_case
 
-      *Example: `get_distance_ata`*
+      *Example: `get_health`*
 *   - **Entity tags**
     - Use snake_case. Start with `bs.` and the module name
 

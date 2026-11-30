@@ -1,0 +1,169 @@
+> Read and write entity positions and rotations as scoreboard values.
+
+name Position
+slug bookshelf-position
+version 5.0.0
+tags runtime
+
+$pos[xyz]:
+  value: position
+  scores: `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores
+$pos[x]:
+  value: x coordinate
+  scores: `bs.pos.x` score
+$pos[y]:
+  value: y coordinate
+  scores: `bs.pos.y` score
+$pos[z]:
+  value: z coordinate
+  scores: `bs.pos.z` score
+
+$rot[hv]:
+  value: rotation
+  scores: `bs.rot.h` and `bs.rot.v` scores
+$rot[h]:
+  value: horizontal rotation
+  scores: `bs.rot.h` score
+$rot[v]:
+  value: vertical rotation
+  scores: `bs.rot.v` score
+
+
+feature function add_pos/$pos > Add the $pos.scores of entities to their $pos.value.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2024/01/22 1.20.4
+  @executor: entity[] > entities to move
+  input arguments
+    scale: number > factor applied to the scores: with `0.001`, a score of 1500 adds 1.5 blocks
+  input state > the $pos.scores of each entity
+  output state > each entity is teleported
+
+feature function add_rot/$rot > Add the $rot.scores of entities to their $rot.value.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2024/01/22 1.20.4
+  @executor: entity[] > entities to rotate
+  input arguments
+    scale: number > factor applied to the scores: with `0.001`, a score of 1500 adds 1.5 degrees
+  input state > the $rot.scores of each entity
+  output state > each entity is rotated
+
+feature function add_pos_and_rot > Add the position and rotation scores of entities to their position and rotation, in one teleport.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2024/01/22 1.20.4
+  @executor: entity[] > entities to move and rotate
+  input arguments
+    scale: number > factor applied to the scores: with `0.001`, a score of 1500 adds 1.5 blocks or degrees
+  input state > the `bs.pos.x`, `bs.pos.y`, `bs.pos.z`, `bs.rot.h` and `bs.rot.v` scores of each entity
+  output state > each entity is teleported and rotated
+
+feature function convert/canonical_to_local > Convert a position held in scores from the world axes to the local axes of a rotation: left, up and forward.
+  authors Aksiome
+  contributors RacoonJohn
+  since 2023/10/20 1.20.2
+  @executor: entity > entity that holds the scores
+  @rotation > rotation that gives the local axes
+  input state > the `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores of the entity, along the world axes
+  output state > the same scores, along the local axes: left, up and forward
+
+feature function convert/local_to_canonical > Convert a position held in scores from the local axes of a rotation to the world axes.
+  authors Aksiome
+  contributors RacoonJohn
+  since 2023/12/25 1.20.4
+  @executor: entity > entity that holds the scores
+  @rotation > rotation that gives the local axes
+  input state > the `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores of the entity, along the local axes: left, up and forward
+  output state > the same scores, along the world axes
+
+feature function get_pos/$pos > Store the $pos.value of the execution in the $pos.scores of an entity.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2017/05/14 1.12
+  @executor: entity > entity that receives the scores
+  @position > position to read
+  input arguments
+    scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
+  output state > the $pos.scores of the entity
+
+feature function get_rot/$rot > Store the $rot.value of the execution in the $rot.scores of an entity.
+  authors Aksiome, Leirof, theogiraudet
+  contributors RacoonJohn
+  since 2017/05/14 1.12
+  @executor: entity > entity that receives the scores
+  @rotation > rotation to read
+  input arguments
+    scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
+  output state > the $rot.scores of the entity
+
+feature function get_pos_and_rot > Store the position and the rotation of the execution in the scores of an entity.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2023/09/09 1.20.1
+  @executor: entity > entity that receives the scores
+  @position > position to read
+  @rotation > rotation to read
+  input arguments
+    scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
+  output state > the `bs.pos.x`, `bs.pos.y`, `bs.pos.z`, `bs.rot.h` and `bs.rot.v` scores of the entity
+
+feature function get_relative > Store the position of an entity, relative to the position of the execution, in its scores.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2019/07/14 1.14.3
+  @executor: entity > entity to locate, it receives the scores
+  @position > position the result is relative to
+  input arguments
+    scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
+  output state > the `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores of the entity
+
+feature function get_direction > Store the vector that points along the rotation of the execution in the scores of an entity.
+  authors Aksiome
+  contributors RacoonJohn
+  since 2023/10/20 1.20.2
+  @executor: entity > entity that receives the scores
+  @rotation > direction of the vector
+  input arguments
+    scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
+  output state > the `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores of the entity: a vector whose length is the scale
+
+feature function get_distance > Get the distance between an entity and the position of the execution.
+  authors Aksiome, Leirof
+  contributors RacoonJohn, Triton365
+  since 2019/07/14 1.14.3
+  @executor: entity > entity to measure from
+  @position > position to measure to
+  input arguments
+    scale: number > factor applied to the distance: with `1000`, 1.5 blocks give 1500
+  output result: int @ 0.. > distance in blocks, multiplied by the scale
+
+feature function set_pos/$pos > Set the $pos.value of entities from their $pos.scores.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2017/05/14 1.12
+  @executor: entity[] > entities to move
+  input arguments
+    scale: number > factor applied to the scores: with `0.001`, a score of 1500 is 1.5 blocks
+  input state > the $pos.scores of each entity
+  output state > each entity is teleported
+
+feature function set_rot/$rot > Set the $rot.value of entities from their $rot.scores.
+  authors Aksiome, Leirof, theogiraudet
+  contributors RacoonJohn
+  since 2017/05/14 1.12
+  @executor: entity[] > entities to rotate
+  input arguments
+    scale: number > factor applied to the scores: with `0.001`, a score of 1500 is 1.5 degrees
+  input state > the $rot.scores of each entity
+  output state > each entity is rotated
+
+feature function set_pos_and_rot > Set the position and the rotation of entities from their scores, in one teleport.
+  authors Aksiome, Leirof
+  contributors RacoonJohn
+  since 2023/09/09 1.20.1
+  @executor: entity[] > entities to move and rotate
+  input arguments
+    scale: number > factor applied to the scores: with `0.001`, a score of 1500 is 1.5 blocks or degrees
+  input state > the `bs.pos.x`, `bs.pos.y`, `bs.pos.z`, `bs.rot.h` and `bs.rot.v` scores of each entity
+  output state > each entity is teleported and rotated

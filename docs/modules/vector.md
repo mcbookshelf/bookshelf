@@ -143,7 +143,7 @@ scoreboard players set $vector.basis_rot_3d.pos.1 bs.in 5000
 scoreboard players set $vector.basis_rot_3d.pos.2 bs.in 10000
 
 # Difference between my rotation (= that of the coordinate grid ^X ^Y ^Z) and the rotation of the Minecraft blocks grid (~X ~Y ~Z)
-function #bs.position:get_rot {scale:1000}
+function #bs.position:get_rot/hv.in {scale:1000}
 scoreboard players operation $vector.basis_rot_3d.rot.0 bs.in = @s bs.rot.h
 scoreboard players operation $vector.basis_rot_3d.rot.1 bs.in = @s bs.rot.v
 
@@ -165,7 +165,7 @@ scoreboard players set $vector.basis_rot_3d.pos.1 bs.in 0
 scoreboard players set $vector.basis_rot_3d.pos.2 bs.in 1000
 
 # Get the orientation
-function #bs.position:get_rot {scale:1000}
+function #bs.position:get_rot/hv.in {scale:1000}
 scoreboard players operation $vector.basis_rot_3d.rot.0 bs.in = @s bs.rot.h
 scoreboard players operation $vector.basis_rot_3d.rot.1 bs.in = @s bs.rot.v
 
