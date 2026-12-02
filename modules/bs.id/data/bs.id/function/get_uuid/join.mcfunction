@@ -13,6 +13,4 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute store result score #size bs.cid if entity @e[scores={bs.cid=1..}]
-execute if score #size bs.cid < #counter bs.cid run scoreboard players set $id.cuid.check bs.in 0
-execute if score #size bs.cid < #counter bs.cid run function bs.id:update_cuids/loop
+$data modify storage bs.id:get_uuid out set value "$(c0)$(c1)$(c2)$(c3)-$(c4)$(c5)-$(c6)$(c7)-$(c8)$(c9)-$(c10)$(c11)$(c12)$(c13)$(c14)$(c15)"

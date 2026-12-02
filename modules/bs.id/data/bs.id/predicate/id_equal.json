@@ -1,0 +1,11 @@
+{
+  "type": "entity_scores",
+  "entity": "this",
+  "scores": {
+    "bs.id": {
+      "type": "storage",
+      "storage": "bs.id:id_equal",
+      "path": "in.id"
+    }
+  }
+}

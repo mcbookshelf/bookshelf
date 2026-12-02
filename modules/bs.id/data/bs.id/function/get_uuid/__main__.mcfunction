@@ -13,6 +13,7 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players add $id.cuid bs.in 1
-execute unless entity @n[predicate=bs.id:cuid_equal,sort=arbitrary] run function bs.id:update_cuids/shift
-execute if score #size bs.cid < #counter bs.cid run function bs.id:update_cuids/loop
+data remove storage bs.id:get_uuid out
+execute in minecraft:overworld run loot replace block -30000000 0 1606 container.0 loot {pools:[{rolls:1,entries:[{type:"item",name:"egg",modifier:[{type:"set_name",entity:"this",name:{selector:"@s"}}]}]}]}
+execute if entity @s[type=minecraft:player] in minecraft:overworld run return run function bs.id:get_uuid/player
+return run execute in minecraft:overworld run data modify storage bs.id:get_uuid out set from block -30000000 0 1606 item.components.minecraft:custom_name.insertion

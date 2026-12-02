@@ -14,5 +14,5 @@
 # ------------------------------------------------------------------------------------------------------------
 
 execute store result score #n bs.ctx store result storage bs.sidebar: n int 1 run data get storage bs.sidebar:attach in.contents
-execute if score #n bs.ctx matches 1..15 as B5-0-0-0-3 run return run function bs.sidebar:attach/run with storage bs.sidebar:
+execute if score #n bs.ctx matches 1..15 as B5-0-0-0-1 in minecraft:overworld positioned -30000000 0 1606 run return run function bs.sidebar:attach/run with storage bs.sidebar:
 return fail

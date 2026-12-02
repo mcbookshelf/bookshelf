@@ -13,4 +13,12 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute if entity @s store result score @s bs.id run scoreboard players add #counter bs.id 1
+summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.id.has.yes"]}
+scoreboard players set @n[tag=ward.id.has.yes] bs.id 7
+summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.id.has.no"]}
+
+assert entity @n[tag=ward.id.has.yes,predicate=bs.id:has_id]
+assert not entity @n[tag=ward.id.has.no,predicate=bs.id:has_id]
+
+kill @n[tag=ward.id.has.yes]
+kill @n[tag=ward.id.has.no]
