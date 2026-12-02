@@ -44,6 +44,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"bed",attrs:["pink"],type:"minecraft:pink_bed"}, \
   {set:"bed",attrs:["purple"],type:"minecraft:purple_bed"}, \
   {set:"bed",attrs:["red"],type:"minecraft:red_bed"}, \
+  {set:"bed",attrs:["straw"],type:"minecraft:straw_bed"}, \
   {set:"bed",attrs:["white"],type:"minecraft:white_bed"}, \
   {set:"bed",attrs:["yellow"],type:"minecraft:yellow_bed"}, \
   {set:"button",attrs:["acacia"],type:"minecraft:acacia_button"}, \
@@ -57,6 +58,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"button",attrs:["mangrove"],type:"minecraft:mangrove_button"}, \
   {set:"button",attrs:["oak"],type:"minecraft:oak_button"}, \
   {set:"button",attrs:["pale_oak"],type:"minecraft:pale_oak_button"}, \
+  {set:"button",attrs:["poplar"],type:"minecraft:poplar_button"}, \
   {set:"button",attrs:["spruce"],type:"minecraft:spruce_button"}, \
   {set:"button",attrs:["stone"],type:"minecraft:stone_button"}, \
   {set:"button",attrs:["warped"],type:"minecraft:warped_button"}, \
@@ -174,6 +176,9 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"cube",attrs:["brown","terracotta","glazed"],type:"minecraft:brown_glazed_terracotta"}, \
   {set:"cube",attrs:["brown","terracotta"],type:"minecraft:brown_terracotta"}, \
   {set:"cube",attrs:["brown","wool"],type:"minecraft:brown_wool"}, \
+  {set:"cube",attrs:["calcite","brick","polished"],type:"minecraft:polished_calcite_bricks"}, \
+  {set:"cube",attrs:["calcite","pillar"],type:"minecraft:calcite_pillar"}, \
+  {set:"cube",attrs:["calcite","polished"],type:"minecraft:polished_calcite"}, \
   {set:"cube",attrs:["calcite"],type:"minecraft:calcite"}, \
   {set:"cube",attrs:["cherry","leaves"],type:"minecraft:cherry_leaves"}, \
   {set:"cube",attrs:["cherry","log"],type:"minecraft:cherry_log"}, \
@@ -305,7 +310,10 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"cube",attrs:["honey"],type:"minecraft:honey_block"}, \
   {set:"cube",attrs:["honeycomb"],type:"minecraft:honeycomb_block"}, \
   {set:"cube",attrs:["ice","blue"],type:"minecraft:blue_ice"}, \
+  {set:"cube",attrs:["ice","brittle"],type:"minecraft:brittle_ice"}, \
   {set:"cube",attrs:["ice","frosted"],type:"minecraft:frosted_ice"}, \
+  {set:"cube",attrs:["ice","packed","brick"],type:"minecraft:packed_ice_bricks"}, \
+  {set:"cube",attrs:["ice","packed","chiseled"],type:"minecraft:chiseled_packed_ice"}, \
   {set:"cube",attrs:["ice","packed"],type:"minecraft:packed_ice"}, \
   {set:"cube",attrs:["ice"],type:"minecraft:ice"}, \
   {set:"cube",attrs:["iron","raw"],type:"minecraft:raw_iron_block"}, \
@@ -395,6 +403,14 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"cube",attrs:["pink","terracotta","glazed"],type:"minecraft:pink_glazed_terracotta"}, \
   {set:"cube",attrs:["pink","terracotta"],type:"minecraft:pink_terracotta"}, \
   {set:"cube",attrs:["pink","wool"],type:"minecraft:pink_wool"}, \
+  {set:"cube",attrs:["poplar","leaves","orange"],type:"minecraft:orange_poplar_leaves"}, \
+  {set:"cube",attrs:["poplar","leaves","red"],type:"minecraft:red_poplar_leaves"}, \
+  {set:"cube",attrs:["poplar","leaves","yellow"],type:"minecraft:yellow_poplar_leaves"}, \
+  {set:"cube",attrs:["poplar","log"],type:"minecraft:poplar_log"}, \
+  {set:"cube",attrs:["poplar","planks"],type:"minecraft:poplar_planks"}, \
+  {set:"cube",attrs:["poplar","stripped_log"],type:"minecraft:stripped_poplar_log"}, \
+  {set:"cube",attrs:["poplar","stripped_wood"],type:"minecraft:stripped_poplar_wood"}, \
+  {set:"cube",attrs:["poplar","wood"],type:"minecraft:poplar_wood"}, \
   {set:"cube",attrs:["prismarine","brick"],type:"minecraft:prismarine_bricks"}, \
   {set:"cube",attrs:["prismarine","dark"],type:"minecraft:dark_prismarine"}, \
   {set:"cube",attrs:["prismarine","light"],type:"minecraft:sea_lantern"}, \
@@ -437,9 +453,11 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"cube",attrs:["sand","stone"],type:"minecraft:sandstone"}, \
   {set:"cube",attrs:["sand","suspicious"],type:"minecraft:suspicious_sand"}, \
   {set:"cube",attrs:["sand"],type:"minecraft:sand"}, \
+  {set:"cube",attrs:["snow","brick"],type:"minecraft:snow_bricks"}, \
   {set:"cube",attrs:["snow"],type:"minecraft:snow_block"}, \
   {set:"cube",attrs:["soul","sand"],type:"minecraft:soul_sand"}, \
   {set:"cube",attrs:["soul","soil"],type:"minecraft:soul_soil"}, \
+  {set:"cube",attrs:["soulshale","chiseled"],type:"minecraft:chiseled_soulshale"}, \
   {set:"cube",attrs:["sponge","wet"],type:"minecraft:wet_sponge"}, \
   {set:"cube",attrs:["sponge"],type:"minecraft:sponge"}, \
   {set:"cube",attrs:["spruce","leaves"],type:"minecraft:spruce_leaves"}, \
@@ -515,6 +533,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"door",attrs:["mangrove"],type:"minecraft:mangrove_door"}, \
   {set:"door",attrs:["oak"],type:"minecraft:oak_door"}, \
   {set:"door",attrs:["pale_oak"],type:"minecraft:pale_oak_door"}, \
+  {set:"door",attrs:["poplar"],type:"minecraft:poplar_door"}, \
   {set:"door",attrs:["spruce"],type:"minecraft:spruce_door"}, \
   {set:"door",attrs:["warped"],type:"minecraft:warped_door"}, \
   {set:"fence_gate",attrs:["acacia"],type:"minecraft:acacia_fence_gate"}, \
@@ -527,6 +546,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"fence_gate",attrs:["mangrove"],type:"minecraft:mangrove_fence_gate"}, \
   {set:"fence_gate",attrs:["oak"],type:"minecraft:oak_fence_gate"}, \
   {set:"fence_gate",attrs:["pale_oak"],type:"minecraft:pale_oak_fence_gate"}, \
+  {set:"fence_gate",attrs:["poplar"],type:"minecraft:poplar_fence_gate"}, \
   {set:"fence_gate",attrs:["spruce"],type:"minecraft:spruce_fence_gate"}, \
   {set:"fence_gate",attrs:["warped"],type:"minecraft:warped_fence_gate"}, \
   {set:"fence",attrs:["acacia"],type:"minecraft:acacia_fence"}, \
@@ -540,6 +560,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"fence",attrs:["nether","brick"],type:"minecraft:nether_brick_fence"}, \
   {set:"fence",attrs:["oak"],type:"minecraft:oak_fence"}, \
   {set:"fence",attrs:["pale_oak"],type:"minecraft:pale_oak_fence"}, \
+  {set:"fence",attrs:["poplar"],type:"minecraft:poplar_fence"}, \
   {set:"fence",attrs:["spruce"],type:"minecraft:spruce_fence"}, \
   {set:"fence",attrs:["warped"],type:"minecraft:warped_fence"}, \
   {set:"hanging_sign",attrs:["acacia"],type:"minecraft:acacia_hanging_sign"}, \
@@ -552,6 +573,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"hanging_sign",attrs:["mangrove"],type:"minecraft:mangrove_hanging_sign"}, \
   {set:"hanging_sign",attrs:["oak"],type:"minecraft:oak_hanging_sign"}, \
   {set:"hanging_sign",attrs:["pale_oak"],type:"minecraft:pale_oak_hanging_sign"}, \
+  {set:"hanging_sign",attrs:["poplar"],type:"minecraft:poplar_hanging_sign"}, \
   {set:"hanging_sign",attrs:["spruce"],type:"minecraft:spruce_hanging_sign"}, \
   {set:"hanging_sign",attrs:["warped"],type:"minecraft:warped_hanging_sign"}, \
   {set:"pane",attrs:["black","glass"],type:"minecraft:black_stained_glass_pane"}, \
@@ -593,6 +615,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"pressure_plate",attrs:["mangrove"],type:"minecraft:mangrove_pressure_plate"}, \
   {set:"pressure_plate",attrs:["oak"],type:"minecraft:oak_pressure_plate"}, \
   {set:"pressure_plate",attrs:["pale_oak"],type:"minecraft:pale_oak_pressure_plate"}, \
+  {set:"pressure_plate",attrs:["poplar"],type:"minecraft:poplar_pressure_plate"}, \
   {set:"pressure_plate",attrs:["spruce"],type:"minecraft:spruce_pressure_plate"}, \
   {set:"pressure_plate",attrs:["stone"],type:"minecraft:stone_pressure_plate"}, \
   {set:"pressure_plate",attrs:["warped"],type:"minecraft:warped_pressure_plate"}, \
@@ -606,6 +629,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"sapling",attrs:["mangrove"],type:"minecraft:mangrove_propagule"}, \
   {set:"sapling",attrs:["oak"],type:"minecraft:oak_sapling"}, \
   {set:"sapling",attrs:["pale_oak"],type:"minecraft:pale_oak_sapling"}, \
+  {set:"sapling",attrs:["poplar"],type:"minecraft:poplar_sapling"}, \
   {set:"sapling",attrs:["spruce"],type:"minecraft:spruce_sapling"}, \
   {set:"sapling",attrs:["warped"],type:"minecraft:warped_fungus"}, \
   {set:"sign",attrs:["acacia"],type:"minecraft:acacia_sign"}, \
@@ -618,6 +642,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"sign",attrs:["mangrove"],type:"minecraft:mangrove_sign"}, \
   {set:"sign",attrs:["oak"],type:"minecraft:oak_sign"}, \
   {set:"sign",attrs:["pale_oak"],type:"minecraft:pale_oak_sign"}, \
+  {set:"sign",attrs:["poplar"],type:"minecraft:poplar_sign"}, \
   {set:"sign",attrs:["spruce"],type:"minecraft:spruce_sign"}, \
   {set:"sign",attrs:["warped"],type:"minecraft:warped_sign"}, \
   {set:"slab",attrs:["acacia","planks"],type:"minecraft:acacia_slab"}, \
@@ -626,10 +651,19 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"slab",attrs:["bamboo","mosaic"],type:"minecraft:bamboo_mosaic_slab"}, \
   {set:"slab",attrs:["bamboo","planks"],type:"minecraft:bamboo_slab"}, \
   {set:"slab",attrs:["birch","planks"],type:"minecraft:birch_slab"}, \
+  {set:"slab",attrs:["black","concrete"],type:"minecraft:black_concrete_slab"}, \
+  {set:"slab",attrs:["black","wool"],type:"minecraft:black_wool_slab"}, \
   {set:"slab",attrs:["blackstone","brick","polished"],type:"minecraft:polished_blackstone_brick_slab"}, \
   {set:"slab",attrs:["blackstone","polished"],type:"minecraft:polished_blackstone_slab"}, \
   {set:"slab",attrs:["blackstone"],type:"minecraft:blackstone_slab"}, \
+  {set:"slab",attrs:["blue","concrete"],type:"minecraft:blue_concrete_slab"}, \
+  {set:"slab",attrs:["blue","wool"],type:"minecraft:blue_wool_slab"}, \
   {set:"slab",attrs:["brick"],type:"minecraft:brick_slab"}, \
+  {set:"slab",attrs:["brown","concrete"],type:"minecraft:brown_concrete_slab"}, \
+  {set:"slab",attrs:["brown","wool"],type:"minecraft:brown_wool_slab"}, \
+  {set:"slab",attrs:["calcite","brick","polished"],type:"minecraft:polished_calcite_brick_slab"}, \
+  {set:"slab",attrs:["calcite","polished"],type:"minecraft:polished_calcite_slab"}, \
+  {set:"slab",attrs:["calcite"],type:"minecraft:calcite_slab"}, \
   {set:"slab",attrs:["cherry","planks"],type:"minecraft:cherry_slab"}, \
   {set:"slab",attrs:["cinnabar","brick"],type:"minecraft:cinnabar_brick_slab"}, \
   {set:"slab",attrs:["cinnabar","polished"],type:"minecraft:polished_cinnabar_slab"}, \
@@ -643,6 +677,8 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"slab",attrs:["copper","weathered","cut"],type:"minecraft:weathered_cut_copper_slab"}, \
   {set:"slab",attrs:["copper","weathered","waxed","cut"],type:"minecraft:waxed_weathered_cut_copper_slab"}, \
   {set:"slab",attrs:["crimson","planks"],type:"minecraft:crimson_slab"}, \
+  {set:"slab",attrs:["cyan","concrete"],type:"minecraft:cyan_concrete_slab"}, \
+  {set:"slab",attrs:["cyan","wool"],type:"minecraft:cyan_wool_slab"}, \
   {set:"slab",attrs:["dark_oak","planks"],type:"minecraft:dark_oak_slab"}, \
   {set:"slab",attrs:["deepslate","brick"],type:"minecraft:deepslate_brick_slab"}, \
   {set:"slab",attrs:["deepslate","cobbled"],type:"minecraft:cobbled_deepslate_slab"}, \
@@ -653,25 +689,49 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"slab",attrs:["end_stone","brick"],type:"minecraft:end_stone_brick_slab"}, \
   {set:"slab",attrs:["granite","polished"],type:"minecraft:polished_granite_slab"}, \
   {set:"slab",attrs:["granite"],type:"minecraft:granite_slab"}, \
+  {set:"slab",attrs:["gray","concrete"],type:"minecraft:gray_concrete_slab"}, \
+  {set:"slab",attrs:["gray","wool"],type:"minecraft:gray_wool_slab"}, \
+  {set:"slab",attrs:["green","concrete"],type:"minecraft:green_concrete_slab"}, \
+  {set:"slab",attrs:["green","wool"],type:"minecraft:green_wool_slab"}, \
+  {set:"slab",attrs:["ice","packed","brick"],type:"minecraft:packed_ice_brick_slab"}, \
   {set:"slab",attrs:["jungle","planks"],type:"minecraft:jungle_slab"}, \
+  {set:"slab",attrs:["light_blue","concrete"],type:"minecraft:light_blue_concrete_slab"}, \
+  {set:"slab",attrs:["light_blue","wool"],type:"minecraft:light_blue_wool_slab"}, \
+  {set:"slab",attrs:["light_gray","concrete"],type:"minecraft:light_gray_concrete_slab"}, \
+  {set:"slab",attrs:["light_gray","wool"],type:"minecraft:light_gray_wool_slab"}, \
+  {set:"slab",attrs:["lime","concrete"],type:"minecraft:lime_concrete_slab"}, \
+  {set:"slab",attrs:["lime","wool"],type:"minecraft:lime_wool_slab"}, \
+  {set:"slab",attrs:["magenta","concrete"],type:"minecraft:magenta_concrete_slab"}, \
+  {set:"slab",attrs:["magenta","wool"],type:"minecraft:magenta_wool_slab"}, \
   {set:"slab",attrs:["mangrove","planks"],type:"minecraft:mangrove_slab"}, \
   {set:"slab",attrs:["mud","brick"],type:"minecraft:mud_brick_slab"}, \
   {set:"slab",attrs:["nether","brick"],type:"minecraft:nether_brick_slab"}, \
   {set:"slab",attrs:["nether","red","brick"],type:"minecraft:red_nether_brick_slab"}, \
   {set:"slab",attrs:["oak","planks"],type:"minecraft:oak_slab"}, \
+  {set:"slab",attrs:["orange","concrete"],type:"minecraft:orange_concrete_slab"}, \
+  {set:"slab",attrs:["orange","wool"],type:"minecraft:orange_wool_slab"}, \
   {set:"slab",attrs:["pale_oak","planks"],type:"minecraft:pale_oak_slab"}, \
+  {set:"slab",attrs:["pink","concrete"],type:"minecraft:pink_concrete_slab"}, \
+  {set:"slab",attrs:["pink","wool"],type:"minecraft:pink_wool_slab"}, \
+  {set:"slab",attrs:["poplar","planks"],type:"minecraft:poplar_slab"}, \
   {set:"slab",attrs:["prismarine","brick"],type:"minecraft:prismarine_brick_slab"}, \
   {set:"slab",attrs:["prismarine","dark"],type:"minecraft:dark_prismarine_slab"}, \
   {set:"slab",attrs:["prismarine"],type:"minecraft:prismarine_slab"}, \
+  {set:"slab",attrs:["purple","concrete"],type:"minecraft:purple_concrete_slab"}, \
+  {set:"slab",attrs:["purple","wool"],type:"minecraft:purple_wool_slab"}, \
   {set:"slab",attrs:["purpur"],type:"minecraft:purpur_slab"}, \
   {set:"slab",attrs:["quartz","smooth"],type:"minecraft:smooth_quartz_slab"}, \
   {set:"slab",attrs:["quartz"],type:"minecraft:quartz_slab"}, \
+  {set:"slab",attrs:["red","concrete"],type:"minecraft:red_concrete_slab"}, \
+  {set:"slab",attrs:["red","wool"],type:"minecraft:red_wool_slab"}, \
+  {set:"slab",attrs:["resin","brick"],type:"minecraft:resin_brick_slab"}, \
   {set:"slab",attrs:["sand","red","stone","cut"],type:"minecraft:cut_red_sandstone_slab"}, \
   {set:"slab",attrs:["sand","red","stone","smooth"],type:"minecraft:smooth_red_sandstone_slab"}, \
   {set:"slab",attrs:["sand","red","stone"],type:"minecraft:red_sandstone_slab"}, \
   {set:"slab",attrs:["sand","stone","cut"],type:"minecraft:cut_sandstone_slab"}, \
   {set:"slab",attrs:["sand","stone","smooth"],type:"minecraft:smooth_sandstone_slab"}, \
   {set:"slab",attrs:["sand","stone"],type:"minecraft:sandstone_slab"}, \
+  {set:"slab",attrs:["snow","brick"],type:"minecraft:snow_brick_slab"}, \
   {set:"slab",attrs:["spruce","planks"],type:"minecraft:spruce_slab"}, \
   {set:"slab",attrs:["stone","brick","mossy"],type:"minecraft:mossy_stone_brick_slab"}, \
   {set:"slab",attrs:["stone","brick"],type:"minecraft:stone_brick_slab"}, \
@@ -686,16 +746,29 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"slab",attrs:["tuff","polished"],type:"minecraft:polished_tuff_slab"}, \
   {set:"slab",attrs:["tuff"],type:"minecraft:tuff_slab"}, \
   {set:"slab",attrs:["warped","planks"],type:"minecraft:warped_slab"}, \
+  {set:"slab",attrs:["white","concrete"],type:"minecraft:white_concrete_slab"}, \
+  {set:"slab",attrs:["white","wool"],type:"minecraft:white_wool_slab"}, \
+  {set:"slab",attrs:["yellow","concrete"],type:"minecraft:yellow_concrete_slab"}, \
+  {set:"slab",attrs:["yellow","wool"],type:"minecraft:yellow_wool_slab"}, \
   {set:"stairs",attrs:["acacia","planks"],type:"minecraft:acacia_stairs"}, \
   {set:"stairs",attrs:["andesite","polished"],type:"minecraft:polished_andesite_stairs"}, \
   {set:"stairs",attrs:["andesite"],type:"minecraft:andesite_stairs"}, \
   {set:"stairs",attrs:["bamboo","mosaic"],type:"minecraft:bamboo_mosaic_stairs"}, \
   {set:"stairs",attrs:["bamboo","planks"],type:"minecraft:bamboo_stairs"}, \
   {set:"stairs",attrs:["birch","planks"],type:"minecraft:birch_stairs"}, \
+  {set:"stairs",attrs:["black","concrete"],type:"minecraft:black_concrete_stairs"}, \
+  {set:"stairs",attrs:["black","wool"],type:"minecraft:black_wool_stairs"}, \
   {set:"stairs",attrs:["blackstone","brick","polished"],type:"minecraft:polished_blackstone_brick_stairs"}, \
   {set:"stairs",attrs:["blackstone","polished"],type:"minecraft:polished_blackstone_stairs"}, \
   {set:"stairs",attrs:["blackstone"],type:"minecraft:blackstone_stairs"}, \
+  {set:"stairs",attrs:["blue","concrete"],type:"minecraft:blue_concrete_stairs"}, \
+  {set:"stairs",attrs:["blue","wool"],type:"minecraft:blue_wool_stairs"}, \
   {set:"stairs",attrs:["brick"],type:"minecraft:brick_stairs"}, \
+  {set:"stairs",attrs:["brown","concrete"],type:"minecraft:brown_concrete_stairs"}, \
+  {set:"stairs",attrs:["brown","wool"],type:"minecraft:brown_wool_stairs"}, \
+  {set:"stairs",attrs:["calcite","brick","polished"],type:"minecraft:polished_calcite_brick_stairs"}, \
+  {set:"stairs",attrs:["calcite","polished"],type:"minecraft:polished_calcite_stairs"}, \
+  {set:"stairs",attrs:["calcite"],type:"minecraft:calcite_stairs"}, \
   {set:"stairs",attrs:["cherry","planks"],type:"minecraft:cherry_stairs"}, \
   {set:"stairs",attrs:["cinnabar","brick"],type:"minecraft:cinnabar_brick_stairs"}, \
   {set:"stairs",attrs:["cinnabar","polished"],type:"minecraft:polished_cinnabar_stairs"}, \
@@ -709,6 +782,8 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"stairs",attrs:["copper","weathered","cut"],type:"minecraft:weathered_cut_copper_stairs"}, \
   {set:"stairs",attrs:["copper","weathered","waxed","cut"],type:"minecraft:waxed_weathered_cut_copper_stairs"}, \
   {set:"stairs",attrs:["crimson","planks"],type:"minecraft:crimson_stairs"}, \
+  {set:"stairs",attrs:["cyan","concrete"],type:"minecraft:cyan_concrete_stairs"}, \
+  {set:"stairs",attrs:["cyan","wool"],type:"minecraft:cyan_wool_stairs"}, \
   {set:"stairs",attrs:["dark_oak","planks"],type:"minecraft:dark_oak_stairs"}, \
   {set:"stairs",attrs:["deepslate","brick"],type:"minecraft:deepslate_brick_stairs"}, \
   {set:"stairs",attrs:["deepslate","cobbled"],type:"minecraft:cobbled_deepslate_stairs"}, \
@@ -719,23 +794,47 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"stairs",attrs:["end_stone","brick"],type:"minecraft:end_stone_brick_stairs"}, \
   {set:"stairs",attrs:["granite","polished"],type:"minecraft:polished_granite_stairs"}, \
   {set:"stairs",attrs:["granite"],type:"minecraft:granite_stairs"}, \
+  {set:"stairs",attrs:["gray","concrete"],type:"minecraft:gray_concrete_stairs"}, \
+  {set:"stairs",attrs:["gray","wool"],type:"minecraft:gray_wool_stairs"}, \
+  {set:"stairs",attrs:["green","concrete"],type:"minecraft:green_concrete_stairs"}, \
+  {set:"stairs",attrs:["green","wool"],type:"minecraft:green_wool_stairs"}, \
+  {set:"stairs",attrs:["ice","packed","brick"],type:"minecraft:packed_ice_brick_stairs"}, \
   {set:"stairs",attrs:["jungle","planks"],type:"minecraft:jungle_stairs"}, \
+  {set:"stairs",attrs:["light_blue","concrete"],type:"minecraft:light_blue_concrete_stairs"}, \
+  {set:"stairs",attrs:["light_blue","wool"],type:"minecraft:light_blue_wool_stairs"}, \
+  {set:"stairs",attrs:["light_gray","concrete"],type:"minecraft:light_gray_concrete_stairs"}, \
+  {set:"stairs",attrs:["light_gray","wool"],type:"minecraft:light_gray_wool_stairs"}, \
+  {set:"stairs",attrs:["lime","concrete"],type:"minecraft:lime_concrete_stairs"}, \
+  {set:"stairs",attrs:["lime","wool"],type:"minecraft:lime_wool_stairs"}, \
+  {set:"stairs",attrs:["magenta","concrete"],type:"minecraft:magenta_concrete_stairs"}, \
+  {set:"stairs",attrs:["magenta","wool"],type:"minecraft:magenta_wool_stairs"}, \
   {set:"stairs",attrs:["mangrove","planks"],type:"minecraft:mangrove_stairs"}, \
   {set:"stairs",attrs:["mud","brick"],type:"minecraft:mud_brick_stairs"}, \
   {set:"stairs",attrs:["nether","brick"],type:"minecraft:nether_brick_stairs"}, \
   {set:"stairs",attrs:["nether","red","brick"],type:"minecraft:red_nether_brick_stairs"}, \
   {set:"stairs",attrs:["oak","planks"],type:"minecraft:oak_stairs"}, \
+  {set:"stairs",attrs:["orange","concrete"],type:"minecraft:orange_concrete_stairs"}, \
+  {set:"stairs",attrs:["orange","wool"],type:"minecraft:orange_wool_stairs"}, \
   {set:"stairs",attrs:["pale_oak","planks"],type:"minecraft:pale_oak_stairs"}, \
+  {set:"stairs",attrs:["pink","concrete"],type:"minecraft:pink_concrete_stairs"}, \
+  {set:"stairs",attrs:["pink","wool"],type:"minecraft:pink_wool_stairs"}, \
+  {set:"stairs",attrs:["poplar","planks"],type:"minecraft:poplar_stairs"}, \
   {set:"stairs",attrs:["prismarine","brick"],type:"minecraft:prismarine_brick_stairs"}, \
   {set:"stairs",attrs:["prismarine","dark"],type:"minecraft:dark_prismarine_stairs"}, \
   {set:"stairs",attrs:["prismarine"],type:"minecraft:prismarine_stairs"}, \
+  {set:"stairs",attrs:["purple","concrete"],type:"minecraft:purple_concrete_stairs"}, \
+  {set:"stairs",attrs:["purple","wool"],type:"minecraft:purple_wool_stairs"}, \
   {set:"stairs",attrs:["purpur"],type:"minecraft:purpur_stairs"}, \
   {set:"stairs",attrs:["quartz","smooth"],type:"minecraft:smooth_quartz_stairs"}, \
   {set:"stairs",attrs:["quartz"],type:"minecraft:quartz_stairs"}, \
+  {set:"stairs",attrs:["red","concrete"],type:"minecraft:red_concrete_stairs"}, \
+  {set:"stairs",attrs:["red","wool"],type:"minecraft:red_wool_stairs"}, \
+  {set:"stairs",attrs:["resin","brick"],type:"minecraft:resin_brick_stairs"}, \
   {set:"stairs",attrs:["sand","red","stone","smooth"],type:"minecraft:smooth_red_sandstone_stairs"}, \
   {set:"stairs",attrs:["sand","red","stone"],type:"minecraft:red_sandstone_stairs"}, \
   {set:"stairs",attrs:["sand","stone","smooth"],type:"minecraft:smooth_sandstone_stairs"}, \
   {set:"stairs",attrs:["sand","stone"],type:"minecraft:sandstone_stairs"}, \
+  {set:"stairs",attrs:["snow","brick"],type:"minecraft:snow_brick_stairs"}, \
   {set:"stairs",attrs:["spruce","planks"],type:"minecraft:spruce_stairs"}, \
   {set:"stairs",attrs:["stone","brick","mossy"],type:"minecraft:mossy_stone_brick_stairs"}, \
   {set:"stairs",attrs:["stone","brick"],type:"minecraft:stone_brick_stairs"}, \
@@ -749,6 +848,10 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"stairs",attrs:["tuff","polished"],type:"minecraft:polished_tuff_stairs"}, \
   {set:"stairs",attrs:["tuff"],type:"minecraft:tuff_stairs"}, \
   {set:"stairs",attrs:["warped","planks"],type:"minecraft:warped_stairs"}, \
+  {set:"stairs",attrs:["white","concrete"],type:"minecraft:white_concrete_stairs"}, \
+  {set:"stairs",attrs:["white","wool"],type:"minecraft:white_wool_stairs"}, \
+  {set:"stairs",attrs:["yellow","concrete"],type:"minecraft:yellow_concrete_stairs"}, \
+  {set:"stairs",attrs:["yellow","wool"],type:"minecraft:yellow_wool_stairs"}, \
   {set:"trapdoor",attrs:["acacia"],type:"minecraft:acacia_trapdoor"}, \
   {set:"trapdoor",attrs:["bamboo"],type:"minecraft:bamboo_trapdoor"}, \
   {set:"trapdoor",attrs:["birch"],type:"minecraft:birch_trapdoor"}, \
@@ -768,6 +871,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"trapdoor",attrs:["mangrove"],type:"minecraft:mangrove_trapdoor"}, \
   {set:"trapdoor",attrs:["oak"],type:"minecraft:oak_trapdoor"}, \
   {set:"trapdoor",attrs:["pale_oak"],type:"minecraft:pale_oak_trapdoor"}, \
+  {set:"trapdoor",attrs:["poplar"],type:"minecraft:poplar_trapdoor"}, \
   {set:"trapdoor",attrs:["spruce"],type:"minecraft:spruce_trapdoor"}, \
   {set:"trapdoor",attrs:["warped"],type:"minecraft:warped_trapdoor"}, \
   {set:"wall_banner",attrs:["black"],type:"minecraft:black_wall_banner"}, \
@@ -796,6 +900,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"wall_hanging_sign",attrs:["mangrove"],type:"minecraft:mangrove_wall_hanging_sign"}, \
   {set:"wall_hanging_sign",attrs:["oak"],type:"minecraft:oak_wall_hanging_sign"}, \
   {set:"wall_hanging_sign",attrs:["pale_oak"],type:"minecraft:pale_oak_wall_hanging_sign"}, \
+  {set:"wall_hanging_sign",attrs:["poplar"],type:"minecraft:poplar_wall_hanging_sign"}, \
   {set:"wall_hanging_sign",attrs:["spruce"],type:"minecraft:spruce_wall_hanging_sign"}, \
   {set:"wall_hanging_sign",attrs:["warped"],type:"minecraft:warped_wall_hanging_sign"}, \
   {set:"wall_sign",attrs:["acacia"],type:"minecraft:acacia_wall_sign"}, \
@@ -808,6 +913,7 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"wall_sign",attrs:["mangrove"],type:"minecraft:mangrove_wall_sign"}, \
   {set:"wall_sign",attrs:["oak"],type:"minecraft:oak_wall_sign"}, \
   {set:"wall_sign",attrs:["pale_oak"],type:"minecraft:pale_oak_wall_sign"}, \
+  {set:"wall_sign",attrs:["poplar"],type:"minecraft:poplar_wall_sign"}, \
   {set:"wall_sign",attrs:["spruce"],type:"minecraft:spruce_wall_sign"}, \
   {set:"wall_sign",attrs:["warped"],type:"minecraft:warped_wall_sign"}, \
   {set:"wall",attrs:["andesite"],type:"minecraft:andesite_wall"}, \
@@ -815,6 +921,9 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"wall",attrs:["blackstone","polished"],type:"minecraft:polished_blackstone_wall"}, \
   {set:"wall",attrs:["blackstone"],type:"minecraft:blackstone_wall"}, \
   {set:"wall",attrs:["brick"],type:"minecraft:brick_wall"}, \
+  {set:"wall",attrs:["calcite","brick","polished"],type:"minecraft:polished_calcite_brick_wall"}, \
+  {set:"wall",attrs:["calcite","polished"],type:"minecraft:polished_calcite_wall"}, \
+  {set:"wall",attrs:["calcite"],type:"minecraft:calcite_wall"}, \
   {set:"wall",attrs:["cinnabar","brick"],type:"minecraft:cinnabar_brick_wall"}, \
   {set:"wall",attrs:["cinnabar","polished"],type:"minecraft:polished_cinnabar_wall"}, \
   {set:"wall",attrs:["cinnabar"],type:"minecraft:cinnabar_wall"}, \
@@ -825,12 +934,15 @@ data modify storage bs:const block.mapping_registry.bs.shapes set value [ \
   {set:"wall",attrs:["diorite"],type:"minecraft:diorite_wall"}, \
   {set:"wall",attrs:["end_stone","brick"],type:"minecraft:end_stone_brick_wall"}, \
   {set:"wall",attrs:["granite"],type:"minecraft:granite_wall"}, \
+  {set:"wall",attrs:["ice","packed","brick"],type:"minecraft:packed_ice_brick_wall"}, \
   {set:"wall",attrs:["mud","brick"],type:"minecraft:mud_brick_wall"}, \
   {set:"wall",attrs:["nether","brick"],type:"minecraft:nether_brick_wall"}, \
   {set:"wall",attrs:["nether","red","brick"],type:"minecraft:red_nether_brick_wall"}, \
   {set:"wall",attrs:["prismarine"],type:"minecraft:prismarine_wall"}, \
+  {set:"wall",attrs:["resin","brick"],type:"minecraft:resin_brick_wall"}, \
   {set:"wall",attrs:["sand","red","stone"],type:"minecraft:red_sandstone_wall"}, \
   {set:"wall",attrs:["sand","stone"],type:"minecraft:sandstone_wall"}, \
+  {set:"wall",attrs:["snow","brick"],type:"minecraft:snow_brick_wall"}, \
   {set:"wall",attrs:["stone","brick","mossy"],type:"minecraft:mossy_stone_brick_wall"}, \
   {set:"wall",attrs:["stone","brick"],type:"minecraft:stone_brick_wall"}, \
   {set:"wall",attrs:["stone","cobbled","mossy"],type:"minecraft:mossy_cobblestone_wall"}, \
@@ -940,6 +1052,38 @@ data modify storage bs:const block.mapping_registry.bs.colors set value [ \
   {set:"concrete_powder",attrs:["red"],type:"minecraft:red_concrete_powder"}, \
   {set:"concrete_powder",attrs:["white"],type:"minecraft:white_concrete_powder"}, \
   {set:"concrete_powder",attrs:["yellow"],type:"minecraft:yellow_concrete_powder"}, \
+  {set:"concrete_slab",attrs:["black"],type:"minecraft:black_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["blue"],type:"minecraft:blue_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["brown"],type:"minecraft:brown_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["cyan"],type:"minecraft:cyan_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["gray"],type:"minecraft:gray_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["green"],type:"minecraft:green_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["light_blue"],type:"minecraft:light_blue_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["light_gray"],type:"minecraft:light_gray_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["lime"],type:"minecraft:lime_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["magenta"],type:"minecraft:magenta_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["orange"],type:"minecraft:orange_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["pink"],type:"minecraft:pink_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["purple"],type:"minecraft:purple_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["red"],type:"minecraft:red_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["white"],type:"minecraft:white_concrete_slab"}, \
+  {set:"concrete_slab",attrs:["yellow"],type:"minecraft:yellow_concrete_slab"}, \
+  {set:"concrete_stairs",attrs:["black"],type:"minecraft:black_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["blue"],type:"minecraft:blue_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["brown"],type:"minecraft:brown_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["cyan"],type:"minecraft:cyan_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["gray"],type:"minecraft:gray_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["green"],type:"minecraft:green_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["light_blue"],type:"minecraft:light_blue_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["light_gray"],type:"minecraft:light_gray_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["lime"],type:"minecraft:lime_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["magenta"],type:"minecraft:magenta_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["orange"],type:"minecraft:orange_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["pink"],type:"minecraft:pink_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["purple"],type:"minecraft:purple_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["red"],type:"minecraft:red_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["white"],type:"minecraft:white_concrete_stairs"}, \
+  {set:"concrete_stairs",attrs:["yellow"],type:"minecraft:yellow_concrete_stairs"}, \
   {set:"concrete",attrs:["black"],type:"minecraft:black_concrete"}, \
   {set:"concrete",attrs:["blue"],type:"minecraft:blue_concrete"}, \
   {set:"concrete",attrs:["brown"],type:"minecraft:brown_concrete"}, \
@@ -1052,6 +1196,38 @@ data modify storage bs:const block.mapping_registry.bs.colors set value [ \
   {set:"wall_banner",attrs:["red"],type:"minecraft:red_wall_banner"}, \
   {set:"wall_banner",attrs:["white"],type:"minecraft:white_wall_banner"}, \
   {set:"wall_banner",attrs:["yellow"],type:"minecraft:yellow_wall_banner"}, \
+  {set:"wool_slab",attrs:["black"],type:"minecraft:black_wool_slab"}, \
+  {set:"wool_slab",attrs:["blue"],type:"minecraft:blue_wool_slab"}, \
+  {set:"wool_slab",attrs:["brown"],type:"minecraft:brown_wool_slab"}, \
+  {set:"wool_slab",attrs:["cyan"],type:"minecraft:cyan_wool_slab"}, \
+  {set:"wool_slab",attrs:["gray"],type:"minecraft:gray_wool_slab"}, \
+  {set:"wool_slab",attrs:["green"],type:"minecraft:green_wool_slab"}, \
+  {set:"wool_slab",attrs:["light_blue"],type:"minecraft:light_blue_wool_slab"}, \
+  {set:"wool_slab",attrs:["light_gray"],type:"minecraft:light_gray_wool_slab"}, \
+  {set:"wool_slab",attrs:["lime"],type:"minecraft:lime_wool_slab"}, \
+  {set:"wool_slab",attrs:["magenta"],type:"minecraft:magenta_wool_slab"}, \
+  {set:"wool_slab",attrs:["orange"],type:"minecraft:orange_wool_slab"}, \
+  {set:"wool_slab",attrs:["pink"],type:"minecraft:pink_wool_slab"}, \
+  {set:"wool_slab",attrs:["purple"],type:"minecraft:purple_wool_slab"}, \
+  {set:"wool_slab",attrs:["red"],type:"minecraft:red_wool_slab"}, \
+  {set:"wool_slab",attrs:["white"],type:"minecraft:white_wool_slab"}, \
+  {set:"wool_slab",attrs:["yellow"],type:"minecraft:yellow_wool_slab"}, \
+  {set:"wool_stairs",attrs:["black"],type:"minecraft:black_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["blue"],type:"minecraft:blue_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["brown"],type:"minecraft:brown_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["cyan"],type:"minecraft:cyan_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["gray"],type:"minecraft:gray_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["green"],type:"minecraft:green_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["light_blue"],type:"minecraft:light_blue_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["light_gray"],type:"minecraft:light_gray_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["lime"],type:"minecraft:lime_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["magenta"],type:"minecraft:magenta_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["orange"],type:"minecraft:orange_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["pink"],type:"minecraft:pink_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["purple"],type:"minecraft:purple_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["red"],type:"minecraft:red_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["white"],type:"minecraft:white_wool_stairs"}, \
+  {set:"wool_stairs",attrs:["yellow"],type:"minecraft:yellow_wool_stairs"}, \
   {set:"wool",attrs:["black"],type:"minecraft:black_wool"}, \
   {set:"wool",attrs:["blue"],type:"minecraft:blue_wool"}, \
   {set:"wool",attrs:["brown"],type:"minecraft:brown_wool"}, \
