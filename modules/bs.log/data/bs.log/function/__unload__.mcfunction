@@ -14,8 +14,8 @@
 # ------------------------------------------------------------------------------------------------------------
 
 kill B5-0-0-0-3
-setblock -30000000 0 1605 minecraft:air
-forceload remove -30000000 1600
+execute in minecraft:overworld run setblock -30000000 0 1605 minecraft:air
+execute in minecraft:overworld run forceload remove -30000000 1600
 
 scoreboard objectives remove bs.in
 scoreboard objectives remove bs.ctx
