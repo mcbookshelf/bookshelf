@@ -21,16 +21,8 @@ The following functions are available in this module.
 
 ```mcfunction
 # Once
-scoreboard objectives add my_guessing_game dummy {text: "Guess my name"}
-function #bs.sidebar:attach.in { \
-    objective: "my_guessing_game", \
-    contents: [ \
-        {left: {text: " Clues:", color: "gold", bold: true}}, \
-        {left: "  • I gave my name to a famous test"}, \
-        {left: "  • I am a pioneer of computer science and AI"}, \
-        {left: " My name is: ", right: {score: {objective: "enigma", name: "VHVyaW5n"}}}, \
-    ], \
-}
+scoreboard objectives add my_guessing_game dummy {text:"Guess my name"}
+function #bs.sidebar:attach.in {objective:"my_guessing_game",contents:[{left:{text:" Clues:",color:"gold",bold:true}},{left:"  • I gave my name to a famous test"},{left:"  • I am a pioneer of computer science and AI"},{left:" My name is: ",right:{score:{objective:"enigma",name:"VHVyaW5n"}}}]}
 
 # See the result
 scoreboard objectives setdisplay sidebar my_guessing_game
@@ -40,16 +32,8 @@ scoreboard objectives setdisplay sidebar my_guessing_game
 
 ```mcfunction
 # Once
-scoreboard objectives add my_guessing_game_2 dummy {text: "Guess my name V2"}
-function #bs.sidebar:attach.in { \
-    objective: "my_guessing_game_2", \
-    contents: [ \
-        {right: {text: " Clues:", color: "gold", bold: true}}, \
-        {right: "  • I gave my name to a famous test"}, \
-        {right: "  • I am a pioneer of computer science and AI"}, \
-        {right: [" My name is: ", {score: {objective: "enigma", name: "VHVyaW5n"}}]}, \
-    ], \
-}
+scoreboard objectives add my_guessing_game_2 dummy {text:"Guess my name V2"}
+function #bs.sidebar:attach.in {objective:"my_guessing_game_2",contents:[{right:{text:" Clues:",color:"gold",bold:true}},{right:"  • I gave my name to a famous test"},{right:"  • I am a pioneer of computer science and AI"}{right:[" My name is: ",{score:{objective:"enigma",name:"VHVyaW5n"}}]}]}
 
 # See the result
 scoreboard objectives setdisplay sidebar my_guessing_game_2
@@ -69,7 +53,7 @@ scoreboard objectives setdisplay sidebar my_guessing_game_2
 scoreboard players set VHVyaW5n enigma 1912
 
 # See the result
-function #bs.sidebar:refresh.in {objective: "my_guessing_game"}
+function #bs.sidebar:refresh.in {objective:"my_guessing_game"}
 ```
 
 ---
@@ -82,7 +66,7 @@ function #bs.sidebar:refresh.in {objective: "my_guessing_game"}
 *Example: remove the lines of a sidebar*
 
 ```mcfunction
-function #bs.sidebar:detach.in {objective: "my_guessing_game"}
+function #bs.sidebar:detach.in {objective:"my_guessing_game"}
 ```
 
 ---

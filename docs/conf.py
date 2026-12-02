@@ -51,6 +51,10 @@ myst_enable_extensions = [
     "tasklist",
 ]
 
+# -- sphinx-design options ---------------------------------------------------
+
+sd_card_legacy_separators = False
+
 # -- Options for HTML output -------------------------------------------------
 
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
