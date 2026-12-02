@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field, replace
 from enum import StrEnum
 
-type Type = Primitive | Array | List | Tuple | Struct | Union | Reference
+type Type = Primitive | Array | List | Tuple | Struct | Union | Reference | Mcdoc
 type Line = Metadata | Slot | Paste
 type Member = Field | Paste
 
@@ -125,6 +125,17 @@ class Reference(Node):
 
     def __str__(self) -> str:
         return f"{attributed(self.attributes)}${self.name}"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Mcdoc(Node):
+    """A type that mcdoc defines, named by its path: `::java::util::text::Text`."""
+
+    path: str
+    attributes: tuple[str, ...] = ()
+
+    def __str__(self) -> str:
+        return f"{attributed(self.attributes)}{self.path}"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

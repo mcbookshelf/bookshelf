@@ -32,7 +32,7 @@ Build scoreboard sidebars with formatted, updatable content.
 
 ### ✨ Features
 
-- Create and register new sidebars with custom content
+- Attach lines of custom content to an objective's sidebar
 - Support for rich text formatting and alignment
 - Refresh sidebar content in real-time
 

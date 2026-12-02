@@ -13,7 +13,4 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$scoreboard players display $(target) {storage:"bs:ctx",nbt:"_[0].value",interpret:true}
-
-data remove storage bs:ctx _[0]
-execute if data storage bs:ctx _[0] run function bs.sidebar:refresh/loop with storage bs:ctx _[0]
+function bs.sidebar:detach/__macro__ with storage bs.sidebar:detach in

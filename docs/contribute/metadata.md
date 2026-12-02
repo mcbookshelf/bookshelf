@@ -187,6 +187,7 @@ output storage bs.<module>:<name> out: [[double] @ 7]
 | Tuple | `[T, U]` |
 | Union | `T \| U` |
 | Struct | `struct`, with its fields indented under the line |
+| From mcdoc | The path of a type, such as `::java::util::text::Text` |
 | Your own | `$name` |
 
 - **Ranges**: `@` gives the range of a number, or the length of a string, a list, or an array. For example `int @ 0..`, `float @ 0..1`, or `[int] @ 3`. A `<` on a side excludes that bound: `number @ 0<..1`.

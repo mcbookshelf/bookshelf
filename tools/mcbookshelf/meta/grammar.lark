@@ -44,10 +44,11 @@ type: member ("|" member)*
 
 member: ATTRIBUTE* base
 
-?base: primitive | array | list_type | tuple_type | reference | struct
+?base: primitive | array | list_type | tuple_type | reference | struct | mcdoc
 
 reference: VARIABLE
 struct: STRUCT_TYPE
+mcdoc: MCDOC_PATH
 
 primitive: (array_int_type | SHORT_TYPE | STRING_TYPE) ("@" int_range)?
          | float_type ("@" float_range)?
@@ -132,6 +133,9 @@ FEATURE_ID: /[A-Za-z0-9_.$:\/-]+/
 
 // a resource location wins over an identifier
 RESOURCE_LOCATION.2: /[a-z0-9_-]+(\.[a-z0-9_-]+)+:[a-z0-9_.\/-]+/
+
+// the path of an mcdoc type, passed through as written: '::java::util::text::Text'
+MCDOC_PATH: /(::[A-Za-z_][A-Za-z0-9_]*)+/
 
 // an mcdoc attribute, passed through as written
 ATTRIBUTE: /#\[(?:[^\[\]]|\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\])*\]/
