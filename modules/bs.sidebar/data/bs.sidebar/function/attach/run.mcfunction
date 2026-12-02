@@ -13,6 +13,4 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$data modify storage bs:ctx _ set from storage bs:data sidebar.'$(objective)'
-
-execute if data storage bs:ctx _[0] run function bs.sidebar:refresh/loop with storage bs:ctx _[0]
+$return run function bs.sidebar:attach/$(n) with storage bs.sidebar:attach in

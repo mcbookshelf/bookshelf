@@ -35,7 +35,7 @@ def render_primitive(kind: syntax.PrimitiveKind, bounds: str) -> str:
     return f"{kind}{bounds}"
 
 
-def render_type(value: syntax.Type, depth: int = 0, *, strict: bool = True) -> str:
+def render_type(value: syntax.Type, depth: int = 0, *, strict: bool = True) -> str:  # noqa: PLR0911
     bounded = syntax.bounded if strict else _exact
     match value:
         case syntax.Primitive(kind=kind, range=bounds, attributes=attributes):
@@ -54,6 +54,8 @@ def render_type(value: syntax.Type, depth: int = 0, *, strict: bool = True) -> s
             return f"({' | '.join(render_type(m, depth, strict=strict) for m in members)})"
         case syntax.Struct():
             return render_struct(value, depth, strict=strict)
+        case syntax.Mcdoc(path=path, attributes=attributes):
+            return f"{syntax.attributed(attributes)}{path}"
         case _:
             raise ValueError(f"unresolved type '{value}'")
 

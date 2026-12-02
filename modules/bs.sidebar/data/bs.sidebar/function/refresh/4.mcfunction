@@ -13,6 +13,7 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# guard check, if the function returns 1, the objective is valid
-return 1
-$scoreboard objectives add $(id) dummy
+$scoreboard players display $(t0) $(objective) $(f0){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i0)]",interpret:true}
+$scoreboard players display $(t1) $(objective) $(f1){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i1)]",interpret:true}
+$scoreboard players display $(t2) $(objective) $(f2){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i2)]",interpret:true}
+$scoreboard players display $(t3) $(objective) $(f3){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i3)]",interpret:true}

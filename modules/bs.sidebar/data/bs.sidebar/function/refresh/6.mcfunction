@@ -1,0 +1,21 @@
+# ------------------------------------------------------------------------------------------------------------
+# Copyright (c) 2026 Gunivers
+#
+# This file is part of the Bookshelf project (https://github.com/mcbookshelf/bookshelf).
+#
+# This source code is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+#
+# Conditions:
+# - You may use this file in compliance with the MPL v2.0
+# - Any modifications must be documented and disclosed under the same license
+#
+# For more details, refer to the MPL v2.0.
+# ------------------------------------------------------------------------------------------------------------
+
+$scoreboard players display $(t0) $(objective) $(f0){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i0)]",interpret:true}
+$scoreboard players display $(t1) $(objective) $(f1){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i1)]",interpret:true}
+$scoreboard players display $(t2) $(objective) $(f2){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i2)]",interpret:true}
+$scoreboard players display $(t3) $(objective) $(f3){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i3)]",interpret:true}
+$scoreboard players display $(t4) $(objective) $(f4){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i4)]",interpret:true}
+$scoreboard players display $(t5) $(objective) $(f5){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i5)]",interpret:true}

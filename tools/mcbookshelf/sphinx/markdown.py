@@ -42,6 +42,10 @@ ICONS = {
     syntax.PrimitiveKind.STRING: "string",
 }
 
+MCDOC_ICONS = {
+    "::java::util::text::Text": ("list", "compound", "string"),
+}
+
 
 def render(feature: Feature, *, macro: bool = False) -> str:
     lines = []
@@ -141,14 +145,18 @@ def _badges(value: syntax.Type) -> str:
     """One `{nbt}` badge per type, a union showing each of its members."""
     if isinstance(value, syntax.Union):
         return "".join(_badges(m) for m in value.members)
+    if isinstance(value, syntax.Mcdoc):
+        return "".join(f"{{nbt}}`{icon}`" for icon in MCDOC_ICONS.get(value.path, ("any",)))
     return f"{{nbt}}`{_icon(value)}`"
 
 
 def _structs(value: syntax.Type) -> Iterator[syntax.Struct]:
-    """The structs a type shows the entries of: itself, or the struct members of a union."""
+    """The structs a type shows the entries of: itself, the one in a list, or those of a union."""
     match value:
         case syntax.Struct():
             yield value
+        case syntax.List(element=element):
+            yield from _structs(element)
         case syntax.Union(members=members):
             for member in members:
                 yield from _structs(member)

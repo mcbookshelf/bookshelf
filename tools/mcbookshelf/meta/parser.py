@@ -214,6 +214,9 @@ class _Transform(Transformer[Token, Any]):
     def reference(self, meta: Meta, items: list[Token]) -> syntax.Reference:
         return syntax.Reference(name=_name(items[0]), line=meta.line)
 
+    def mcdoc(self, meta: Meta, items: list[Token]) -> syntax.Mcdoc:
+        return syntax.Mcdoc(path=str(items[0]), line=meta.line)
+
     def struct(self, meta: Meta, _items: list[Token]) -> syntax.Struct:
         return syntax.Struct(line=meta.line)
 

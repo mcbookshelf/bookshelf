@@ -1,0 +1,35 @@
+> Build scoreboard sidebars with formatted, updatable content.
+
+name Sidebar
+slug bookshelf-sidebar
+version 5.0.0
+tags runtime
+
+$text: ::java::util::text::Text > a text component
+
+
+feature function attach > Attach lines of text to an objective, shown in the sidebar instead of scores.
+  authors Aksiome
+  contributors runoshun
+  since 2023/08/18 23w32a
+  input arguments
+    objective: #[objective] string > existing objective that holds the sidebar
+    contents: [struct] @ 1..15 > lines from top to bottom
+      left?: $text > text on the left side of the line, empty by default
+      right?: $text > text on the right side of the line, in place of the score, empty by default
+  output state > the objective shows the lines, and the lines of a previous sidebar are removed
+  output success > whether the lines are attached, false when the objective does not exist
+
+feature function detach > Remove the lines of a sidebar and stop refreshing it, without removing the objective.
+  authors Aksiome
+  since 2026/12/02 26.4
+  input arguments
+    objective: #[objective] string > objective of the sidebar to detach
+  output state > the lines are removed from the objective
+
+feature function refresh > Update the lines of a sidebar that show a score, an entity, or a storage.
+  authors Aksiome
+  since 2023/08/18 23w32a
+  input arguments
+    objective: #[objective] string > objective of the sidebar to refresh
+  output state > the lines show the current values

@@ -25,6 +25,11 @@ li div:where([class*=highlight-]:last-child,.literal-block-wrapper:last-child) {
   margin-bottom: 1rem;
 }
 
+/* an icon is drawn with a margin inside its box: bring the icons of one entry closer */
+.treeview-icon + .treeview-icon {
+  margin-left: -.2em;
+}
+
 .bs.feature {
   margin-bottom: 1.5rem;
 

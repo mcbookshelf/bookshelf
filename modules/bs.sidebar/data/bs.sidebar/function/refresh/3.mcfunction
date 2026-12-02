@@ -13,12 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$scoreboard objectives remove $(id)
-$data remove storage bs:data sidebar.'$(id)'
-
-function #bs.log:error { \
-  namespace: "bs.sidebar", \
-  path: "#bs.sidebar:create", \
-  tag: "create", \
-  message: [{text:"The line at position ",color:"red"},{score:{name:"#i",objective:"bs.ctx"}},{text:" must have valid SNBT text components."}], \
-}
+$scoreboard players display $(t0) $(objective) $(f0){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i0)]",interpret:true}
+$scoreboard players display $(t1) $(objective) $(f1){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i1)]",interpret:true}
+$scoreboard players display $(t2) $(objective) $(f2){storage:"bs.sidebar:",nbt:"entries.'$(objective)'.sides[$(i2)]",interpret:true}
