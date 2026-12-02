@@ -27,7 +27,6 @@ assert entity @n[tag=ward.id.equal.5,predicate=bs.id:id_equal]
 assert not entity @n[tag=ward.id.equal.6,predicate=bs.id:id_equal]
 assert not entity @n[tag=ward.id.equal.none,predicate=bs.id:id_equal]
 
-# The predicate reads the current input
 data modify storage bs.id:id_equal in set value {id:6}
 assert not entity @n[tag=ward.id.equal.4,predicate=bs.id:id_equal]
 assert not entity @n[tag=ward.id.equal.5,predicate=bs.id:id_equal]

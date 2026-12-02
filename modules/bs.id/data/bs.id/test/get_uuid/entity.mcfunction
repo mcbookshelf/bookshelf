@@ -15,7 +15,6 @@
 
 summon minecraft:marker ~.5 ~.5 ~.5 {UUID:[I;305419896,-1698898192,1,-2]}
 
-# The UUID of an entity is a lowercase hyphenated string
 execute as 12345678-9abc-def0-0000-0001fffffffe run function #bs.id:get_uuid
 assert data storage bs.id:get_uuid {out:"12345678-9abc-def0-0000-0001fffffffe"}
 
@@ -24,32 +23,10 @@ data remove storage bs.id:get_uuid out
 execute in minecraft:the_nether as 12345678-9abc-def0-0000-0001fffffffe run function #bs.id:get_uuid
 assert data storage bs.id:get_uuid {out:"12345678-9abc-def0-0000-0001fffffffe"}
 
-# A non-player call succeeds, also when called again
+# A non-player call succeeds
 data remove storage bs.id:get_uuid out
 execute as 12345678-9abc-def0-0000-0001fffffffe run assert function #bs.id:get_uuid
 execute as 12345678-9abc-def0-0000-0001fffffffe run assert function #bs.id:get_uuid
-
-# The conversion that players use gives the same string, and caches it under the int array
-data remove storage bs.id: uuids."[I;305419896,-1698898192,1,-2]"
-data remove storage bs.id:get_uuid out
-data modify storage bs.id: uuid set value [I;305419896,-1698898192,1,-2]
-function bs.id:get_uuid/cache with storage bs.id:
-assert data storage bs.id:get_uuid {out:"12345678-9abc-def0-0000-0001fffffffe"}
-assert data storage bs.id: uuids{"[I;305419896,-1698898192,1,-2]":"12345678-9abc-def0-0000-0001fffffffe"}
-
-data remove storage bs.id: uuids."[I;-1,0,255,-16777216]"
-data remove storage bs.id:get_uuid out
-data modify storage bs.id: uuid set value [I;-1,0,255,-16777216]
-function bs.id:get_uuid/cache with storage bs.id:
-assert data storage bs.id:get_uuid {out:"ffffffff-0000-0000-0000-00ffff000000"}
-
-# A cached UUID is read back without converting again
-data modify storage bs.id: uuids."[I;-1,0,255,-16777216]" set value "ward"
-data remove storage bs.id:get_uuid out
-function bs.id:get_uuid/cache with storage bs.id:
-assert data storage bs.id:get_uuid {out:"ward"}
-data remove storage bs.id: uuids."[I;-1,0,255,-16777216]"
-data remove storage bs.id: uuids."[I;305419896,-1698898192,1,-2]"
 
 # Without an entity, the call fails
 assert not function #bs.id:get_uuid

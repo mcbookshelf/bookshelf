@@ -33,7 +33,6 @@ assert entity @n[tag=ward.id.match.4,predicate=bs.id:id_match]
 assert not entity @n[tag=ward.id.match.5,predicate=bs.id:id_match]
 assert not entity @n[tag=ward.id.match.none,predicate=bs.id:id_match]
 
-# A range of one ID matches only that ID
 data modify storage bs.id:id_match in set value {min:3,max:3}
 assert not entity @n[tag=ward.id.match.2,predicate=bs.id:id_match]
 assert entity @n[tag=ward.id.match.3,predicate=bs.id:id_match]

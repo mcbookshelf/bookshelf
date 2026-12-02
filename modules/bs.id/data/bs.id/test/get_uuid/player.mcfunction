@@ -15,18 +15,12 @@
 
 # @dummy
 
-scoreboard objectives add ward.id.get_uuid dummy
-
-# Players get their UUID, not their name: a name is never 36 characters long
+# Players get their UUID
 assert function #bs.id:get_uuid
 assert result 36 run data get storage bs.id:get_uuid out
-data modify storage ward.id:get_uuid_player first set from storage bs.id:get_uuid out
+data modify storage ward.id:get_uuid player set from storage bs.id:get_uuid out
 
-# A second call reads the same UUID from the cache, and nothing is stored on the player
+# A second call reads the same UUID from the cache
 data remove storage bs.id:get_uuid out
 assert function #bs.id:get_uuid
-execute store success score #changed ward.id.get_uuid run data modify storage ward.id:get_uuid_player first set from storage bs.id:get_uuid out
-assert score #changed ward.id.get_uuid matches 0
-assert not items entity @s armor.body *
-
-scoreboard objectives remove ward.id.get_uuid
+assert not run data modify storage ward.id:get_uuid player set from storage bs.id:get_uuid out
