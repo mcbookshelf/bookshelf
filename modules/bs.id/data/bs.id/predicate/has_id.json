@@ -1,0 +1,7 @@
+{
+  "type": "entity_scores",
+  "entity": "this",
+  "scores": {
+    "bs.id": {}
+  }
+}

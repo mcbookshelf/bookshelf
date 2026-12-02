@@ -1,0 +1,44 @@
+> Give entities unique IDs, and get their UUID.
+
+name ID
+slug bookshelf-id
+version 5.0.0
+tags runtime
+
+
+feature function give_id > Give a unique ID to an entity, in its `bs.id` score.
+  authors Aksiome, KubbyDev
+  since 2017/10/29 1.13
+  @executor: entity[] > entities to give an ID to
+  output state > the `bs.id` score of the entity is set to the next ID, never given before, replacing its previous one
+  output result: int @ 1.. > ID given
+
+feature function get_uuid > Get the UUID of an entity as a hyphenated string, to use in place of a selector.
+  authors Aksiome
+  since 2026/12/02 26.4
+  @executor: entity > entity to get the UUID of, players included
+  output storage: string > UUID, such as `0c5a1b2e-48f3-4b27-9d6e-1f0a3c8b7d42`
+  output success > whether there is an entity
+
+feature predicate has_id > Check if an entity has an ID.
+  authors Aksiome
+  since 2023/08/28 23w33a
+  @executor > entity to check
+  output success > whether the entity has a `bs.id` score
+
+feature predicate id_equal > Check if the ID of an entity is the given one.
+  authors Aksiome
+  since 2023/08/28 23w33a
+  @executor > entity to check
+  input storage
+    id: int > ID to compare with
+  output success > whether the `bs.id` score of the entity equals the ID
+
+feature predicate id_match > Check if the ID of an entity is in a range.
+  authors Aksiome
+  since 2023/08/28 23w33a
+  @executor > entity to check
+  input storage
+    min: int > lowest ID of the range, included
+    max: int > highest ID of the range, included
+  output success > whether the `bs.id` score of the entity is in the range

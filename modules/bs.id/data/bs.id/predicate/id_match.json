@@ -1,0 +1,18 @@
+{
+  "type": "entity_scores",
+  "entity": "this",
+  "scores": {
+    "bs.id": {
+      "min": {
+        "type": "storage",
+        "storage": "bs.id:id_match",
+        "path": "in.min"
+      },
+      "max": {
+        "type": "storage",
+        "storage": "bs.id:id_match",
+        "path": "in.max"
+      }
+    }
+  }
+}

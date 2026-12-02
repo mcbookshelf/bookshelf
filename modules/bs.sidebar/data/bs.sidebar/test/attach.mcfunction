@@ -18,6 +18,7 @@ scoreboard objectives add ward.sidebar.attach.value dummy
 scoreboard objectives add ward.sidebar.attach.full dummy
 scoreboard objectives add ward.sidebar.attach.sizes dummy
 scoreboard objectives add ward.sidebar.attach.fail dummy
+scoreboard objectives add ward.sidebar.attach.nether dummy
 
 # Each line gets a score holder, ordered from top to bottom
 assert run function #bs.sidebar:attach.in {objective:"ward.sidebar.attach",contents:[{left:{text:"Top",color:"gold"}},{left:{text:"Left"},right:{text:"Right"}},{left:"Bottom"}]}
@@ -145,8 +146,15 @@ assert not run function #bs.sidebar:attach.in {objective:"ward.sidebar.attach.fa
 assert not run function #bs.sidebar:attach.in {objective:"ward.sidebar.attach.fail",contents:[{left:{ward:1b},right:{ward:1b}}]}
 assert not score $0 ward.sidebar.attach.fail matches -2147483648..
 
+# Lines are attached from any dimension
+data modify storage ward.sidebar:attach value set value "ward"
+assert run execute in minecraft:the_nether run function #bs.sidebar:attach.in {objective:"ward.sidebar.attach.nether",contents:[{left:"Top"},{left:"Left",right:{storage:"ward.sidebar:attach",nbt:"value"}}]}
+assert score $1 ward.sidebar.attach.nether matches -1
+assert data storage bs.sidebar: entries."ward.sidebar.attach.nether"
+
 scoreboard objectives remove ward.sidebar.attach
 scoreboard objectives remove ward.sidebar.attach.value
 scoreboard objectives remove ward.sidebar.attach.full
 scoreboard objectives remove ward.sidebar.attach.sizes
 scoreboard objectives remove ward.sidebar.attach.fail
+scoreboard objectives remove ward.sidebar.attach.nether

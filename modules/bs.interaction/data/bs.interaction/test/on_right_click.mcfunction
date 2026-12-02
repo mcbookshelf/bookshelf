@@ -46,3 +46,8 @@ assert entity @s[tag=ward.interaction.right_click.lazy]
 # The current entity must be an interaction, and a resolved selector must find an entity
 assert not run function #bs.interaction:on_right_click.in {run:"say ward",executor:"source",with:{}}
 assert not run execute as @n[type=minecraft:interaction,tag=ward.interaction.right_click] run function #bs.interaction:on_right_click.in {run:"say ward",executor:"@n[type=minecraft:allay,tag=ward.interaction.right_click.none]",with:{lazy:false}}
+
+# A selector is resolved from any dimension
+tag @n[type=minecraft:interaction,tag=ward.interaction.right_click] add ward.interaction.right_click.nether
+execute in minecraft:the_nether as @n[type=minecraft:interaction,tag=ward.interaction.right_click] run function #bs.interaction:on_right_click.in {run:"say ward",executor:"@n[tag=ward.interaction.right_click.nether]",with:{lazy:false}}
+assert result 36 run data get entity @n[type=minecraft:interaction,tag=ward.interaction.right_click] data."bs.interaction".right_click[0].executor

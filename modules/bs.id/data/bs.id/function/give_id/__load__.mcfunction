@@ -13,6 +13,4 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard objectives remove bs.in
-scoreboard objectives remove bs.id
-scoreboard objectives remove bs.cid
+scoreboard objectives add bs.id dummy [{text:"BS ",color:"dark_gray"},{text:"ID",color:"aqua"}]

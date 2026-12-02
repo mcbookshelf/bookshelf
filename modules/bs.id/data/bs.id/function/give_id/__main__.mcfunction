@@ -13,6 +13,4 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard objectives add bs.in dummy [{text:"BS ",color:"dark_gray"},{text:"Input",color:"aqua"}]
-scoreboard objectives add bs.id dummy [{text:"BS ",color:"dark_gray"},{text:"ID",color:"aqua"}]
-scoreboard objectives add bs.cid dummy [{text:"BS ",color:"dark_gray"},{text:"Chain ID",color:"aqua"}]
+return run execute if entity @s store result score @s bs.id run scoreboard players add #counter bs.id 1
