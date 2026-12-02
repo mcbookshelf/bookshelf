@@ -9,10 +9,10 @@ execute unless score $bs.load.patch load.status matches {{ version.patch }} run 
 # Return early if no loading errors are found
 execute unless data storage bs:data load.errors run return 1
 
-forceload add -30000000 1600
-setblock -30000000 1 1600 minecraft:air
-setblock -30000000 0 1600 minecraft:test_block[mode=log]{mode:"log",message:"❌ [Bookshelf] Failed to load some modules due to version conflicts. Run /reload in-game for details."}
-setblock -30000000 1 1600 minecraft:redstone_block
+execute in minecraft:overworld run forceload add -30000000 1600
+execute in minecraft:overworld run setblock -30000000 1 1600 minecraft:air
+execute in minecraft:overworld run setblock -30000000 0 1600 minecraft:test_block[mode=log]{mode:"log",message:"❌ [Bookshelf] Failed to load some modules due to version conflicts. Run /reload in-game for details."}
+execute in minecraft:overworld run setblock -30000000 1 1600 minecraft:redstone_block
 
 # Display error messages for major and minor version conflicts
 tellraw @a [{text:"\n⚠ ",color:"#E84635","underlined":true},{text:"BOOKSHELF",bold:true},{text:" • Version Conflict Detected\n"}]
