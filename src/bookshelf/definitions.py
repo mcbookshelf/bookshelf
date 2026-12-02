@@ -5,8 +5,8 @@ from pathlib import Path
 
 # ─── Project Info ────────────────────────────────────────────────────────────
 
-VERSION = "4.2.1"
-MC_VERSIONS = ["26.3"]
+VERSION = "4.3.0"
+MC_VERSIONS = ["26.4-pre-2"]
 GITHUB_REPO = "mcbookshelf/bookshelf"
 
 # ─── Environment Flags ───────────────────────────────────────────────────────

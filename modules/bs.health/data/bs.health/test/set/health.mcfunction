@@ -13,6 +13,7 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 # @dummy
+# @skyaccess true
 
 function #bs.health:set_health {points:10}
 assert entity @s[nbt={Health:10f}]
