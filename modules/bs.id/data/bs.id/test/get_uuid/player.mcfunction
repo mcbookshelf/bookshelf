@@ -13,6 +13,14 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute store result score #size bs.cid if entity @e[scores={bs.cid=1..}]
-execute if score #size bs.cid < #counter bs.cid run scoreboard players set $id.cuid.check bs.in 0
-execute if score #size bs.cid < #counter bs.cid run function bs.id:update_cuids/loop
+# @dummy
+
+# Players get their UUID
+assert function #bs.id:get_uuid
+assert result 36 run data get storage bs.id:get_uuid out
+data modify storage ward.id:get_uuid player set from storage bs.id:get_uuid out
+
+# A second call reads the same UUID from the cache
+data remove storage bs.id:get_uuid out
+assert function #bs.id:get_uuid
+assert not run data modify storage ward.id:get_uuid player set from storage bs.id:get_uuid out

@@ -1,10 +1,6 @@
 import os
-from pathlib import Path
 
 from mcbookshelf import constants
-from mcbookshelf.sphinx import switcher
-
-switcher.write(Path(__file__).parent / "_static" / "switcher.json")
 
 # -- Project information -----------------------------------------------------
 

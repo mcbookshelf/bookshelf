@@ -15,6 +15,6 @@
 
 $execute store result score #i bs.ctx run tag $(executor) add bs.interaction.this
 execute if score #i bs.ctx matches 0 run return run data remove storage bs.interaction: event.executor
-loot replace entity B5-0-0-0-3 contents loot {pools:[{rolls:1,entries:[{type:"item",name:"stone",modifier:[{type:"set_name",entity:"this",name:{"selector":"@n[tag=bs.interaction.this]"}}]}]}]}
-data modify storage bs.interaction: event.executor set from entity B5-0-0-0-3 item.components.minecraft:custom_name.insertion
+execute in minecraft:overworld run loot replace block -30000000 0 1606 container.0 loot {pools:[{rolls:1,entries:[{type:"item",name:"stone",modifier:[{type:"set_name",entity:"this",name:{"selector":"@n[tag=bs.interaction.this]"}}]}]}]}
+execute in minecraft:overworld run data modify storage bs.interaction: event.executor set from block -30000000 0 1606 item.components.minecraft:custom_name.insertion
 tag @e[tag=bs.interaction.this] remove bs.interaction.this

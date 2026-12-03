@@ -13,6 +13,11 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players remove #counter bs.cid 1
-scoreboard players remove @n[predicate=bs.id:cuid_upper,sort=arbitrary,limit=2147483647] bs.cid 1
-execute if score #size bs.cid < #counter bs.cid unless entity @n[predicate=bs.id:cuid_equal,sort=arbitrary] run function bs.id:update_cuids/shift
+setblock -30000000 0 1606 minecraft:air
+forceload remove -30000000 1600
+
+data remove storage bs.id: hex
+data remove storage bs.id: uuid
+data remove storage bs.id: uuids
+data remove storage bs.id: bytes
+data remove storage bs.id: chars

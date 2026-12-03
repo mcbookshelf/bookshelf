@@ -28,7 +28,7 @@
 
 ## 🏷️ Bookshelf ID Module
 
-Assign unique numeric IDs to entities.
+Give entities unique IDs, and get their UUID.
 
 > *"We know what we are, but know not what we may be."*
 >
@@ -36,9 +36,9 @@ Assign unique numeric IDs to entities.
 
 ### ✨ Features
 
-- Assign unique IDs to entities
-- Find entities by their ID
-- Create chains of IDs with no gaps
+- Give entities a unique numeric ID
+- Find entities by their ID, or by a range of IDs
+- Get the UUID of any entity or player as a string
 
 📚 [Documentation](https://docs.mcbookshelf.dev/en/latest/modules/id.html)
 
