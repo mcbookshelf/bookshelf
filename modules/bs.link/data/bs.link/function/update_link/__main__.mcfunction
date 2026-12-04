@@ -15,7 +15,7 @@
 
 scoreboard players operation #l bs.ctx = @s bs.link.to
 scoreboard players set #r bs.ctx 0
-execute in minecraft:overworld positioned as @s rotated as @s as B5-0-0-0-1 run function bs.link:utils/read
+execute in minecraft:overworld positioned as @s rotated as @s as B5-0-0-0-1 run function bs.link:utils/get_offset
 execute if score #r bs.ctx matches 0 run return fail
 execute store result score @s bs.link.rx run data get storage bs.link: c.Pos[0] 16384
 execute store result score @s bs.link.ry run data get storage bs.link: c.Pos[1] 16384

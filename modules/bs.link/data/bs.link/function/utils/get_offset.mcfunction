@@ -20,6 +20,6 @@ data modify storage bs.link: x set from storage bs.link: p.Pos[0]
 data modify storage bs.link: y set from storage bs.link: p.Pos[1]
 data modify storage bs.link: z set from storage bs.link: p.Pos[2]
 tp @s ~ ~ ~ ~ ~
-execute rotated 180 90 run function bs.link:utils/subtract with storage bs.link:
+execute rotated 180 90 run function bs.link:utils/tp_relative with storage bs.link:
 data modify storage bs.link: c set from entity @s
 tp @s -30000000 0 1600

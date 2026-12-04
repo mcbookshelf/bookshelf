@@ -13,4 +13,4 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute rotated as @n[predicate=bs.link:_parent,sort=arbitrary] facing ^ ^ ^-1 run function bs.link:utils/tp_rotate
+execute rotated as @n[predicate=bs.link:_parent,sort=arbitrary] facing ^ ^ ^-1 run tp @s ~ ~ ~ ~ ~
