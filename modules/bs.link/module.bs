@@ -1,0 +1,212 @@
+> Link entities together so their positions and rotations stay synchronized.
+
+name Link
+slug bookshelf-link
+version 5.0.0
+tags runtime
+
+$run: #[command(slash="forbidden",empty="forbidden")] string
+
+$axis[x]:
+  value: x coordinate
+  score: `bs.link.rx`
+$axis[y]:
+  value: y coordinate
+  score: `bs.link.ry`
+$axis[z]:
+  value: z coordinate
+  score: `bs.link.rz`
+$axis[h]:
+  value: horizontal rotation
+  score: `bs.link.lh`
+$axis[v]:
+  value: vertical rotation
+  score: `bs.link.lv`
+
+$pos[xyz]:
+  value: position
+  scores: `bs.link.rx`, `bs.link.ry` and `bs.link.rz` scores
+$pos[x]:
+  value: x coordinate
+  scores: `bs.link.rx` score
+$pos[y]:
+  value: y coordinate
+  scores: `bs.link.ry` score
+$pos[z]:
+  value: z coordinate
+  scores: `bs.link.rz` score
+
+$rot[hv]:
+  value: rotation
+  scores: `bs.link.lh` and `bs.link.lv` scores
+$rot[h]:
+  value: horizontal rotation
+  scores: `bs.link.lh` score
+$rot[v]:
+  value: vertical rotation
+  scores: `bs.link.lv` score
+
+$plane[x]:
+  invert: x coordinate and horizontal rotation
+$plane[y]:
+  invert: y coordinate and vertical rotation
+$plane[z]:
+  invert: z coordinate and horizontal rotation
+
+$move:
+  @executor: entity[] > linked entities
+  input state > the `bs.link.rx`, `bs.link.ry`, `bs.link.rz`, `bs.link.lh` and `bs.link.lv` scores of each entity
+  output success > whether the entity has a parent
+
+
+feature function create_link > Link entities to the entity nearest to the execution, their parent.
+  authors Aksiome, Leirof
+  since 2020/05/16 1.20.1
+  @executor: entity[] > entities to link, the children
+  @position > position the parent is the nearest entity to
+  output success > whether there is an entity to link to
+  output state > the `bs.link.to` score of each child holds the `bs.id` of the parent, given one if it had none, and its other link scores hold its position and rotation relative to the parent, multiplied by 16384
+
+feature function update_link > Store again the position and rotation of linked entities relative to their parent.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  @executor: entity[] > linked entities
+  output success > whether the entity has a parent
+  output state > the `bs.link.rx`, `bs.link.ry`, `bs.link.rz`, `bs.link.lx`, `bs.link.ly`, `bs.link.lz`, `bs.link.lh` and `bs.link.lv` scores of each entity
+
+feature function remove_link > Remove the link of entities to their parent, and the links of their children.
+  authors Aksiome
+  since 2024/09/07 1.21
+  @executor: entity[] > linked entities or parents
+  output state > the link scores of the entities and of their children are reset, the `bs.id` scores are kept
+
+feature function move/init > Start a move: read where linked entities are from their parent.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  @executor: entity[] > linked entities
+  output success > whether the entity has a parent
+
+feature function move/follow_$axis > Part of a move: keep the $axis.value relative to the parent, as the $axis.score score gives it.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  @executor: entity[] > linked entities, after `#bs.link:move/init`
+  input state > the $axis.score score of each entity
+
+feature function move/invert_$axis > Part of a move: change the $axis.value by the opposite of the change of the parent since the last move.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  @executor: entity[] > linked entities, after `#bs.link:move/init`
+  input state > the $axis.score score of each entity
+  output success > whether the entity has a parent
+  output state > the $axis.score score of each entity
+
+feature function move/apply > End a move: teleport linked entities by the changes that the parts gave. A coordinate or angle without a part doesn't change.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  @executor: entity[] > linked entities, after the parts of the move
+  output success > whether the entity has a parent
+  output state > each entity is teleported and rotated
+
+feature function follow_pos/$pos > Move linked entities to keep their $pos.value relative to their parent.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  $move
+  output state > each entity is teleported
+
+feature function follow_rot/$rot > Rotate linked entities to keep their $rot.value relative to their parent.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  $move
+  output state > each entity is rotated
+
+feature function follow_pos_and_rot > Move and rotate linked entities to keep their position and rotation relative to their parent, in one teleport.
+  authors Aksiome, Leirof
+  since 2023/09/09 1.20.1
+  $move
+  output state > each entity is teleported and rotated
+
+feature function invert_pos/$pos > Change the $pos.value of linked entities opposite to the moves of their parent.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  $move
+  output state > each entity is teleported, and its $pos.scores are updated
+
+feature function invert_rot/$rot > Change the $rot.value of linked entities opposite to the turns of their parent.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  $move
+  output state > each entity is rotated, and its $rot.scores are updated
+
+feature function invert_pos_and_rot > Move and rotate linked entities opposite to the moves and turns of their parent, in one teleport.
+  authors Aksiome, Leirof
+  since 2018/06/29 1.13
+  $move
+  output state > each entity is teleported and rotated, and its link scores are updated
+
+feature function mirror_plane/$plane > Move and rotate linked entities to mirror their parent across a plane perpendicular to the $plane axis: they invert the $plane.invert of the parent and follow the rest.
+  authors Aksiome
+  since 2023/09/10 1.20.1
+  $move
+  output state > each entity is teleported and rotated, and the link scores of what it inverts are updated
+
+feature function follow_local_pos > Move linked entities to keep their local position relative to their parent: they turn around it when it rotates.
+  authors Aksiome, Leirof
+  since 2019/07/13 1.14
+  @executor: entity[] > linked entities
+  input state > the `bs.link.lx`, `bs.link.ly` and `bs.link.lz` scores of each entity
+  output success > whether the entity has a parent
+  output state > each entity is teleported
+
+feature function mirror_point > Move and rotate linked entities to mirror their parent around a point.
+  authors Aksiome
+  since 2023/09/10 1.20.1
+  @executor: entity[] > linked entities
+  @position > point to mirror around
+  output success > whether the entity has a parent
+  output state > each entity is teleported and rotated
+
+feature function as_children > Run a command as the children of an entity.
+  authors Aksiome
+  since 2024/09/07 1.21
+  @executor > parent
+  input arguments
+    run: $run > command to run as each child
+  output success > whether the entity has a `bs.id` score, which children link to
+
+feature function as_parent > Run a command as the parent of an entity.
+  authors Aksiome
+  since 2024/09/07 1.21
+  @executor > linked entity
+  input arguments
+    run: $run > command to run as the parent
+  output success > whether the entity is linked
+
+feature function at_children > Run a command at the children of an entity.
+  authors Aksiome
+  since 2024/09/07 1.21
+  @executor > parent
+  input arguments
+    run: $run > command to run as the parent, at each child
+  output success > whether the entity has a `bs.id` score, which children link to
+
+feature function at_parent > Run a command at the parent of an entity.
+  authors Aksiome
+  since 2024/09/07 1.21
+  @executor > linked entity
+  input arguments
+    run: $run > command to run as the linked entity, at its parent
+  output success > whether the entity is linked
+
+feature predicate has_link > Check if an entity is linked to a parent.
+  authors Aksiome
+  since 2023/11/07 1.20.4
+  @executor > entity to check
+  output success > whether the entity has a `bs.link.to` score
+
+feature predicate linked_to > Check if an entity is linked to a given parent.
+  authors Aksiome
+  since 2024/09/07 1.21
+  @executor > entity to check
+  input storage
+    id: int > `bs.id` of the parent
+  output success > whether the `bs.link.to` score of the entity equals the id

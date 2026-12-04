@@ -13,18 +13,21 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard objectives remove bs.const
 scoreboard objectives remove bs.ctx
 
 scoreboard objectives remove bs.link.rx
 scoreboard objectives remove bs.link.ry
 scoreboard objectives remove bs.link.rz
-
 scoreboard objectives remove bs.link.lx
 scoreboard objectives remove bs.link.ly
 scoreboard objectives remove bs.link.lz
-
-scoreboard objectives remove bs.link.lv
 scoreboard objectives remove bs.link.lh
-
+scoreboard objectives remove bs.link.lv
 scoreboard objectives remove bs.link.to
+
+data remove storage bs.link: x
+data remove storage bs.link: y
+data remove storage bs.link: z
+data remove storage bs.link: move
+data remove storage bs.link: p
+data remove storage bs.link: c

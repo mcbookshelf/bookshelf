@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:entity_scores",
+  "entity": "this",
+  "scores": {
+    "bs.link.to": {
+      "type": "minecraft:storage",
+      "storage": "bs.link:linked_to",
+      "path": "in.id"
+    }
+  }
+}

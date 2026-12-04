@@ -13,9 +13,21 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-summon minecraft:armor_stand ~ ~ ~ {Tags:["bs.ward","bs.ward.1"],NoGravity:1b}
-summon minecraft:armor_stand ~ ~1 ~ {Tags:["bs.ward","bs.ward.2"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~ ~.5 {Tags:["ward.link.parent.as_children"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~.3 ~.5 {Tags:["ward.link.lonely.as_children"],NoGravity:1b}
+execute positioned ~ ~-1 ~ run summon minecraft:armor_stand ~.5 ~ ~.5 {Tags:["ward.link.child.as_children"],NoGravity:1b}
+execute as @n[tag=ward.link.child.as_children] at @n[tag=ward.link.parent.as_children] run function #bs.link:create_link
 
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.2] at @e[type=minecraft:armor_stand,tag=bs.ward.1] run function #bs.link:create_link_ata
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.1] run function #bs.link:as_children {run:"tag @s add bs.ward.check"}
-assert entity @e[type=minecraft:armor_stand,tag=bs.ward.2,tag=bs.ward.check]
+assert run execute as @n[tag=ward.link.parent.as_children] run function #bs.link:as_children.in {run:"tag @s[tag=ward.link.child.as_children] add ward.link.checked.as_children"}
+assert entity @n[tag=ward.link.child.as_children,tag=ward.link.checked.as_children]
+
+tag @n[tag=ward.link.child.as_children] remove ward.link.checked.as_children
+data modify storage bs.link:as_children in set value {run:"tag @s[tag=ward.link.child.as_children] add ward.link.checked.as_children"}
+assert run execute as @n[tag=ward.link.parent.as_children] run function #bs.link:as_children
+assert entity @n[tag=ward.link.child.as_children,tag=ward.link.checked.as_children]
+
+assert not run execute as @n[tag=ward.link.lonely.as_children] run function #bs.link:as_children.in {run:"say fail"}
+
+kill @n[tag=ward.link.parent.as_children]
+kill @n[tag=ward.link.child.as_children]
+kill @n[tag=ward.link.lonely.as_children]
