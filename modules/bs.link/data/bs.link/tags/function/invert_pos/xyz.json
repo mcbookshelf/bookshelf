@@ -1,0 +1,9 @@
+{
+  "values": [
+    "bs.link:move/init/__main__",
+    "bs.link:move/invert_x/__main__",
+    "bs.link:move/invert_y/__main__",
+    "bs.link:move/invert_z/__main__",
+    "bs.link:move/apply/__main__"
+  ]
+}

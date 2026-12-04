@@ -66,7 +66,7 @@ function/set_ttl/__macro__.mcfunction   run by #bs.health:set_ttl.in
 function/set_ttl/check.mcfunction       used only by set_ttl
 ```
 
-The build generates the function tags from `module.bs`. Don't write `tags/function/<feature>.json` yourself.
+The build generates the function tags from `module.bs`. Don't write `tags/function/<feature>.json` yourself, unless the feature only chains other features: then write its tag, and give it no folder. For example, `#bs.link:follow_pos_and_rot` runs the parts of a move in order.
 
 A **group** is a folder that contains several features. In `bs.hitbox`, `get_block` is a group. It holds `get_block/collision`, `get_block/outline`, and other features. Put the files that only these features use in the group folder. A feature can't also be a group.
 
