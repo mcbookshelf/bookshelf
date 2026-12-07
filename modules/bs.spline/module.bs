@@ -53,8 +53,8 @@ feature function sample/$spline > Get points spread along a $spline.name, at reg
   since $spline.since
   input arguments
     points: $points > $spline.points
-    step: number @ 0<..1 > fraction of a segment between two points: smaller values give more points
-  output storage: [[float] @ 1..3] > points from the start to the end of the spline, `step` apart
+    step: number @ 0<..1 > fraction of a segment between two points, at most one segment: smaller values give more points
+  output storage: [[float] @ 1..3] > points from the start of the spline, `step` apart: the last one is the end of the spline only when `step` divides the number of segments
 
 feature context_float_provider $spline/$axis > Get the $axis coordinate of a point on one segment of a $spline.name.
   since 2026/11/10 26.4

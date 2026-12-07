@@ -10,7 +10,6 @@
 - ✨ The functions take their arguments as a macro too, with their `.in` tag: `function #bs.spline:evaluate/bezier.in {points:[[0,0],[1,2],[2,-1],[3,1]],time:0.5}`
 - ✨ Added the `bs.spline:<type>/<x|y|z>` float providers, to get one coordinate of a point on one segment without calling a function
 - ✨ Control points can be any distance apart: the curves no longer overflow beyond about 2000 blocks between two points
-- ⚡ Points are computed with number providers, in floats: `evaluate` is about twice as fast
 - 🐛 `evaluate/bspline` and `evaluate/catmull_rom` give the end of the spline when `time` is the number of segments
 
 ## `v4.0.1`

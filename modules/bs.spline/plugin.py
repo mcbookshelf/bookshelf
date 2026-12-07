@@ -66,7 +66,6 @@ def linear(
     return p0 + t * (p1 - p0)
 
 
-# curve, then the points of the first segment and the points each next segment adds
 CURVES = {
     "bezier": (bezier, 4, 3),
     "bspline": (bspline, 4, 1),
