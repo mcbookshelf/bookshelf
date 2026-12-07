@@ -13,15 +13,23 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-summon minecraft:armor_stand ~ ~ ~ {Tags:["bs.ward","bs.ward.1"],NoGravity:1b}
-summon minecraft:armor_stand ~ ~1 ~ {Tags:["bs.ward","bs.ward.2"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~ ~.5 {Tags:["ward.link.parent.remove"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~.2 ~.5 {Tags:["ward.link.child.remove"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~.4 ~.5 {Tags:["ward.link.grandchild.remove"],NoGravity:1b}
 
-# from parent
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.2] at @e[type=minecraft:armor_stand,tag=bs.ward.1] run function #bs.link:create_link_ata
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.1] run function #bs.link:remove_link
-assert not entity @e[type=minecraft:armor_stand,tag=bs.ward.2,predicate=bs.link:has_link]
+execute as @n[tag=ward.link.child.remove] at @n[tag=ward.link.parent.remove] run function #bs.link:create_link
+execute as @n[tag=ward.link.grandchild.remove] at @n[tag=ward.link.child.remove] run function #bs.link:create_link
+execute as @n[tag=ward.link.parent.remove] run function #bs.link:remove_link
+assert not entity @n[tag=ward.link.child.remove,predicate=bs.link:has_link]
+assert not entity @n[tag=ward.link.child.remove,scores={bs.link.rx=-2147483648..}]
+assert not entity @n[tag=ward.link.grandchild.remove,predicate=bs.link:has_link]
+assert entity @n[tag=ward.link.parent.remove,scores={bs.id=-2147483648..}]
 
-# from child
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.2] at @e[type=minecraft:armor_stand,tag=bs.ward.1] run function #bs.link:create_link_ata
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.2] run function #bs.link:remove_link
-assert not entity @e[type=minecraft:armor_stand,tag=bs.ward.2,predicate=bs.link:has_link]
+execute as @n[tag=ward.link.child.remove] at @n[tag=ward.link.parent.remove] run function #bs.link:create_link
+execute as @n[tag=ward.link.child.remove] run function #bs.link:remove_link
+assert not entity @n[tag=ward.link.child.remove,predicate=bs.link:has_link]
+assert not entity @n[tag=ward.link.child.remove,scores={bs.link.lv=-2147483648..}]
+
+kill @n[tag=ward.link.parent.remove]
+kill @n[tag=ward.link.child.remove]
+kill @n[tag=ward.link.grandchild.remove]

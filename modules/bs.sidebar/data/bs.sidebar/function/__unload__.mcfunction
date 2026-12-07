@@ -13,9 +13,15 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-kill B5-0-0-0-3
+kill B5-0-0-0-1
+setblock -30000000 0 1606 minecraft:air
 forceload remove -30000000 1600
 
 scoreboard objectives remove bs.ctx
 
-data remove storage bs:data sidebar
+data remove storage bs.sidebar: n
+data remove storage bs.sidebar: lines
+data remove storage bs.sidebar: sides
+data remove storage bs.sidebar: entry
+data remove storage bs.sidebar: entries
+data remove storage bs.sidebar: resolved

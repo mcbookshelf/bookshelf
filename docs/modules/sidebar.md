@@ -6,92 +6,68 @@ Build scoreboard sidebars with formatted, updatable content.
 
 ---
 
-## 🔧 Functions
+## Functions
 
-You can find below all functions available in this module.
+The following functions are available in this module.
 
 ---
 
-### Create
+### Attach
 
-```{function} #bs.sidebar:create
-
-Create and register a new sidebar.
-
-:Inputs:
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`string` **objective**: An objective used for the sidebar.
-    - {nbt}`string` **display_name**: Displayed objective name. Must be a valid SNBT text component.
-    - {nbt}`list` **contents**: Lines displayed on the sidebar.
-      - {nbt}`list` {nbt}`string`: Must either be a valid SNBT text component or an array with two SNBT text components for the left and right sides.
-  :::
+```{feature} bs.sidebar:attach
 ```
 
-*Example: Create and display a new sidebar with left-aligned text:*
+*Example: attach lines to an objective and show it*
 
 ```mcfunction
-# Create a new sidebar
-function #bs.sidebar:create { \
-    objective: "my_guessing_game", \
-    display_name: { text: "Guess my name" }, \
-    contents: [ \
-        { text: " Clues:", color: "gold", bold: true }, \
-        { text: "  • I gave my name to a famous test" }, \
-        { text: "  • I am a pioneer of computer science and AI" }, \
-        [{ text: " My name is: " }, { score: { objective: "enigma", name: "VHVyaW5n" }}], \
-    ], \
-}
+# Once
+scoreboard objectives add my_guessing_game dummy {text:"Guess my name"}
+function #bs.sidebar:attach.in {objective:"my_guessing_game",contents:[{left:{text:" Clues:",color:"gold",bold:true}},{left:"  • I gave my name to a famous test"},{left:"  • I am a pioneer of computer science and AI"},{left:" My name is: ",right:{score:{objective:"enigma",name:"VHVyaW5n"}}}]}
 
-# Display the sidebar
+# See the result
 scoreboard objectives setdisplay sidebar my_guessing_game
 ```
 
-*Example: Create and display a new sidebar with right-aligned text:*
+*Example: attach lines with their text on the right*
 
 ```mcfunction
-# Create a new sidebar
-function #bs.sidebar:create { \
-    objective: "my_guessing_game_2", \
-    display_name: { text: "Guess my name V2" }, \
-    contents: [ \
-        ["", { text: " Clues:", color: "gold", bold: true }], \
-        ["", { text: "  • I gave my name to a famous test" }], \
-        ["", { text: "  • I am a pioneer of computer science and AI" }], \
-        ["", [{ text: " My name is: " }, { score: { objective: "enigma", name: "VHVyaW5n" }}]], \
-    ], \
-}
+# Once
+scoreboard objectives add my_guessing_game_2 dummy {text:"Guess my name V2"}
+function #bs.sidebar:attach.in {objective:"my_guessing_game_2",contents:[{right:{text:" Clues:",color:"gold",bold:true}},{right:"  • I gave my name to a famous test"},{right:"  • I am a pioneer of computer science and AI"}{right:[" My name is: ",{score:{objective:"enigma",name:"VHVyaW5n"}}]}]}
 
-# Display the sidebar
+# See the result
 scoreboard objectives setdisplay sidebar my_guessing_game_2
 ```
-
-> **Credits**: Aksiome
 
 ---
 
 ### Refresh
 
-```{function} #bs.sidebar:refresh
-
-Update dynamic parts of the sidebar.
-
-:Inputs:
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`string` **objective**: The objective for the sidebar to refresh.
-  :::
+```{feature} bs.sidebar:refresh
 ```
 
-*Example: Refresh a sidebar:*
+*Example: show the new value of a score*
 
 ```mcfunction
-function #bs.sidebar:refresh {objective:"my_guessing_game"}
+# Once
+scoreboard players set VHVyaW5n enigma 1912
+
+# See the result
+function #bs.sidebar:refresh.in {objective:"my_guessing_game"}
 ```
 
-> **Credits**: Aksiome
+---
+
+### Detach
+
+```{feature} bs.sidebar:detach
+```
+
+*Example: remove the lines of a sidebar*
+
+```mcfunction
+function #bs.sidebar:detach.in {objective:"my_guessing_game"}
+```
 
 ---
 

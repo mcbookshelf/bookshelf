@@ -13,18 +13,22 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-summon minecraft:armor_stand 0.0 0.0 0.0 {Tags:["bs.ward","bs.ward.1"],NoGravity:1b}
-summon minecraft:armor_stand 0.5 0.2 1.0 {Tags:["bs.ward","bs.ward.2"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~ ~.5 {Tags:["ward.link.parent.update"],NoGravity:1b}
+summon minecraft:armor_stand ~.5 ~ ~.5 {Tags:["ward.link.child.update"],NoGravity:1b}
+execute as @n[tag=ward.link.child.update] at @n[tag=ward.link.parent.update] run function #bs.link:create_link
 
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.1] run function #bs.id:give_suid
-scoreboard players operation @e[type=minecraft:armor_stand,tag=bs.ward.2] bs.link.to = @e[type=minecraft:armor_stand,tag=bs.ward.1] bs.id
-execute as @e[type=minecraft:armor_stand,tag=bs.ward.2] run function #bs.link:update_link
+tp @n[tag=ward.link.child.update] ~1 ~.2 ~1.5 30 10
+execute as @n[tag=ward.link.child.update] run assert function #bs.link:update_link
+assert score @n[tag=ward.link.child.update] bs.link.rx matches 8190..8194
+assert score @n[tag=ward.link.child.update] bs.link.ry matches 3274..3279
+assert score @n[tag=ward.link.child.update] bs.link.rz matches 16382..16386
+assert score @n[tag=ward.link.child.update] bs.link.lx matches 8190..8194
+assert score @n[tag=ward.link.child.update] bs.link.ly matches 3274..3279
+assert score @n[tag=ward.link.child.update] bs.link.lz matches 16382..16386
+assert score @n[tag=ward.link.child.update] bs.link.lh matches 491518..491522
+assert score @n[tag=ward.link.child.update] bs.link.lv matches 163838..163842
 
-assert score @e[type=minecraft:armor_stand,tag=bs.ward.2,limit=1] bs.link.rx matches 499..501
-assert score @e[type=minecraft:armor_stand,tag=bs.ward.2,limit=1] bs.link.ry matches 199..201
-assert score @e[type=minecraft:armor_stand,tag=bs.ward.2,limit=1] bs.link.rz matches 999..1001
-assert score @e[type=minecraft:armor_stand,tag=bs.ward.2,limit=1] bs.link.lx matches 499..501
-assert score @e[type=minecraft:armor_stand,tag=bs.ward.2,limit=1] bs.link.ly matches 199..201
-assert score @e[type=minecraft:armor_stand,tag=bs.ward.2,limit=1] bs.link.lz matches 999..1001
+kill @n[tag=ward.link.parent.update]
+execute as @n[tag=ward.link.child.update] run assert not function #bs.link:update_link
 
-kill @e[type=minecraft:armor_stand,tag=bs.ward]
+kill @n[tag=ward.link.child.update]

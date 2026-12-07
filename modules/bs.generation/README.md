@@ -20,7 +20,7 @@
   &nbsp;
   <a href="https://github.com/mcbookshelf/bookshelf/releases/latest"><img src="https://img.shields.io/github/v/release/mcbookshelf/bookshelf?colorA=363a4f&colorB=926bd1&style=for-the-badge&logo=github&logoColor=cad3f5"></a>
   &nbsp;
-  <a href="https://discord.gg/MkXytNjmBt"><img src="https://img.shields.io/discord/1247513995376726116?style=for-the-badge&color=%237289DA&labelColor=363a4f&logo=discord&logoColor=cad3f5"></a>
+  <a href="https://discord.gg/aV5SF3JsAZ"><img src="https://img.shields.io/discord/1247513995376726116?style=for-the-badge&color=%237289DA&labelColor=363a4f&logo=discord&logoColor=cad3f5"></a>
 </div>
 
 <br/>
@@ -28,7 +28,7 @@
 
 ## 🏗️ Bookshelf Generation Module
 
-Run a function over every position in a shaped region, spread across ticks.
+Run a command over every position in a shaped region, spread across ticks.
 
 > *"Nature's beauty is a reflection of the harmony of numbers and patterns."*
 >
@@ -36,9 +36,9 @@ Run a function over every position in a shaped region, spread across ticks.
 
 ### ✨ Features
 
-- Iterate over 2D or 3D shapes, with tick spreading to avoid lag
-- Generate natural-looking terrain with builtin noise algorithms
-- Transform blocks across a region with builtin block algorithms
+- Run a command at every position of a cuboid, a rectangle, an ellipsoid or an ellipse
+- Spread the work over several ticks to avoid lag
+- Choose the order of the axes
 
 📚 [Documentation](https://docs.mcbookshelf.dev/en/latest/modules/generation.html)
 
@@ -51,5 +51,5 @@ This module is part of the Bookshelf library:
 
 ## Get involved
 
-💬 Join our [Discord](https://discord.gg/MkXytNjmBt) \
+💬 Join our [Discord](https://discord.gg/aV5SF3JsAZ) \
 🛠 Learn how to [contribute](https://docs.mcbookshelf.dev/en/latest/contribute/)

@@ -5,15 +5,22 @@ from mcbookshelf import validation, workspace
 from . import ui
 
 
+def everything() -> tuple[str, ...]:
+    ws = workspace.current()
+    return (*ws.modules(), *ws.guides())
+
+
 @click.command()
-@click.argument("modules", default=workspace.modules(), nargs=-1)
-def check(modules: tuple[str, ...]) -> None:
-    """Check modules and report every issue."""
+@click.argument("names", default=everything, nargs=-1)
+def check(names: tuple[str, ...]) -> None:
+    """Check modules and guides, and report every issue."""
     ui.heading("🔍 CHECKING…")
+    guides = workspace.current().guides()
     issues = {}
-    with ui.tracking(modules) as tracker:
-        for name in modules:
-            issues[name] = validation.check_module(name)
+    with ui.tracking(names) as tracker:
+        for name in names:
+            check_one = validation.check_guide if name in guides else validation.check_module
+            issues[name] = check_one(name)
             count = len(issues[name])
             tracker.done(name, f"found {count} issue{'s' if count > 1 else ''}" if count else None)
     for name, module_issues in issues.items():

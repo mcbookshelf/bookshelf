@@ -1,9 +1,6 @@
 import os
-from pathlib import Path
 
-from mcbookshelf.sphinx import switcher
-
-switcher.write(Path(__file__).parent / "_static" / "switcher.json")
+from mcbookshelf import constants
 
 # -- Project information -----------------------------------------------------
 
@@ -27,6 +24,7 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 gettext_compact = False
 gettext_uuid = True
 locale_dirs = ["_locales"]
+python_maximum_signature_line_length = 60
 suppress_warnings = ["misc.highlighting_failure"]
 templates_path = ["_templates"]
 
@@ -49,6 +47,10 @@ myst_enable_extensions = [
     "tasklist",
 ]
 
+# -- sphinx-design options ---------------------------------------------------
+
+sd_card_legacy_separators = False
+
 # -- Options for HTML output -------------------------------------------------
 
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
@@ -59,7 +61,7 @@ html_favicon = "_static/logo-bookshelf.png"
 
 html_static_path = ["_static"]
 html_css_files = ["bookshelf.css"]
-html_js_files = ["bookshelf.js"]
+html_js_files = ["bookshelf.js", "structure.js"]
 
 version_id = os.environ.get("READTHEDOCS_VERSION", "latest")
 
@@ -86,13 +88,13 @@ html_theme_options = {
         "external-links.html",
     ],
     "external_links": [
-        "https://discord.gg/MkXytNjmBt",
+        constants.DISCORD_URL,
         {
             "name": "Support us",
-            "url": "https://www.helloasso.com/associations/altearn/formulaires/6/en",
+            "url": constants.DONATION_URL,
             "icon": "heart-fill",
         },
-        "https://github.com/mcbookshelf/bookshelf",
+        constants.GITHUB_URL,
     ],
 }
 

@@ -51,7 +51,7 @@ Teleport an entity by its velocity scores while handling collisions. Lambda scor
     - {nbt}`number` **scale**: Scalar applied to the output.
     - {nbt}`compound` **with**: Collision settings.
       - {nbt}`bool` {nbt}`string` **blocks**: Whether the entity should collide with blocks (default: true).  
-      *Can be a [hitbox provider](hitbox.md#available-providers) (e.g. `function #bs.hitbox:callback/get_block_collision`).*
+      *Can be a [hitbox provider](hitbox.md) (e.g. `function #bs.hitbox:callback/get_block_collision`).*
       - {nbt}`bool` {nbt}`string` **entities**: Whether the entity should collide with entities (default: false).  
       *Can be a selector tag (typically assigned via `/tag`), which is preferred for performance.*
       - {nbt}`string` **ignored_blocks**: Blocks to ignore (default: `#bs.hitbox:can_pass_through`).
@@ -98,7 +98,7 @@ Teleport an entity by its velocity scores, using the local reference frame, whil
     - {nbt}`number` **scale**: Scalar applied to the output.
     - {nbt}`compound` **with**: Collision settings.
       - {nbt}`bool` {nbt}`string` **blocks**: Whether the entity should collide with blocks (default: true).  
-      *Can be a [hitbox provider](hitbox.md#available-providers) (e.g. `function #bs.hitbox:callback/get_block_collision`).*
+      *Can be a [hitbox provider](hitbox.md) (e.g. `function #bs.hitbox:callback/get_block_collision`).*
       - {nbt}`bool` {nbt}`string` **entities**: Whether the entity should collide with entities (default: false).  
       *Can be a selector tag (typically assigned via `/tag`), which is preferred for performance.*
       - {nbt}`string` **ignored_blocks**: Blocks to ignore (default: `#bs.hitbox:can_pass_through`).
@@ -130,7 +130,7 @@ A bounding box is a simple rectangular box that surrounds an object—or part of
 
 ```{admonition} Custom Hitboxes
 :class: hint
-Bookshelf supports multiple [hitbox types](hitbox.md#hitbox-types) for precise control. Blocks can use custom [hitbox providers](hitbox.md#available-providers). Entities support three types: `dynamic`, `baked`, and `custom`.
+Bookshelf supports multiple [hitbox types](hitbox.md) for precise control. Blocks can use custom [hitbox providers](hitbox.md). Entities support three types: `dynamic`, `baked`, and `custom`.
 ```
 
 *Example: Move a cube (block_display) by its velocity scores (uses an interaction as the hitbox):*
@@ -330,7 +330,7 @@ Flags and tags let you control how entities interact with multiple overlapping b
 - Each bounding box has a numeric `flag` (`1`, `2`, `4`, or `8`).  
 - When an entity enters a bounding box, it receives a tag `bs.move.flag.<flag>`, which prevents repeated collisions while inside bounding boxes with the same flag. The tag is removed once the entity is no longer inside any bounding box with the same flag.
 
-Flags are particularly useful when using a [hitbox provider](hitbox.md#available-providers) that handles fluids. For example, here's how a waterlogged stairs could respond:
+Flags are particularly useful when using a [hitbox provider](hitbox.md) that handles fluids. For example, here's how a waterlogged stairs could respond:
 
 1. The stairs have two types of bounding boxes:  
    - **Fluid** (water) with flag `2`  
@@ -348,7 +348,7 @@ Flags are particularly useful when using a [hitbox provider](hitbox.md#available
    - No tag is set, so collisions with other solid shapes are processed normally.  
    - The entity stops or bounces off as expected, like a normal solid collision.
 
-If you need help with custom collisions, you can ask us on our [discord server](https://discord.gg/MkXytNjmBt)!
+If you need help with custom collisions, you can ask us on our [discord server](https://discord.gg/aV5SF3JsAZ)!
 
 ---
 

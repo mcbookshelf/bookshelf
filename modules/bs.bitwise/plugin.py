@@ -1,30 +1,28 @@
-from typing import Any, ClassVar, cast
-
-from beet import Context, JsonFile, NamespaceFileScope
+from beet import Context
 
 from mcbookshelf.meta import Module
-from mcbookshelf.minecraft.math import Expression, add, btree, cond, int_storage, max_, min_, mul
+from mcbookshelf.minecraft.number import (
+    Expression,
+    add,
+    btree,
+    cond,
+    const,
+    max_,
+    min_,
+    mul,
+    storage,
+)
+from mcbookshelf.pipeline.plugins import Generated, generator
 
 INT_MIN = -(2**31)
 
 
-# TODO: DROP ON 26.3 BEET UPDATE
-class ContextIntProvider(JsonFile):
-    """Class representing a context int provider."""
-
-    scope: ClassVar[NamespaceFileScope] = ("context_int_provider",)
-    extension: ClassVar[str] = ".json"
-
-
-def beet_default(ctx: Context) -> None:
-    """Generate the number providers of the bitwise module."""
-    if ContextIntProvider not in ctx.data.extend_namespace:
-        ctx.data.extend_namespace.append(ContextIntProvider)
-
+@generator
+def beet_default(ctx: Context) -> Generated:
     module: Module = ctx.meta["module"]
 
     def read(feature: str, key: str) -> Expression:
-        return int_storage(f"{module.id}:{feature}", f"in.{key}")
+        return storage(f"{module.id}:{feature}", f"in.{key}", "int")
 
     for name, provider in {
         "not": bitwise_not(read("not", "n")),
@@ -36,11 +34,11 @@ def beet_default(ctx: Context) -> None:
         "shift_left": shift_left(read("shift_left", "n"), read("shift_left", "by")),
         "shift_right": shift_right(read("shift_right", "n"), read("shift_right", "by")),
     }.items():
-        ctx.data[f"{module.id}:{name}"] = ContextIntProvider(cast("dict[str, Any]", provider.node))
+        yield f"{module.id}:{name}", provider
 
 
 def bit(x: Expression, i: int) -> Expression:
-    return (x // 2**i if i else x).floor_mod(2)
+    return (x // 2**i).floor_mod(2)
 
 
 def sign(x: Expression) -> Expression:
@@ -77,14 +75,16 @@ def bit_count(n: Expression) -> Expression:
 
 
 def bit_length(n: Expression) -> Expression:
-    return cond(n.le(-1), 32, btree(n, [(2**k - 1, k) for k in range(31)], 31))
+    bounds = [(2**k - 1, k) for k in range(32)]
+    by_length = btree(bounds, lambda entry: const(entry[1]), lambda half: n.le(half[-1][0]))
+    return cond(n.le(-1), 32, by_length)
 
 
-def shift_left(n: Expression, by: Expression) -> Expression:
-    kept = 2 ** min_(by, 30) * n.floor_mod(2 ** (31 - by))
-    top = mul(INT_MIN, (n // 2 ** (31 - by)).floor_mod(2))
-    return cond(by.le(0), n, kept + top)
+def shift_left(n: Expression, amount: Expression) -> Expression:
+    kept = 2 ** min_(amount, 30) * n.floor_mod(2 ** (31 - amount))
+    top = mul(INT_MIN, (n // 2 ** (31 - amount)).floor_mod(2))
+    return cond(amount.le(0), n, kept + top)
 
 
-def shift_right(n: Expression, by: Expression) -> Expression:
-    return cond(by.ge(31), sign(n), n // 2**by)
+def shift_right(n: Expression, amount: Expression) -> Expression:
+    return cond(amount.ge(31), sign(n), n // 2**amount)

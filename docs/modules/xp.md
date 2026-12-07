@@ -91,10 +91,10 @@ function #bs.xp:add_progress.in {progress:0.25}
 
 ```mcfunction
 # Once (execute on you)
-function #bs.xp:get_max_points
+function #bs.xp:get_required_points
 
 # See the result (execute on you)
-tellraw @a [{"text":"I need a total of "},{"score":{"name":"$xp.get_max_points","objective":"bs.out"}},{"text":" points to pass to the next level"}]
+tellraw @a [{"text":"I need a total of "},{"nbt":"out","storage":"bs.xp:get_required_points"},{"text":" points to pass to the next level"}]
 ```
 
 ---
@@ -111,7 +111,7 @@ tellraw @a [{"text":"I need a total of "},{"score":{"name":"$xp.get_max_points",
 function #bs.xp:get_remaining_points
 
 # See the result (execute on you)
-tellraw @a [{"text":"I need "},{"score":{"name":"$xp.get_remaining_points","objective":"bs.out"}},{"text":" points to pass to the next level"}]
+tellraw @a [{"text":"I need "},{"nbt":"out","storage":"bs.xp:get_remaining_points"},{"text":" points to pass to the next level"}]
 ```
 
 ---
@@ -128,7 +128,7 @@ tellraw @a [{"text":"I need "},{"score":{"name":"$xp.get_remaining_points","obje
 function #bs.xp:get_total_points
 
 # See the result (execute on you)
-tellraw @a [{"text":"I have "},{"score":{"name":"$xp.get_total_points","objective":"bs.out"}},{"text":" total points"}]
+tellraw @a [{"text":"I have "},{"nbt":"out","storage":"bs.xp:get_total_points"},{"text":" total points"}]
 ```
 
 ---
@@ -138,14 +138,14 @@ tellraw @a [{"text":"I have "},{"score":{"name":"$xp.get_total_points","objectiv
 ```{feature} bs.xp:get_progress
 ```
 
-*Example: get the fill percentage of the xp bar*
+*Example: get the fraction of the xp bar that is filled*
 
 ```mcfunction
 # Once (execute on you)
-function #bs.xp:get_progress {scale:100}
+function #bs.xp:get_progress
 
 # See the result
-tellraw @a [{"text":"My experience bar is filled at "},{"score":{"name":"$xp.get_progress","objective":"bs.out"}},{"text":"/100"}]
+tellraw @a [{"text":"My experience bar is filled at "},{"nbt":"out","storage":"bs.xp:get_progress"},{"text":" of its length"}]
 ```
 
 ---
@@ -159,7 +159,7 @@ tellraw @a [{"text":"My experience bar is filled at "},{"score":{"name":"$xp.get
 
 ```mcfunction
 # Once (execute on you)
-function #bs.xp:set_levels {levels:42}
+function #bs.xp:set_levels.in {levels:42}
 
 # See the result
 # look at your XP bar in survival mode
@@ -176,7 +176,7 @@ function #bs.xp:set_levels {levels:42}
 
 ```mcfunction
 # Once (execute on you)
-function #bs.xp:set_points {points:42}
+function #bs.xp:set_points.in {points:42}
 
 # See the result
 # look at your XP bar in survival mode
@@ -193,7 +193,7 @@ function #bs.xp:set_points {points:42}
 
 ```mcfunction
 # Once (execute on you)
-function #bs.xp:set_total_points {points:42}
+function #bs.xp:set_total_points.in {points:42}
 
 # See the result
 # look at your XP bar in survival mode
@@ -206,11 +206,15 @@ function #bs.xp:set_total_points {points:42}
 ```{feature} bs.xp:set_progress
 ```
 
+```{tip}
+The [cooldown guide](../guides/cooldown.md) uses the bar to show the cooldown of an ability.
+```
+
 *Example: set your bar at 50%*
 
 ```mcfunction
 # Once
-function #bs.xp:set_progress {progress:0.5}
+function #bs.xp:set_progress.in {progress:0.5}
 
 # See the result
 # look at your XP bar in survival mode

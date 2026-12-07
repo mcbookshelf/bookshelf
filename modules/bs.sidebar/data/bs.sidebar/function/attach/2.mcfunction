@@ -1,0 +1,61 @@
+# ------------------------------------------------------------------------------------------------------------
+# Copyright (c) 2026 Gunivers
+#
+# This file is part of the Bookshelf project (https://github.com/mcbookshelf/bookshelf).
+#
+# This source code is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+#
+# Conditions:
+# - You may use this file in compliance with the MPL v2.0
+# - Any modifications must be documented and disclosed under the same license
+#
+# For more details, refer to the MPL v2.0.
+# ------------------------------------------------------------------------------------------------------------
+
+data modify storage bs.sidebar: lines set value [{left:"",right:""},{left:"",right:""}]
+data modify storage bs.sidebar: lines[0] merge from storage bs.sidebar:attach in.contents[0]
+data modify storage bs.sidebar: lines[1] merge from storage bs.sidebar:attach in.contents[1]
+data remove storage bs.sidebar: sides
+data modify storage bs.sidebar: sides append from storage bs.sidebar: lines[].left
+data modify storage bs.sidebar: sides append from storage bs.sidebar: lines[].right
+
+loot replace block ~ ~ ~ container.0 loot {pools:[{rolls:1,entries:[{type:"item",name:"egg",modifier:[{type:"set_lore",entity:"this",mode:"replace_all",lore:[{storage:"bs.sidebar:",nbt:"sides[0]",interpret:true},{storage:"bs.sidebar:",nbt:"sides[1]",interpret:true},{storage:"bs.sidebar:",nbt:"sides[2]",interpret:true},{storage:"bs.sidebar:",nbt:"sides[3]",interpret:true}]}]}]}]}
+data modify storage bs.sidebar: resolved set from block ~ ~ ~ item.components.minecraft:lore
+execute store success score #r bs.ctx run data modify block ~ ~ ~ item.components.minecraft:lore set from storage bs.sidebar: sides
+execute if score #r bs.ctx matches 1 run data remove storage bs.sidebar: sides
+execute if score #r bs.ctx matches 1 run data modify storage bs.sidebar: sides set from block ~ ~ ~ item.components.minecraft:lore
+execute unless data storage bs.sidebar: sides[3] run return fail
+
+$execute store success score #s bs.ctx run scoreboard players set $0 $(objective) 0
+execute if score #s bs.ctx matches 0 run return fail
+$scoreboard players reset $2 $(objective)
+$scoreboard players reset $3 $(objective)
+$scoreboard players reset $4 $(objective)
+$scoreboard players reset $5 $(objective)
+$scoreboard players reset $6 $(objective)
+$scoreboard players reset $7 $(objective)
+$scoreboard players reset $8 $(objective)
+$scoreboard players reset $9 $(objective)
+$scoreboard players reset $10 $(objective)
+$scoreboard players reset $11 $(objective)
+$scoreboard players reset $12 $(objective)
+$scoreboard players reset $13 $(objective)
+$scoreboard players reset $14 $(objective)
+$scoreboard players display name $0 $(objective) {storage:"bs.sidebar:",nbt:"sides[0]",interpret:true}
+$scoreboard players display numberformat $0 $(objective) fixed {storage:"bs.sidebar:",nbt:"sides[2]",interpret:true}
+$scoreboard players set $1 $(objective) -1
+$scoreboard players display name $1 $(objective) {storage:"bs.sidebar:",nbt:"sides[1]",interpret:true}
+$scoreboard players display numberformat $1 $(objective) fixed {storage:"bs.sidebar:",nbt:"sides[3]",interpret:true}
+
+$data remove storage bs.sidebar: entries.'$(objective)'
+execute if score #r bs.ctx matches 0 run return 1
+data modify storage bs.sidebar: entry set value {refresh:[{t:"name $0",f:"",i:0},{t:"name $1",f:"",i:1},{t:"numberformat $0",f:"fixed ",i:2},{t:"numberformat $1",f:"fixed ",i:3}]}
+execute store success storage bs.sidebar: entry.refresh[0].keep byte 1 run data modify storage bs.sidebar: resolved[0] set from storage bs.sidebar: sides[0]
+execute store success storage bs.sidebar: entry.refresh[1].keep byte 1 run data modify storage bs.sidebar: resolved[1] set from storage bs.sidebar: sides[1]
+execute store success storage bs.sidebar: entry.refresh[2].keep byte 1 run data modify storage bs.sidebar: resolved[2] set from storage bs.sidebar: sides[2]
+execute store success storage bs.sidebar: entry.refresh[3].keep byte 1 run data modify storage bs.sidebar: resolved[3] set from storage bs.sidebar: sides[3]
+data remove storage bs.sidebar: entry.refresh[{keep:0b}]
+function bs.sidebar:attach/entry
+$data modify storage bs.sidebar: entries.'$(objective)' set from storage bs.sidebar: entry
+return 1

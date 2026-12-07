@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:entity_scores",
+  "entity": "this",
+  "scores": {
+    "bs.link.to": {
+      "type": "minecraft:score",
+      "target": {
+        "type": "minecraft:fixed",
+        "name": "#l"
+      },
+      "score": "bs.ctx"
+    }
+  }
+}
