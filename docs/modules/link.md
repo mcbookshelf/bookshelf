@@ -15,665 +15,542 @@ Link entities together so their positions and rotations stay synchronized.
 -- Friedrich Nietzsche
 ```
 
-```{important}
-This module uses scaled integers and can overflow when coordinates are higher than 2,000,000.
+---
+
+## Functions
+
+The following functions are available in this module.
+
+---
+
+### Create link
+
+```{feature} bs.link:create_link
+```
+
+*Example: link armor stands to the nearest sheep*
+
+```mcfunction
+# Once
+execute as @e[type=armor_stand] at @n[type=sheep] run function #bs.link:create_link
 ```
 
 ---
 
-## 🔧 Functions
+### Follow local position
 
-You can find below all functions available in this module.
-
----
-
-### Create Link
-
-```{function} #bs.link:create_link_ata
-
-Create a link between the entity executing the function and the entity closest to the execution position.
-
-:Inputs:
-  **Execution `as <entities>`**: Child entities that you wish to link to a parent.
-
-  **Execution `at <entity>` or `positioned <x> <y> <z>`**: Use the nearest entity as the parent.
-
-:Outputs:
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-  **Scores `@s bs.link.l[x,y,z,h,v]`**: Local position and rotation relative to the parent entity.
-
-  **Scores `@s bs.link.to`**: ID of the parent entity to which it is linked.
+```{feature} bs.link:follow_local_pos
 ```
 
-*Example: Link armor stands to the nearest sheep:*
+*Example: make armor stands turn around you*
 
 ```mcfunction
 # Once
-execute as @e[type=armor_stand] at @e[type=sheep,limit=1,sort=nearest] run function #bs.link:create_link_ata
-```
-
-```{important}
-You should generally avoid changing output scores, as they serve as parameters for other link functions. Therefore, it is recommended to exclusively let Bookshelf handle them.
-```
-
-> **Credits**: Aksiome, Leirof
-
----
-
-### Imitate Behaviors
-
-::::{tab-set}
-:::{tab-item} Pos & Rot
-
-```{function} #bs.link:imitate_pos_and_rot
-
-Replace the entity at its relative position and local rotation. This operation repeated in a loop simulates the movements and rotations of the parent entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-  **Scores `@s bs.link.l[h,v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved to maintain its relative position and local rotation relative to the parent entity.
-```
-
-*Example: Make armor stands mimic your moves:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
+execute as @e[type=armor_stand] run function #bs.link:create_link
 
 # In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_pos_and_rot
+execute as @e[predicate=bs.link:has_link] run function #bs.link:follow_local_pos
 ```
 
-:::
-:::{tab-item} Position
-
-```{function} #bs.link:imitate_pos
-
-Replace the entity at its relative position. This operation repeated in a loop simulates the movements of the parent entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved to maintain its relative position with the parent entity.
-```
-
-*Example: Make armor stands mimic your moves:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_pos
-```
-
-:::
-:::{tab-item} Rotation
-
-```{function} #bs.link:imitate_rot
-
-Replace the entity at its local rotation. This operation repeated in a loop simulates the rotation of the parent entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.l[h,v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved to maintain its local rotation relative to the parent entity.
-```
-
-*Example: Make armor stands mimic your moves:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_rot
-```
-
-:::
-:::{tab-item} Single Axis
-
-```{function} #bs.link:imitate_pos_[x|y|z]
-
-Replace the entity at its relative position along an axis. This operation repeated in a loop simulates the movements of the parent entity on a single axis.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Score `@s bs.link.r[x|y|z]`**: Relative position to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved to maintain its relative position with the parent entity on a single axis.
-```
-
-*Example: Make armor stands mimic your moves:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_pos_x
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_pos_y
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_pos_z
-```
-
-:::
-:::{tab-item} Single Angle
-
-```{function} #bs.link:imitate_rot_[h|v]
-
-Replace the entity at its horizontal or vertical local rotation. This operation repeated in a loop simulates the rotation of the parent entity on a single rotation axis.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Score `@s bs.link.l[h|v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved to maintain its local rotation relative to the parent entity on a single rotation axis.
-```
-
-*Example: Make armor stands mimic your moves:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_rot_h
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:imitate_rot_v
-```
-
-:::
-::::
-
-```{important}
-While chaining behavior functions is possible, it's not advisable because it involves repeatedly fetching coordinates, performing computations, and applying them. Instead, consider creating [custom behaviors](#custom-behaviors).
-```
-
-> **Credits**: Aksiome, Leirof
-
----
-
-### Keep Local Position
-
-```{function} #bs.link:keep_local_pos
-
-Keep the local position relative to the parent entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.l[x,y,z]`**: Local position relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved to maintain its local position relative to the parent entity.
-```
-
-*Example: Make armor stands lock to your rotation:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:keep_local_pos
-```
-
-```{dropdown} What is a Local Position?
+```{dropdown} What is a local position?
 :color: info
 :icon: question
 
-Unlike relative coordinates, this reference frame considers the entity's rotation. Therefore, when the parent entity rotates, the child entity rotates around it. For those familiar with Minecraft commands, local coordinates are available through the `^` symbol.
+Unlike relative coordinates, local coordinates follow the rotation of the entity. When the parent turns, the child turns around it. In commands, local coordinates use the `^` symbol.
 ```
-
-> **Credits**: Aksiome, Leirof
 
 ---
 
-### Mirror Plane
+### Follow position
 
-```{function} #bs.link:mirror_[x|z]_plane
+:::::{tab-set}
+::::{tab-item} x,y,z
 
-Mirror the position and rotation of an entity along a plane.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-  **Scores `@s bs.link.l[h,v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved such as it mirrors the relative position and rotation of the parent entity.
+```{feature} bs.link:follow_pos/xyz
 ```
 
-*Example: Make armor stands mirror your position and rotation along a plane:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:mirror_x_plane
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:mirror_z_plane
-```
-
-> **Credits**: Aksiome
-
----
-
-### Mirror Point
-
-```{function} #bs.link:mirror_point_ata
-
-Mirror the position and rotation of an entity around a given point.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Execution `at <entity>` or `positioned <x> <y> <z>`**: Position of the point around which the entity is mirrored.
-
-:Outputs:
-  **State**: The entity is moved such as it mirrors the position and rotation of the parent entity around the given point.
-```
-
-*Example: Make armor stands mirror your position and rotation around 0 0 0:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] positioned 0 0 0 run function #bs.link:mirror_point_ata
-```
-
-> **Credits**: Aksiome
-
----
-
-### Relationships
-
-::::{tab-set}
-:::{tab-item} As Children
-
-```{function} #bs.link:as_children {run:<command>}
-
-Execute a command as child entities linked to the executing parent entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Execute as parent entities that must have valid child entities.
-
-:Outputs:
-  **Return**: Fails if the execution entity has no linked child entities.
-```
-
-*Example: Execute a command as all armor stand children:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-function #bs.link:as_children {run:"say Hello World"}
-```
-
-:::
-:::{tab-item} As Parent
-
-```{function} #bs.link:as_parent {run:<command>}
-
-Execute a command as the parent entity linked to the executing child entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Execute as child entities that must have a valid parent entity.
-
-:Outputs:
-  **Return**: Fails if the execution entity has no linked parent entity.
-```
-
-*Example: Execute a command as the parent of an armor stand:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-execute as @n[type=armor_stand] run function #bs.link:as_parent {run:"say Hello World"}
-```
-
-:::
-:::{tab-item} At Children
-
-```{function} #bs.link:at_children {run:<command>}
-
-Execute a command at the location of child entities linked to the executing parent entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Execute as parent entities that must have valid child entities.
-
-:Outputs:
-  **Return**: Fails if the execution entity has no linked child entities.
-```
-
-*Example: Execute a command at the location of all armor stand children:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-function #bs.link:at_children {run:"summon lightning_bolt"}
-```
-
-:::
-:::{tab-item} At Parent
-
-```{function} #bs.link:at_parent {run:<command>}
-
-Execute a command at the location of the parent entity linked to the executing child entity.
-
-:Inputs:
-  **Execution `as <entities>`**: Execute as child entities that must have a valid parent entity.
-
-:Outputs:
-  **Return**: Fails if the execution entity has no linked parent entity.
-```
-
-*Example: Execute a command at the location of the parent of an armor stand:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-execute as @n[type=armor_stand] run function #bs.link:at_parent {run:"summon lightning_bolt"}
-```
-
-:::
 ::::
+::::{tab-item} x
 
-> **Credits**: Aksiome
-
----
-
-### Remove Link
-
-```{function} #bs.link:remove_link
-
-Removes an existing link between entities. When executed on a parent entity, it removes all child entities from the link. It does not reset the `bs.id` of entities.
-
-:Inputs:
-  **Execution `as <entities>`**: Child or parent entities that you want to unlink.
-
-:Outputs:
-  **Scores `<children> bs.link.[...]`**: Resets all link-related scores.
+```{feature} bs.link:follow_pos/x
 ```
 
-*Example: Unlink the nearest armor stand from a sheep:*
+::::
+::::{tab-item} y
+
+```{feature} bs.link:follow_pos/y
+```
+
+::::
+::::{tab-item} z
+
+```{feature} bs.link:follow_pos/z
+```
+
+::::
+:::::
+
+*Example: make armor stands follow your moves*
 
 ```mcfunction
 # Once
-execute as @e[type=armor_stand] at @e[type=sheep,limit=1,sort=nearest] run function #bs.link:create_link_ata
+execute as @e[type=armor_stand] run function #bs.link:create_link
+
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:follow_pos/xyz
+```
+
+---
+
+### Follow rotation
+
+:::::{tab-set}
+::::{tab-item} h,v
+
+```{feature} bs.link:follow_rot/hv
+```
+
+::::
+::::{tab-item} h
+
+```{feature} bs.link:follow_rot/h
+```
+
+::::
+::::{tab-item} v
+
+```{feature} bs.link:follow_rot/v
+```
+
+::::
+:::::
+
+*Example: make armor stands turn with you*
+
+```mcfunction
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:follow_rot/hv
+```
+
+---
+
+### Follow position and rotation
+
+```{feature} bs.link:follow_pos_and_rot
+```
+
+*Example: make armor stands follow your moves and turns*
+
+```mcfunction
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:follow_pos_and_rot
+```
+
+---
+
+### Invert position
+
+:::::{tab-set}
+::::{tab-item} x,y,z
+
+```{feature} bs.link:invert_pos/xyz
+```
+
+::::
+::::{tab-item} x
+
+```{feature} bs.link:invert_pos/x
+```
+
+::::
+::::{tab-item} y
+
+```{feature} bs.link:invert_pos/y
+```
+
+::::
+::::{tab-item} z
+
+```{feature} bs.link:invert_pos/z
+```
+
+::::
+:::::
+
+*Example: make armor stands do the opposite of your moves*
+
+```mcfunction
+# Once
+execute as @e[type=armor_stand] run function #bs.link:create_link
+
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:invert_pos/xyz
+```
+
+```{admonition} Invert updates the link
+:class: info
+
+To invert a move, the entity compares the parent with its last position, so each call rewrites the link scores of what it inverts. Don't mix inverted moves with `#bs.link:update_link` or `#bs.link:follow_local_pos` on the same entity.
+```
+
+---
+
+### Invert rotation
+
+:::::{tab-set}
+::::{tab-item} h,v
+
+```{feature} bs.link:invert_rot/hv
+```
+
+::::
+::::{tab-item} h
+
+```{feature} bs.link:invert_rot/h
+```
+
+::::
+::::{tab-item} v
+
+```{feature} bs.link:invert_rot/v
+```
+
+::::
+:::::
+
+*Example: make armor stands turn the other way*
+
+```mcfunction
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:invert_rot/hv
+```
+
+---
+
+### Invert position and rotation
+
+```{feature} bs.link:invert_pos_and_rot
+```
+
+*Example: make armor stands do the opposite of your moves and turns*
+
+```mcfunction
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:invert_pos_and_rot
+```
+
+---
+
+### Mirror plane
+
+:::::{tab-set}
+::::{tab-item} x
+
+```{feature} bs.link:mirror_plane/x
+```
+
+::::
+::::{tab-item} y
+
+```{feature} bs.link:mirror_plane/y
+```
+
+::::
+::::{tab-item} z
+
+```{feature} bs.link:mirror_plane/z
+```
+
+::::
+:::::
+
+*Example: make armor stands mirror you across a plane*
+
+```mcfunction
+# Once
+execute as @e[type=armor_stand] run function #bs.link:create_link
+
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #bs.link:mirror_plane/x
+```
+
+---
+
+### Mirror point
+
+```{feature} bs.link:mirror_point
+```
+
+*Example: make armor stands mirror you around 0 0 0*
+
+```mcfunction
+# Once
+execute as @e[type=armor_stand] run function #bs.link:create_link
+
+# In a loop
+execute as @e[predicate=bs.link:has_link] positioned 0 0 0 run function #bs.link:mirror_point
+```
+
+---
+
+### Remove link
+
+```{feature} bs.link:remove_link
+```
+
+*Example: unlink the nearest armor stand*
+
+```mcfunction
+# Once
 execute as @n[type=armor_stand] run function #bs.link:remove_link
 ```
 
-> **Credits**: Aksiome
-
 ---
 
-### Reverse Behaviors
+### Run on children
 
-::::{tab-set}
-:::{tab-item} Pos & Rot
+:::::{tab-set}
+::::{tab-item} As
 
-```{function} #bs.link:reverse_pos_and_rot
-
-Determine the rotation and movement made by the parent entity, and reproduce them in the opposite direction.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-  **Scores `@s bs.link.l[h,v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved and rotated opposingly to the movements and rotations of the parent entity.
+```{feature} bs.link:as_children
 ```
 
-*Example: Make armor stands invert your moves and rotations:*
+*Example: make the children of an entity say hello*
 
 ```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_pos_and_rot
+execute as @n[type=sheep] run function #bs.link:as_children.in {run:"say Hello World"}
 ```
 
-:::
-:::{tab-item} Position
-
-```{function} #bs.link:reverse_pos
-
-Determine the movement made by the parent entity, and reproduce it in the opposite direction.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved opposingly to the movements of the parent entity.
-```
-
-*Example: Make armor stands do the opposite of your moves:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_pos
-```
-
-:::
-:::{tab-item} Rotation
-
-```{function} #bs.link:reverse_rot
-
-Determine the rotation performed by the parent entity, and reproduce it in the opposite direction.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Scores `@s bs.link.l[h,v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is rotated opposingly to the rotations of the parent entity.
-```
-
-*Example: Make armor stands invert your rotations:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_rot
-```
-
-:::
-:::{tab-item} Single Axis
-
-```{function} #bs.link:reverse_pos_[x|y|z]
-
-Determine the movement made by the parent entity along a single axis, and reproduce it in the opposite direction.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Score `@s bs.link.r[x|y|z]`**: Relative position to the parent entity.
-
-:Outputs:
-  **State**: The entity is moved opposingly to the movements of the parent entity along a single axis.
-```
-
-*Example: Make armor stands do the opposite of your moves along an axis:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_pos_x
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_pos_y
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_pos_z
-```
-
-:::
-:::{tab-item} Single Angle
-
-```{function} #bs.link:reverse_rot_[h|v]
-
-Determine the rotation performed by the parent entity along a rotation axis, and reproduce it in the opposite direction.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-  **Score `@s bs.link.l[h|v]`**: Local rotation relative to the parent entity.
-
-:Outputs:
-  **State**: The entity is rotated opposingly to the rotations of the parent entity.
-```
-
-*Example: Make armor stands invert your rotations along a rotation axis:*
-
-```mcfunction
-# Once
-execute as @e[type=armor_stand] run function #bs.link:create_link_ata
-
-# In a loop
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_rot_h
-# Or
-execute as @e[predicate=bs.link:has_link] run function #bs.link:reverse_rot_v
-```
-
-:::
 ::::
+::::{tab-item} At
 
-```{important}
-While chaining behavior functions is possible, it's not advisable because it involves repeatedly fetching coordinates, performing computations, and applying them. Instead, consider creating [custom behaviors](#custom-behaviors).
+```{feature} bs.link:at_children
 ```
 
-> **Credits**: Aksiome, Leirof
+*Example: strike lightning at the children of an entity*
+
+```mcfunction
+execute as @n[type=sheep] run function #bs.link:at_children.in {run:"summon lightning_bolt"}
+```
+
+::::
+:::::
 
 ---
 
-### Update Link
+### Run on parent
 
-```{function} #bs.link:update_link
+:::::{tab-set}
+::::{tab-item} As
 
-Update scores that represent the link between an entity and its parent.
-
-:Inputs:
-  **Execution `as <entities>`**: Executing entities that must be linked to another entity.
-
-:Outputs:
-  **Scores `@s bs.link.r[x,y,z]`**: Relative position to the parent entity.
-
-  **Scores `@s bs.link.l[x,y,z,h,v]`**: Local position and rotation relative to the parent entity.
+```{feature} bs.link:as_parent
 ```
 
-*Example: Update armor stands link:*
+*Example: make the parent of an armor stand say hello*
+
+```mcfunction
+execute as @n[type=armor_stand] run function #bs.link:as_parent.in {run:"say Hello World"}
+```
+
+::::
+::::{tab-item} At
+
+```{feature} bs.link:at_parent
+```
+
+*Example: strike lightning at the parent of an armor stand*
+
+```mcfunction
+execute as @n[type=armor_stand] run function #bs.link:at_parent.in {run:"summon lightning_bolt"}
+```
+
+::::
+:::::
+
+---
+
+### Update link
+
+```{feature} bs.link:update_link
+```
+
+*Example: keep the position the armor stands were moved to*
 
 ```mcfunction
 # Once
 execute as @e[type=armor_stand,predicate=bs.link:has_link] run function #bs.link:update_link
 ```
 
-```{important}
-You usually don't need to call this function while using others. However, if you move a child entity and want to maintain the new connection it forms with the parent, updating the link is necessary to prevent changes from being reversed.
+---
+
+## Predicates
+
+The following predicates are available in this module.
+
+---
+
+### Has link
+
+```{feature} bs.link:has_link
 ```
 
-> **Credits**: Aksiome, Leirof
-
----
-
-## 👁️ Predicates
-
-You can find below all predicates available in this module.
-
----
-
-### Has Link
-
-**`bs.link:has_link`**
-
-Determine if an entity has a `bs.link.to` score.
-
-> **Credits**: Aksiome
-
----
-
-### Link Equal
-
-```{function} bs.link:link_equal
-
-Find an entity that has the same `bs.link.to` as the input value.
-
-:Inputs:
-  **Score `$link.to bs.in`**: Value to check against.
-```
-
-*Example: Find the entity that has a `bs.link.to` equal to 1:*
+*Example: say hello if the entity is linked*
 
 ```mcfunction
-scoreboard players set $link.to bs.in 1
-execute as @n[predicate=bs.link:link_equal] run say I'm the one
+execute if predicate bs.link:has_link run say I have a parent
 ```
 
-> **Credits**: Aksiome
+---
+
+### Linked to
+
+```{feature} bs.link:linked_to
+```
+
+*Example: find the children of the parent with the id 1*
+
+```mcfunction
+data modify storage bs.link:linked_to in set value {id:1}
+execute as @e[predicate=bs.link:linked_to] run say I'm a child
+```
 
 ---
 
-(custom-behaviors)=
-## 🎓 Custom Behaviors
+(custom-moves)=
+## Custom moves
 
-This module allows you to combine multiple behaviors to create your very own optimized custom one.
+Each move of this module is a function tag that chains parts. Chain the parts you want in your own function tag to build a custom move, still in a single teleport.
 
----
+Start the tag with `#bs.link:move/init`, end it with `#bs.link:move/apply`, and put one part for each coordinate or angle the entity must follow or invert between them. A coordinate or angle without a part doesn't change.
 
-To create a new behavior, you first need to create a new function tag. The tag must start with `#bs.link:behaviors/setup` and end with `#bs.link:behaviors/apply`. Between those 2 functions you are free to use any behaviors that are provided inside the `#bs.link:behaviors` folder.
+```{admonition} Performance
+:class: tip
 
-*Example: This is how `#bs.link:mirror_x_plane` is implemented inside bookshelf:*
+`#bs.link:move/init` reads where the entity and its parent are, once for the whole move. Each part then runs a few commands, and a coordinate or angle without a part costs nothing.
+```
+
+*Example: `#bs.link:mirror_plane/x` is this tag*
 
 ```json
 {
   "values": [
-    "#bs.link:behaviors/setup",
-    "#bs.link:behaviors/reverse_pos_x",
-    "#bs.link:behaviors/imitate_pos_y",
-    "#bs.link:behaviors/imitate_pos_z",
-    "#bs.link:behaviors/reverse_rot_h",
-    "#bs.link:behaviors/imitate_rot_v",
-    "#bs.link:behaviors/apply"
+    "#bs.link:move/init",
+    "#bs.link:move/invert_x",
+    "#bs.link:move/follow_y",
+    "#bs.link:move/follow_z",
+    "#bs.link:move/invert_h",
+    "#bs.link:move/follow_v",
+    "#bs.link:move/apply"
   ]
 }
 ```
+
+*Example: a custom move that follows the parent on the ground but goes down when it goes up, in `data/my_pack/tags/function/seesaw.json`*
+
+```json
+{
+  "values": [
+    "#bs.link:move/init",
+    "#bs.link:move/follow_x",
+    "#bs.link:move/invert_y",
+    "#bs.link:move/follow_z",
+    "#bs.link:move/apply"
+  ]
+}
+```
+
+```mcfunction
+# In a loop
+execute as @e[predicate=bs.link:has_link] run function #my_pack:seesaw
+```
+
+---
+
+### Apply
+
+```{feature} bs.link:move/apply
+```
+
+---
+
+### Follow parts
+
+:::::{tab-set}
+::::{tab-item} x
+
+```{feature} bs.link:move/follow_x
+```
+
+::::
+::::{tab-item} y
+
+```{feature} bs.link:move/follow_y
+```
+
+::::
+::::{tab-item} z
+
+```{feature} bs.link:move/follow_z
+```
+
+::::
+::::{tab-item} h
+
+```{feature} bs.link:move/follow_h
+```
+
+::::
+::::{tab-item} v
+
+```{feature} bs.link:move/follow_v
+```
+
+::::
+:::::
+
+---
+
+### Init
+
+```{feature} bs.link:move/init
+```
+
+---
+
+### Invert parts
+
+:::::{tab-set}
+::::{tab-item} x
+
+```{feature} bs.link:move/invert_x
+```
+
+::::
+::::{tab-item} y
+
+```{feature} bs.link:move/invert_y
+```
+
+::::
+::::{tab-item} z
+
+```{feature} bs.link:move/invert_z
+```
+
+::::
+::::{tab-item} h
+
+```{feature} bs.link:move/invert_h
+```
+
+::::
+::::{tab-item} v
+
+```{feature} bs.link:move/invert_v
+```
+
+::::
+:::::
 
 ---
 

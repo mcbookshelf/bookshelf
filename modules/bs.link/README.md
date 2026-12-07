@@ -37,8 +37,8 @@ Link entities together so their positions and rotations stay synchronized.
 ### ✨ Features
 
 - Create parent-child relationships between entities
-- Maintain relative positions between linked entities
-- Synchronize rotations between parent and child entities
+- Make children imitate, reverse or mirror the moves and turns of their parent
+- Run commands as or at the parent or the children of an entity
 
 📚 [Documentation](https://docs.mcbookshelf.dev/en/latest/modules/link.html)
 
