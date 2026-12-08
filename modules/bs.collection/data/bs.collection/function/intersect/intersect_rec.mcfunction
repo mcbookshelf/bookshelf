@@ -18,4 +18,4 @@ execute if function bs.collection:utils/contains run function bs.collection:inte
 
 # Next iteration
 data remove storage bs:ctx _.value[0]
-function bs.collection:intersect/intersect_rec
+execute if data storage bs:ctx _.value[0] run function bs.collection:intersect/intersect_rec
