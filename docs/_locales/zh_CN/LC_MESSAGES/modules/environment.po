@@ -88,12 +88,12 @@ msgstr "**命令存储 `bs:out environment.get_biome`**："
 #: ../../modules/environment.md:38 2aeb446df9274fc3acf0ca448e5a753c
 #, python-brace-format
 msgid "{nbt}`compound` Biome data"
-msgstr "{nbt}`compound` 群系数据"
+msgstr "{nbt}`compound` 生物群系数据"
 
 #: ../../modules/environment.md:39 db54dc348d1e497fa38db6263af2e9ab
 #, python-brace-format
 msgid "{nbt}`string` **type**: String representation of the biome ID (e.g., `minecraft:plains`)."
-msgstr "{nbt}`string` **type**: 群系id的完整字符串表示（比如：`minecraft:plains`）。"
+msgstr "{nbt}`string` **type**: 生物群系ID的完整字符串表示（比如：`minecraft:plains`）。"
 
 #: ../../modules/environment.md:40 77abfaf2c6ca4980a3d7bbbd9a5224cc
 #, python-brace-format
@@ -166,7 +166,7 @@ msgstr "**贡献者**：Aksiome、theogiraudet"
 
 #: ../../modules/environment.md:87 9879870285e44959b9d198581910216d
 msgid "Get Celestial Angle"
-msgstr "获取太阳角度"
+msgstr "获取天体角度"
 
 #: ../../modules/environment.md 5ccd6815d6f64275a70e3130dc84db3c
 msgid "Get Current Sun Angle"
@@ -200,7 +200,7 @@ msgstr "*示例：获取当前太阳角度：*"
 
 #: ../../modules/environment.md:119 ccd793db7b1949f3a33c7712842a9d93
 msgid "This feature also works when the `advance_time` game rule is set to false. In such situation, the returned value is the sun's angle at the time of daylight cycle freeze."
-msgstr "即使 doDaylightCycle 游戏规则设为 false，此功能也可使用。此时返回的是昼夜循环冻结时太阳的角度。"
+msgstr "即使 `advance_time` 游戏规则设为 false，此功能也可使用。此时返回的是昼夜循环冻结时太阳的角度。"
 
 #: ../../modules/environment.md 20aaf4ae22ea437ba951afa6c0e487a1
 msgid "Get Current Moon Angle"
@@ -226,7 +226,7 @@ msgstr "*示例：获取当前月亮角度：*"
 
 #: ../../modules/environment.md:152 2354812367874835a5a100a5a57fcdbf
 msgid "This feature also works when the `advance_time` game rule is set to false. In such situation, the returned value is the moon's angle at the time of daylight cycle freeze."
-msgstr "即使 doDaylightCycle 游戏规则设为 false，此功能也可使用。此时返回的是昼夜循环冻结时月亮的角度。"
+msgstr "即使 `advance_time` 游戏规则设为 false，此功能也可使用。此时返回的是昼夜循环冻结时月亮的角度。"
 
 #: ../../modules/environment.md 16f4c49bf9954ba9b8534d156a109bc0
 msgid "Get Sun Angle"
@@ -339,7 +339,7 @@ msgstr "`\"new_moon\"`（id：4，新月）"
 
 #: ../../modules/environment.md:260 12e5c2ea1aae4c4e9e85884b65e6b05e
 msgid "`\"waxing_crescent\"` (id: 5)"
-msgstr "`\"waxing_crescent\"`（id：5，娥眉月）"
+msgstr "`\"waxing_crescent\"`（id：5，蛾眉月）"
 
 #: ../../modules/environment.md:261 58ef177bacee4dd59db545c21113e087
 msgid "`\"first_quarter\"` (id: 6)"
@@ -355,7 +355,7 @@ msgstr "月相循环遵循 Minecraft 的 8 天月相周期。"
 
 #: ../../modules/environment.md:271 1df4afcdcd604b61a53b40250139ada5
 msgid "Look at Celestial Object"
-msgstr "天体运动"
+msgstr "看向天体"
 
 #: ../../modules/environment.md 63c8ff4d156e408ea89ab41af9a6003e
 msgid "Look at Sun"
@@ -372,7 +372,7 @@ msgstr "**执行 `as <entity>`**：要调整朝向的实体。"
 
 #: ../../modules/environment.md:285 901f1e70afb8416487f1a4ba4a0d9661
 msgid "**State**: The entity's rotation is modified to face the sun."
-msgstr "**状态**：实体的旋转会被修改为面向太阳。"
+msgstr "**状态**：实体的旋转角度会被修改为面向太阳。"
 
 #: ../../modules/environment.md:288 71e19558788b4061a2d4a1b13cc10b2f
 msgid "*Example: Make the current entity look at the sun:*"
@@ -388,7 +388,7 @@ msgstr "使执行实体看向月亮。"
 
 #: ../../modules/environment.md:306 6f130c130ae84181ad08bf2af254b9b0
 msgid "**State**: The entity's rotation is modified to face the moon."
-msgstr "**状态**：实体的旋转会被修改为面向月亮。"
+msgstr "**状态**：实体的旋转角度会被修改为面向月亮。"
 
 #: ../../modules/environment.md:309 7df0090e08044b10ac6c736fec931131
 msgid "*Example: Make the current entity look at the moon:*"
@@ -400,7 +400,7 @@ msgstr "👁️ 谓词"
 
 #: ../../modules/environment.md:324 550db1f707124ff4bf6ec4b8fdb03e9f
 msgid "You can find below all predicates available in this module."
-msgstr "你可以在下方找到此模块中的所有可用判据。"
+msgstr "你可以在下方找到此模块中的所有可用谓词。"
 
 #: ../../modules/environment.md:328 71aa386d8abb4162bb0c90b33f4fc206
 msgid "Can It Rain?"
@@ -601,7 +601,7 @@ msgstr "判断蜜蜂当前是否处于睡眠阶段（晴天为 18:32 至 05:27�
 
 #: ../../modules/environment.md:495 dc4e17b974dc44de97d899f1c860d26b
 msgid "Is It Creaking Spawning Time?"
-msgstr "是否为嘎枝怪生成时间？"
+msgstr "是否为嘎枝生成时间？"
 
 #: ../../modules/environment.md:497 0a4c382310cd4973b8eb59f656070a11
 msgid "**`bs.environment:is_creaking_spawning_time`**"
@@ -609,7 +609,7 @@ msgstr "**`bs.environment:is_creaking_spawning_time`**"
 
 #: ../../modules/environment.md:499 351c60f0e94d44938bae42a036b3a073
 msgid "Determine if creakings can currently spawn (between 18:32 and 05:27 in clear weather, or 18:00 and 05:59 in rainy weather)."
-msgstr "判断嘎枝怪当前能否生成（晴天为 18:32 至 05:27，雨天为 18:00 至 05:59）。"
+msgstr "判断嘎枝当前能否生成（晴天为 18:32 至 05:27，雨天为 18:00 至 05:59）。"
 
 #: ../../_templates/comments.md:4 2fe35e1db8a84fc4ba7dfecbea2d7a72
 msgid "**💬 Did it help you?**"
