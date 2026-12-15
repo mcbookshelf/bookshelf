@@ -13,12 +13,10 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $time.hours bs.out -1
-scoreboard players set $time.minutes bs.out -1
-scoreboard players set $time.seconds bs.out -1
+execute in minecraft:overworld run data remove block -30000000 0 1605 LastOutput
+await delay 1t
 
-function #bs.time:get
-
-assert score $time.hours bs.out matches 0..
-assert score $time.minutes bs.out matches 0..
-assert score $time.seconds bs.out matches 0..
+assert function #bs.time:get
+assert result 0..23 run data get storage bs.time:get out.hours
+assert result 0..59 run data get storage bs.time:get out.minutes
+assert result 0..59 run data get storage bs.time:get out.seconds

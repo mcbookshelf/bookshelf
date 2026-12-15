@@ -13,6 +13,11 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$scoreboard players set $time.hours bs.out $(hours)
-$scoreboard players set $time.minutes bs.out $(minutes)
-$scoreboard players set $time.seconds bs.out $(seconds)
+# @cases [ \
+  {dimension:"minecraft:the_nether"}, \
+  {dimension:"minecraft:the_end"} \
+]
+
+execute in minecraft:overworld run data modify block -30000000 0 1605 LastOutput set value {text:"[12:34:56] ",extra:["/me <action>"]}
+$execute in $(dimension) run assert function #bs.time:get
+assert data storage bs.time:get {out:{hours:12,minutes:34,seconds:56}}

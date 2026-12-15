@@ -1,0 +1,17 @@
+> Read the real-world time of the server's clock.
+
+name Time
+slug bookshelf-time
+version 5.0.0
+tags runtime
+
+
+feature function get > Get the hours, minutes and seconds of the server's clock.
+  authors Aksiome
+  contributors Awhikax, RedCoal
+  since 2021/10/30 1.17.1
+  output storage
+    hours: int @ 0..23 > hours
+    minutes: int @ 0..59 > minutes
+    seconds: int @ 0..59 > seconds
+  output success > whether the time could be read, false before the clock's command block has run once

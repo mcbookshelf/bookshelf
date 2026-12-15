@@ -13,9 +13,11 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs:data time.full set string block -30000000 0 1605 LastOutput.text 1 9
-data modify storage bs:data time.hours set string storage bs:data time.full 0 2
-data modify storage bs:data time.minutes set string storage bs:data time.full 3 5
-data modify storage bs:data time.seconds set string storage bs:data time.full 6 8
+data remove storage bs.time:get out
+execute in minecraft:overworld run data modify storage bs.time:get out.hours set string block -30000000 0 1605 LastOutput.text 1 9
+execute unless data storage bs.time:get out run return fail
 
-function bs.time:get/cast with storage bs:data time
+data modify storage bs.time:get out.minutes set string storage bs.time:get out.hours 3 5
+data modify storage bs.time:get out.seconds set string storage bs.time:get out.hours 6 8
+data modify storage bs.time:get out.hours set string storage bs.time:get out.hours 0 2
+return run function bs.time:get/parse with storage bs.time:get out
