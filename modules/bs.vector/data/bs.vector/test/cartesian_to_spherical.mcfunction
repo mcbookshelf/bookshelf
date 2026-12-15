@@ -13,12 +13,17 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.cartesian_to_spherical.0 bs.in 577
-scoreboard players set $vector.cartesian_to_spherical.1 bs.in 577
-scoreboard players set $vector.cartesian_to_spherical.2 bs.in 577
+# @cases [ \
+  {vector:[0.577,0.577,0.577],h:"-45001..-44999",v:"-35266..-35264",r:"999..1000"}, \
+  {vector:[-1,-1,-1],h:"134999..135001",v:"35263..35265",r:"1731..1733"}, \
+  {vector:[0,0,1],h:0,v:0,r:1000}, \
+  {vector:[0,0,-1],h:"179999..180000",v:0,r:1000}, \
+  {vector:[1,0,0],h:"-90001..-89999",v:0,r:1000}, \
+  {vector:[0,5,0],h:0,v:"-90001..-89999",r:5000}, \
+  {vector:[0,0,0],h:0,v:0,r:0} \
+]
 
-function #bs.vector:cartesian_to_spherical {scaling:1000}
-
-assert score $vector.cartesian_to_spherical.0 bs.out matches -45001..-44999
-assert score $vector.cartesian_to_spherical.1 bs.out matches -35266..-35264
-assert score $vector.cartesian_to_spherical.2 bs.out matches 999..1001
+$data modify storage bs.vector:cartesian_to_spherical in set value {vector:$(vector)}
+$assert result $(h) run compute default float bs.vector:cartesian_to_spherical/h 1000
+$assert result $(v) run compute default float bs.vector:cartesian_to_spherical/v 1000
+$assert result $(r) run compute default float bs.vector:cartesian_to_spherical/r 1000

@@ -2,43 +2,36 @@
 
 **`#bs.time:help`**
 
-Access the real-world system time from inside a datapack.
+Read the real-world time of the server's clock.
 
-```{admonition} Enable Command Blocks
+The time comes from the clock of the machine that runs the server, in its time zone. A command block placed by the module reads it once per tick, so the time can be read from any dimension.
+
+```{admonition} Command Blocks
 :class: warning
 
-This module uses a command block to get the system time. For the time to be displayed as intended, be sure that both the `command_blocks_work` and `send_command_feedback` game rules are set to `true`.
+The time is read from the output of a command block. Keep the `command_blocks_work` and `send_command_feedback` game rules set to `true`. Otherwise, the time stops or can't be read.
 ```
-
-## 🔧 Functions
-
-You can find below all functions available in this module.
 
 ---
 
-### System Time
+## Functions
 
-```{function} #bs.time:get
+The following functions are available in this module.
 
-Get the system time corresponding to the real hours, minutes, and seconds.
+---
 
-:Outputs:
-  **Score `$time.hours bs.out`**: System time hours.
+### Get time
 
-  **Score `$time.minutes bs.out`**: System time minutes.
-
-  **Score `$time.seconds bs.out`**: System time seconds.
+```{feature} bs.time:get
 ```
 
-*Example: The moment we all dread:*
+*Example: tell the players what time it is*
 
 ```mcfunction
 function #bs.time:get
 
-tellraw @a [{"text":"It is "},{"score":{"name":"$time.hours","objective":"bs.out"}},{"text":"h, "},{"score":{"name":"$time.minutes","objective":"bs.out"}},{"text":"m and "},{"score":{"name":"$time.seconds","objective":"bs.out"}},{"text":"s. Time to wake up!"}]
+tellraw @a ["It is ",{storage:"bs.time:get",nbt:"out.hours"},"h ",{storage:"bs.time:get",nbt:"out.minutes"},"m and ",{storage:"bs.time:get",nbt:"out.seconds"},"s. Time to wake up!"]
 ```
-
-> **Credits**: Aksiome
 
 ---
 

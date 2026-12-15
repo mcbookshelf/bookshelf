@@ -174,9 +174,9 @@ function #bs.position:add_pos_and_rot.in {scale:0.1}
 ### Convert position
 
 :::::{tab-set}
-::::{tab-item} Canonical to local
+::::{tab-item} World to local
 
-```{feature} bs.position:convert/canonical_to_local
+```{feature} bs.position:world_to_local
 ```
 
 *Example: convert a position that is 10 blocks south of you to your local axes*
@@ -186,16 +186,16 @@ function #bs.position:add_pos_and_rot.in {scale:0.1}
 scoreboard players set @s bs.pos.x 0
 scoreboard players set @s bs.pos.y 0
 scoreboard players set @s bs.pos.z 10
-execute rotated as @s run function #bs.position:convert/canonical_to_local
+execute rotated as @s run function #bs.position:world_to_local
 
 # See the result
 tellraw @a [{text:"Left: ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.x"},color:"gold"},{text:", up: ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.y"},color:"gold"},{text:", forward: ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.z"},color:"gold"}]
 ```
 
 ::::
-::::{tab-item} Local to canonical
+::::{tab-item} Local to world
 
-```{feature} bs.position:convert/local_to_canonical
+```{feature} bs.position:local_to_world
 ```
 
 *Example: convert a position that is 10 blocks in front of you to the axes of the world*
@@ -205,7 +205,7 @@ tellraw @a [{text:"Left: ",color:"dark_gray"},{score:{name:"@s",objective:"bs.po
 scoreboard players set @s bs.pos.x 0
 scoreboard players set @s bs.pos.y 0
 scoreboard players set @s bs.pos.z 10
-execute rotated as @s run function #bs.position:convert/local_to_canonical
+execute rotated as @s run function #bs.position:local_to_world
 
 # See the result
 tellraw @a [{text:"X = ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.x"},color:"gold"},{text:", Y = ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.y"},color:"gold"},{text:", Z = ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.z"},color:"gold"}]
@@ -218,7 +218,7 @@ tellraw @a [{text:"X = ",color:"dark_gray"},{score:{name:"@s",objective:"bs.pos.
 :color: info
 :icon: question
 
-A canonical position is measured along the axes of the world: x, y and z. A local position is measured along the axes of a rotation: left, up and forward. These are the axes of the `^` symbol in commands. When the rotation changes, a local position turns with it.
+A world position is measured along the axes of the world: x, y and z. A local position is measured along the axes of a rotation: left, up and forward. These are the axes of the `^` symbol in commands. When the rotation changes, a local position turns with it.
 ```
 
 ---

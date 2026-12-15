@@ -13,10 +13,12 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.length.0 bs.in 37216
-scoreboard players set $vector.length.1 bs.in 3383
-scoreboard players set $vector.length.2 bs.in 19172
+# @cases [ \
+  {vector:[37.216,3.383,19.172],result:"41999..42001"}, \
+  {vector:[3,4,0],result:"4999..5000"}, \
+  {vector:[-2,-3,-6],result:"6999..7000"}, \
+  {vector:[0,0,0],result:0} \
+]
 
-function #bs.vector:length
-
-assert score $vector.length bs.out matches 42000
+$data modify storage bs.vector:length in set value {vector:$(vector)}
+$assert result $(result) run compute default float bs.vector:length 1000

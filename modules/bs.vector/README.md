@@ -36,8 +36,9 @@ Vector math for datapacks, including rotations and coordinate conversions.
 
 ### ✨ Features
 
-- Find absolute max/min components and perform basis rotations
-- Convert between Cartesian and spherical coordinate systems
+- Compute dot and cross products, lengths, and unit vectors
+- Find the absolute max/min components of a vector
+- Convert between local and world axes, and between Cartesian and spherical coordinates
 
 📚 [Documentation](https://docs.mcbookshelf.dev/en/latest/modules/vector.html)
 

@@ -13,12 +13,14 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.normalize.0 bs.in 37216
-scoreboard players set $vector.normalize.1 bs.in 3383
-scoreboard players set $vector.normalize.2 bs.in 19172
+# @cases [ \
+  {vector:[37216,3383,19172],x:"885..887",y:"79..81",z:"455..457"}, \
+  {vector:[0,-3,0],x:0,y:"-1000..-999",z:0}, \
+  {vector:[0.001,0,0],x:"999..1000",y:0,z:0}, \
+  {vector:[0,0,0],x:0,y:0,z:0} \
+]
 
-function #bs.vector:normalize {scale:1000}
-
-assert score $vector.normalize.0 bs.out matches 885..887
-assert score $vector.normalize.1 bs.out matches 79..81
-assert score $vector.normalize.2 bs.out matches 455..457
+$data modify storage bs.vector:normalize in set value {vector:$(vector)}
+$assert result $(x) run compute default float bs.vector:normalize/x 1000
+$assert result $(y) run compute default float bs.vector:normalize/y 1000
+$assert result $(z) run compute default float bs.vector:normalize/z 1000
