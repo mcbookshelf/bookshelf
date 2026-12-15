@@ -28,11 +28,11 @@
 
 ## ⌚ Bookshelf Time Module
 
-Access the real-world system time from inside a datapack.
+Read the real-world time of the server's clock.
 
 ### ✨ Features
 
-- Get real-world hours, minutes, and seconds
+- Get the hours, minutes and seconds of the server's clock
 
 📚 [Documentation](https://docs.mcbookshelf.dev/en/latest/modules/time.html)
 
