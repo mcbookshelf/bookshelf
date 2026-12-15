@@ -13,7 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-
 # The macro variant takes the input as arguments
 function #bs.generation:on_cuboid/xyz.in {run:"setblock ~ ~ ~ minecraft:lapis_block",size:[2,1,2],with:{}}
 assert block ~ ~ ~ minecraft:lapis_block

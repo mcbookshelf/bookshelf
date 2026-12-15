@@ -13,7 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-
 ## === SETUP ===
 
 data remove storage bs:ward fsm.delay
