@@ -14,17 +14,7 @@ Vector math for datapacks, including rotations and coordinate conversions.
 :class: only-dark
 ```
 
-
-```{button-link} https://www.youtube.com/watch?v=IzASD7R80vQ
-:color: primary
-:shadow:
-:align: center
-
-{octicon}`device-camera-video` Watch a demo
-```
-
 ```{pull-quote}
-
 "With vectors, physics has found a magnificent language."
 
 -- Richard Feynman
@@ -32,503 +22,280 @@ Vector math for datapacks, including rotations and coordinate conversions.
 
 ---
 
-## 🔧 Functions
+## Number providers
 
-You can find below all functions available in this module.
-
----
-
-### Absolute Max
-
-```{function} #bs.vector:abs_max
-
-Get the number furthest to zero, regardless of sign.
-
-:Inputs:
-  **Scores `$vector.abs_max.[0,1,2] bs.in`**: Vector components.
-
-:Outputs:
-  **Return | Score `$vector.abs_max bs.out`**: Component with the value furthest from 0.
-```
-
-*Example: I want to get the max component of the vector (1000, 2000, 3000):*
-
-```mcfunction
-# Define the vector
-scoreboard players set $vector.abs_max.0 bs.in 1000
-scoreboard players set $vector.abs_max.1 bs.in 2000
-scoreboard players set $vector.abs_max.2 bs.in 3000
-
-# Get the max component
-function #bs.vector:abs_max
-
-# Display the result
-tellraw @a [{"text":" Max component: ","color":"dark_gray"},{"score":{"name":"$vector.abs_max","objective":"bs.out"},"color":"gold"}]
-```
-
-> **Credits**: Aksiome, Leirof
+The following float providers are available in this module.
 
 ---
 
-### Absolute Min
+### Absolute max
 
-```{function} #bs.vector:abs_min
-
-Get the number closest to zero, regardless of sign.
-
-:Inputs:
-  **Scores `$vector.abs_min.[0,1,2] bs.in`**: Vector components.
-
-:Outputs:
-  **Return | Score `$vector.abs_min bs.out`**: Component with the value closest to 0.
+```{feature} bs.vector:abs_max
 ```
 
-*Example: I want to get the min component of the vector (1000, 2000, 3000):*
-
-```mcfunction
-# Define the vector
-scoreboard players set $vector.abs_min.0 bs.in 1000
-scoreboard players set $vector.abs_min.1 bs.in 2000
-scoreboard players set $vector.abs_min.2 bs.in 3000
-
-# Get the min component
-function #bs.vector:abs_min
-
-# Display the result
-tellraw @a [{"text":" Min component: ","color":"dark_gray"},{"score":{"name":"$vector.abs_min","objective":"bs.out"},"color":"gold"}]
-```
-
-> **Credits**: Aksiome
-
----
-
-### Basis Rotation 3D
-
-```{function} #bs.vector:basis_rot_3d {scaling:<value>}
-
-Get the equivalent of the vector passed in parameter in a base with a different rotation. Useful to convert absolute/relative positions into local positions.
-
-:Inputs:
-  **Scores `$vector.basis_rot_3d.pos.[0,1,2] bs.in`**: Vector coordinates $=(X,Y,Z)$ in the starting base.
-
-  **Scores `$vector.basis_rot_3d.rot.[0,1] bs.in`**: Horizontal angle $=\phi$ (along $=\hat{y}$) and vertical angle $=\theta$ (along $=\hat{\phi}$) rotation (in degree) from the starting base.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scaling**: Scalar for the function's input and output.
-  :::
-
-:Outputs:
-  **Scores `$vector.basis_rot_3d.[0,1,2] bs.out`**: Vector coordinates $=(X',Y',Z')$ in the target base.
-```
-
-```{admonition} Basis System
-:class: info
-
-This system uses the Minecraft coordinate system. Thus:
-- $\hat{y}$ is the vertical axis.
-- $\phi=0$ (starting point of the horizontal angle) is along the $\hat{z}$ axis.
-- $\theta=0$ (starting point of the vertical angle) is on the horizontal plane.
-```
-
-*Example: A block is located at ~2 ~5 ~10 relative to me, I want to have this position in local coordinate (^? ^? ^?):*
-
-```mcfunction
-# One time
-
-# Relative coordinates (we multiply by 1000 to have more precision on the result, which will also be multiplied by 1000)
-scoreboard players set $vector.basis_rot_3d.pos.0 bs.in 2000
-scoreboard players set $vector.basis_rot_3d.pos.1 bs.in 5000
-scoreboard players set $vector.basis_rot_3d.pos.2 bs.in 10000
-
-# Difference between my rotation (= that of the coordinate grid ^X ^Y ^Z) and the rotation of the Minecraft blocks grid (~X ~Y ~Z)
-function #bs.position:get_rot/hv.in {scale:1000}
-scoreboard players operation $vector.basis_rot_3d.rot.0 bs.in = @s bs.rot.h
-scoreboard players operation $vector.basis_rot_3d.rot.1 bs.in = @s bs.rot.v
-
-# Perform the basic rotation
-function #bs.vector:basis_rot_3d {scaling:1000}
-
-# See the result
-tellraw @a [{"text": "X = ", "color": "dark_gray"},{"score":{"name":"$vector.basis_rot_3d.0", "objective": "bs.out"}, "color": "gold"},{"text":", Y = ", "color": "dark_gray"},{"score":{"name":"$vector.basis_rot_3d.1", "objective": "bs.out"},"color":"gold"},{"text":", Z = ","color":"dark_gray"},{"score":{"name":"$vector.basis_rot_3d.2","objective":"bs.out"},"color":"gold"}]
-```
-
-*Example: I want to have a vector pointing to where I'm looking at, but in relative coordinates ~X ~Y ~Z:*
+*Example: get the component of (1, -3, 2) furthest from 0*
 
 ```mcfunction
 # Once
-
-# Retrieve a vector ^ ^ ^1 corresponding to a vector directed according to the orientation of the entity (we multiply by 1000 to have more precision on the result, which will also be multiplied by 1000)
-scoreboard players set $vector.basis_rot_3d.pos.0 bs.in 0
-scoreboard players set $vector.basis_rot_3d.pos.1 bs.in 0
-scoreboard players set $vector.basis_rot_3d.pos.2 bs.in 1000
-
-# Get the orientation
-function #bs.position:get_rot/hv.in {scale:1000}
-scoreboard players operation $vector.basis_rot_3d.rot.0 bs.in = @s bs.rot.h
-scoreboard players operation $vector.basis_rot_3d.rot.1 bs.in = @s bs.rot.v
-
-# Reversal of the orientation since we want to have the relative orientation of the game grid compared to the orientation of the player (unlike the previous example)
-scoreboard players operation $vector.basis_rot_3d.rot.0 bs.in *= -1 bs.const
-scoreboard players operation $vector.basis_rot_3d.rot.1 bs.in *= -1 bs.const
-
-# Perform the basic rotation
-function #bs.vector:basis_rot_3d {scaling:1000}
-
-# See the result
-tellraw @a [{"text": "X = ", "color": "dark_gray"},{"score":{"name":"$vector.basis_rot_3d.0", "objective": "bs.out"}, "color": "gold"},{"text":", Y = ", "color": "dark_gray"},{"score":{"name":"$vector.basis_rot_3d.1", "objective": "bs.out"},"color":"gold"},{"text":", Z = ","color":"dark_gray"},{"score":{"name":"$vector.basis_rot_3d.2","objective":"bs.out"},"color":"gold"}]
+data modify storage bs.vector:abs_max in set value {vector:[1,-3,2]}
+compute default float bs.vector:abs_max
 ```
-
-> **Credits**: Aksiome, Leirof
 
 ---
 
-### Cartesian to Spherical
+### Absolute min
 
-```{function} #bs.vector:cartesian_to_spherical {scaling:<value>}
-
-Convert cartesian coordinates to spherical coordinates.
-
-:Inputs:
-  **Scores `$vector.cartesian_to_spherical.[0,1,2] bs.in`**: Vector representing the cartesian coordinates $=(X,Y,Z)$.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scaling**: Scalar for the function's input and output.
-  :::
-
-:Outputs:
-  **Scores `$vector.cartesian_to_spherical.[0,1,2] bs.out`**: Vector representing the spherical coordinates $=(H,V,R)$.
+```{feature} bs.vector:abs_min
 ```
 
-```{admonition} Spherical Coordinates
-:class: warning
-
-This system returns non conventional [spherical coordinates](https://en.wikipedia.org/wiki/Spherical_coordinate_system).
-- $H$ (horizontal angle) is along the $\hat{z}$ axis.
-- $V$ (vertical angle) is on the horizontal plane.
-- $R$ is the radial distance.
-```
-
-*Example: I want to convert the vector (1000, 2000, 3000) to spherical coordinates:*
+*Example: get the component of (1, -3, 2) closest to 0*
 
 ```mcfunction
-# Define the vector
-scoreboard players set $vector.cartesian_to_spherical.0 bs.in 1000
-scoreboard players set $vector.cartesian_to_spherical.1 bs.in 2000
-scoreboard players set $vector.cartesian_to_spherical.2 bs.in 3000
-
-# Perform the conversion
-function #bs.vector:cartesian_to_spherical {scaling:1000}
-
-# Display the result
-tellraw @a [{"text":"Spherical coordinates: ","color":"dark_gray"},{"score":{"name":"$vector.cartesian_to_spherical.0","objective":"bs.out"},"color":"gold"},{"text":"°, ","color":"gold"},{"score":{"name":"$vector.cartesian_to_spherical.1","objective":"bs.out"},"color":"gold"},{"text":"°, ","color":"gold"},{"score":{"name":"$vector.cartesian_to_spherical.2","objective":"bs.out"},"color":"gold"}]
+# Once
+data modify storage bs.vector:abs_min in set value {vector:[1,-3,2]}
+compute default float bs.vector:abs_min
 ```
-
-> **Credits**: Aksiome
 
 ---
 
-### Cross Product
-
-```{function} #bs.vector:cross_product {scaling:<value>}
-
-Compute the vector product between $u$ and $v$.
-
-:Inputs:
-  **Scores `$vector.cross_product.u.[0,1,2] bs.in`**: First vector components.
-
-  **Scores `$vector.cross_product.v.[0,1,2] bs.in`**: Second vector components.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scaling**: Scalar for the function's input and output.
-  :::
-
-:Outputs:
-  **Scores `$vector.cross_product.[0,1,2] bs.out`**: Result of the operation $=u \times v$.
-```
-
-*Example: I want to perform $u \times v$ with $u=(1,2,3)$ and $v=(4,5,6):*
-
-```mcfunction
-# Define the vectors
-scoreboard players set $vector.cross_product.u.0 bs.in 100
-scoreboard players set $vector.cross_product.u.1 bs.in 200
-scoreboard players set $vector.cross_product.u.2 bs.in 300
-
-scoreboard players set $vector.cross_product.v.0 bs.in 400
-scoreboard players set $vector.cross_product.v.1 bs.in 500
-scoreboard players set $vector.cross_product.v.2 bs.in 600
-
-# Perform the operation
-function #bs.vector:cross_product {scaling:100}
-
-# Display the result
-tellraw @a [{"text":"Cross product: ","color":"dark_gray"},{"score":{"name":"$vector.cross_product.0","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.cross_product.1","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.cross_product.2","objective":"bs.out"},"color":"gold"}]
-```
-
-> **Credits**: Aksiome, Majoras16
-
----
-
-### Dot Product
-
-```{function} #bs.vector:dot_product {scaling:<value>}
-
-Compute the scalar product between $u$ and $v$.
-
-:Inputs:
-  **Scores `$vector.dot_product.u.[0,1,2] bs.in`**: First vector components.
-
-  **Scores `$vector.dot_product.v.[0,1,2] bs.in`**: Second vector components.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scaling**: Scalar for the function's input and output.
-  :::
-
-:Outputs:
-  **Scores `$vector.dot_product bs.out`**: Result of the operation $=u · v$.
-```
-
-*Example: I want to perform $u \cdot v$ with $u=(1,2,3)$ and $v=(4,5,6):*
-
-```mcfunction
-# Define the vectors
-scoreboard players set $vector.dot_product.u.0 bs.in 100
-scoreboard players set $vector.dot_product.u.1 bs.in 200
-scoreboard players set $vector.dot_product.u.2 bs.in 300
-
-scoreboard players set $vector.dot_product.v.0 bs.in 400
-scoreboard players set $vector.dot_product.v.1 bs.in 500
-scoreboard players set $vector.dot_product.v.2 bs.in 600
-
-# Perform the operation
-function #bs.vector:dot_product {scaling:100}
-
-# Display the result
-tellraw @a [{"text":"Dot product: ","color":"dark_gray"},{"score":{"name":"$vector.dot_product","objective":"bs.out"},"color":"gold"}]
-```
-
-> **Credits**: Aksiome, Majoras16
-
----
-
-### Length
+### Cartesian to spherical
 
 :::::{tab-set}
-::::{tab-item} Length
+::::{tab-item} H
 
-```{function} #bs.vector:length
-
-Compute the norm of the vector.
-
-:Inputs:
-  **Scores `$vector.length.[0,1,2] bs.in`**: Vector components.
-
-:Outputs:
-  **Return | Score `$vector.length bs.out`**: Vector length.
-```
-
-*Example: Compute the length of a vector:*
-
-```mcfunction
-scoreboard players set $vector.length.0 bs.in 1000
-scoreboard players set $vector.length.1 bs.in 2000
-scoreboard players set $vector.length.2 bs.in 3000
-
-function #bs.vector:length
-
-# Display the result
-tellraw @a [{"text":" Vector length: ","color":"dark_gray"},{"score":{"name":"$vector.length","objective":"bs.out"}}]
-```
-
-```{admonition} Performance Tip
-:class: tip
-
-To minimize performance impact, we recommend using the `length_squared` function instead of this one when possible. Computing the length of a vector requires a square root operation, which is computationally intensive, especially in Minecraft.
-
-`length_squared` can be used effectively in these cases:
-- When comparing a vector's length with a given value, compute the square of the given value manually and compare it with the result of `length_squared`.
-- When comparing the lengths of two vectors, compare their `length_squared` results instead of computing their actual lengths.
+```{feature} bs.vector:cartesian_to_spherical/h
 ```
 
 ::::
-::::{tab-item} Length Squared
+::::{tab-item} V
 
-```{function} #bs.vector:length_squared {scaling:<value>}
-
-Compute the squared norm of the vector.
-
-:Inputs:
-  **Scores `$vector.length_squared.[0,1,2] bs.in`**: Vector components.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scaling**: Scalar for the function's input and output.
-  :::
-
-:Outputs:
-  **Return | Score `$vector.length_squared bs.out`**: Vector length squared.
+```{feature} bs.vector:cartesian_to_spherical/v
 ```
 
-*Example: Compute the squared length of a vector:*
+::::
+::::{tab-item} R
 
-```mcfunction
-scoreboard players set $vector.length_squared.0 bs.in 1000
-scoreboard players set $vector.length_squared.1 bs.in 2000
-scoreboard players set $vector.length_squared.2 bs.in 3000
-
-function #bs.vector:length_squared
-
-# Display the result
-tellraw @a [{"text":" Vector length squared: ","color":"dark_gray"},{"score":{"name":"$vector.length_squared","objective":"bs.out"}}]
+```{feature} bs.vector:cartesian_to_spherical/r
 ```
 
 ::::
 :::::
 
-> **Credits**: Aksiome, Leirof
+*Example: get the rotation that looks along the vector (1, 2, 3)*
+
+```mcfunction
+# Once
+data modify storage bs.vector:cartesian_to_spherical in set value {vector:[1,2,3]}
+compute default float bs.vector:cartesian_to_spherical/h
+compute default float bs.vector:cartesian_to_spherical/v
+```
+
+---
+
+### Cross product
+
+:::::{tab-set}
+::::{tab-item} X
+
+```{feature} bs.vector:cross_product/x
+```
+
+::::
+::::{tab-item} Y
+
+```{feature} bs.vector:cross_product/y
+```
+
+::::
+::::{tab-item} Z
+
+```{feature} bs.vector:cross_product/z
+```
+
+::::
+:::::
+
+*Example: compute $a \times b$ with $a=(1,2,3)$ and $b=(4,5,6)$*
+
+```mcfunction
+# Once
+data modify storage bs.vector:cross_product in set value {a:[1,2,3],b:[4,5,6]}
+compute default float bs.vector:cross_product/x
+compute default float bs.vector:cross_product/y
+compute default float bs.vector:cross_product/z
+```
+
+---
+
+### Dot product
+
+```{feature} bs.vector:dot_product
+```
+
+*Example: compute $a \cdot b$ with $a=(1,2,3)$ and $b=(4,5,6)$*
+
+```mcfunction
+# Once
+data modify storage bs.vector:dot_product in set value {a:[1,2,3],b:[4,5,6]}
+compute default float bs.vector:dot_product
+```
+
+---
+
+### Length
+
+```{feature} bs.vector:length
+```
+
+*Example: get the speed of the nearest arrow, in blocks per tick*
+
+```mcfunction
+# Once
+data modify storage bs.vector:length in.vector set from entity @n[type=minecraft:arrow] Motion
+compute default float bs.vector:length
+```
+
+---
+
+### Local to world
+
+:::::{tab-set}
+::::{tab-item} X
+
+```{feature} bs.vector:local_to_world/x
+```
+
+::::
+::::{tab-item} Y
+
+```{feature} bs.vector:local_to_world/y
+```
+
+::::
+::::{tab-item} Z
+
+```{feature} bs.vector:local_to_world/z
+```
+
+::::
+:::::
+
+*Example: get the vector that points 1 block in front of you and 0.5 block above your line of sight, along the world axes*
+
+```mcfunction
+# Once
+data modify storage bs.vector:local_to_world in set value {vector:[0,0.5,1]}
+data modify storage bs.vector:local_to_world in.rotation set from entity @s Rotation
+compute default float bs.vector:local_to_world/x
+compute default float bs.vector:local_to_world/y
+compute default float bs.vector:local_to_world/z
+```
 
 ---
 
 ### Normalize
 
 :::::{tab-set}
-::::{tab-item} Norm
+::::{tab-item} X
 
-```{function} #bs.vector:normalize {scale:<scaling>}
-
-Normalize the vector by putting the length at the given scale while keeping proportions.
-
-:Inputs:
-  **Scores `$vector.normalize.[0,1,2] bs.in`**: Vector components.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scale**: Scalar for the function's output.
-  :::
-
-:Outputs:
-  **Scores `$vector.normalize.[0,1,2] bs.out`**: Normalized vector components.
-```
-
-```{admonition} Performance Tip
-:class: tip
-
-Vector normalization doesn't always require using the length. Often, the `normalize_max_component` function can be used instead. While this method doesn't normalize the length, it simplifies operations and improves performance.
-```
-
-*Example: Normalize the vector (1000, 2000, 3000) with a scale of 1000:*
-
-```mcfunction
-# Define the vector
-scoreboard players set $vector.normalize.0 bs.in 1000
-scoreboard players set $vector.normalize.1 bs.in 2000
-scoreboard players set $vector.normalize.2 bs.in 3000
-
-# Perform the normalization
-function #bs.vector:normalize {scale:1000}
-
-# Display the result
-tellraw @a [{"text":"Normalized vector: ","color":"dark_gray"},{"score":{"name":"$vector.normalize.0","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.normalize.1","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.normalize.2","objective":"bs.out"},"color":"gold"}]
+```{feature} bs.vector:normalize/x
 ```
 
 ::::
-::::{tab-item} Max Component
+::::{tab-item} Y
 
-```{function} #bs.vector:normalize_max_component {scale:<scaling>}
-
-Normalize the vector by placing the largest component at the given scale while keeping proportions.
-
-:Inputs:
-  **Scores `$vector.normalize_max_component.[0,1,2] bs.in`**: Vector components.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scale**: Scalar for the function's output.
-  :::
-
-:Outputs:
-  **Scores `$vector.normalize_max_component.[0,1,2] bs.out`**: Normalized vector components.
-
-  **Score `$vector.normalize_max_component.factor bs.out`**: Normalization factor.
+```{feature} bs.vector:normalize/y
 ```
 
-*Example: Normalize the vector (1000, 2000, 3000) with a scale of 1000:*
+::::
+::::{tab-item} Z
 
-```mcfunction
-# Define the vector
-scoreboard players set $vector.normalize_max_component.0 bs.in 1000
-scoreboard players set $vector.normalize_max_component.1 bs.in 2000
-scoreboard players set $vector.normalize_max_component.2 bs.in 3000
-
-# Perform the fast normalization
-function #bs.vector:normalize_max_component {scale:1000}
-
-# Display the result
-tellraw @a [{"text":"Normalized vector: ","color":"dark_gray"},{"score":{"name":"$vector.normalize_max_component.0","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.normalize_max_component.1","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.normalize_max_component.2","objective":"bs.out"},"color":"gold"}]
+```{feature} bs.vector:normalize/z
 ```
 
 ::::
 :::::
 
-> **Credits**: Aksiome, Leirof
+*Example: get the direction of the vector (1, 2, 3) as a vector of length 1*
+
+```mcfunction
+# Once
+data modify storage bs.vector:normalize in set value {vector:[1,2,3]}
+compute default float bs.vector:normalize/x
+compute default float bs.vector:normalize/y
+compute default float bs.vector:normalize/z
+```
 
 ---
 
-### Spherical to Cartesian
+### Spherical to cartesian
 
-```{function} #bs.vector:spherical_to_cartesian {scaling:<value>}
+:::::{tab-set}
+::::{tab-item} X
 
-Convert spherical coordinates to cartesian coordinates.
-
-:Inputs:
-  **Scores `$vector.spherical_to_cartesian.[0,1,2] bs.in`**: Vector representing the spherical coordinates $=(H,V,R)$.
-
-  **Function macro**:
-  :::{treeview}
-  - {nbt}`compound` Arguments
-    - {nbt}`number` **scaling**: Scalar for the function's input and output.
-  :::
-
-:Outputs:
-  **Scores `$vector.spherical_to_cartesian.[0,1,2] bs.out`**: Vector representing the cartesian coordinates $=(X,Y,Z)$.
+```{feature} bs.vector:spherical_to_cartesian/x
 ```
 
-```{admonition} Spherical Coordinates
-:class: warning
+::::
+::::{tab-item} Y
 
-This system uses non conventional [spherical coordinates](https://en.wikipedia.org/wiki/Spherical_coordinate_system).
-- $H$ (horizontal angle) is along the $\hat{z}$ axis.
-- $V$ (vertical angle) is on the horizontal plane.
-- $R$ is the radial distance.
+```{feature} bs.vector:spherical_to_cartesian/y
 ```
 
-*Example: I want to convert the spherical coordinates $(45°, 30°, 1)$ to cartesian coordinates:*
+::::
+::::{tab-item} Z
+
+```{feature} bs.vector:spherical_to_cartesian/z
+```
+
+::::
+:::::
+
+*Example: get the vector of length 2 that points along the rotation (45°, 30°)*
 
 ```mcfunction
-# Define the spherical coordinates
-scoreboard players set $vector.spherical_to_cartesian.0 bs.in 45000
-scoreboard players set $vector.spherical_to_cartesian.1 bs.in 30000
-scoreboard players set $vector.spherical_to_cartesian.2 bs.in 1000
-
-# Perform the conversion
-function #bs.vector:spherical_to_cartesian {scaling:1000}
-
-# Display the result
-tellraw @a [{"text":"Cartesian coordinates: ","color":"dark_gray"},{"score":{"name":"$vector.spherical_to_cartesian.0","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.spherical_to_cartesian.1","objective":"bs.out"},"color":"gold"},{"text":", ","color":"gold"},{"score":{"name":"$vector.spherical_to_cartesian.2","objective":"bs.out"},"color":"gold"}]
+# Once
+data modify storage bs.vector:spherical_to_cartesian in set value {vector:[45,30,2]}
+compute default float bs.vector:spherical_to_cartesian/x
+compute default float bs.vector:spherical_to_cartesian/y
+compute default float bs.vector:spherical_to_cartesian/z
 ```
 
-> **Credits**: Aksiome
+---
+
+### World to local
+
+:::::{tab-set}
+::::{tab-item} X
+
+```{feature} bs.vector:world_to_local/x
+```
+
+::::
+::::{tab-item} Y
+
+```{feature} bs.vector:world_to_local/y
+```
+
+::::
+::::{tab-item} Z
+
+```{feature} bs.vector:world_to_local/z
+```
+
+::::
+:::::
+
+*Example: a block is at `~2 ~5 ~10` from you, get where it is as `^? ^? ^?`*
+
+```mcfunction
+# Once
+data modify storage bs.vector:world_to_local in set value {vector:[2,5,10]}
+data modify storage bs.vector:world_to_local in.rotation set from entity @s Rotation
+compute default float bs.vector:world_to_local/x
+compute default float bs.vector:world_to_local/y
+compute default float bs.vector:world_to_local/z
+```
 
 ---
 

@@ -13,8 +13,10 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute in minecraft:overworld as B5-0-0-0-1 run function bs.vector:convert/cartesian_to_spherical/compute
-$execute store result score $vector.cartesian_to_spherical.0 bs.out run data get entity B5-0-0-0-1 Rotation[0] $(scaling)
-$execute store result score $vector.cartesian_to_spherical.1 bs.out run data get entity B5-0-0-0-1 Rotation[1] $(scaling)
-data modify entity B5-0-0-0-2 transformation set from storage bs:data vector.distance
-execute store result score $vector.cartesian_to_spherical.2 bs.out run return run data get entity B5-0-0-0-2 transformation.scale[0]
+rotate B5-0-0-0-1 ~ ~
+data modify storage bs.position: rotation set from entity B5-0-0-0-1 Rotation
+
+execute store result score #z bs.ctx run compute default float bs.position:_world_to_local/z
+execute store result score @s bs.pos.y run compute default float bs.position:_world_to_local/y
+execute store result score @s bs.pos.x run compute default float bs.position:_world_to_local/x
+scoreboard players operation @s bs.pos.z = #z bs.ctx

@@ -13,9 +13,14 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute store result entity @s Pos[0] double 0.00000001 run scoreboard players get $vector.normalize.0 bs.in
-execute store result entity @s Pos[1] double 0.00000001 run scoreboard players get $vector.normalize.1 bs.in
-execute store result entity @s Pos[2] double 0.00000001 run scoreboard players get $vector.normalize.2 bs.in
-execute positioned 0.0 0.0 0.0 facing entity @s feet run tp @s ^ ^ ^1
-data modify storage bs:ctx _ set from entity @s Pos
-tp @s -30000000 0 1600 ~ ~
+# @cases [ \
+  {vector:[0,0,1],rotation:[-45,-35.265],x:"576..578",y:"576..578",z:"576..578"}, \
+  {vector:[2,5,10],rotation:[0,0],x:2000,y:5000,z:10000}, \
+  {vector:[10,5,-2],rotation:[90,0],x:"1999..2001",y:"4999..5000",z:"9999..10000"}, \
+  {vector:[0,1,0],rotation:[0,90],x:"-1..0",y:"-1..0",z:"999..1000"} \
+]
+
+$data modify storage bs.vector:local_to_world in set value {vector:$(vector),rotation:$(rotation)}
+$assert result $(x) run compute default float bs.vector:local_to_world/x 1000
+$assert result $(y) run compute default float bs.vector:local_to_world/y 1000
+$assert result $(z) run compute default float bs.vector:local_to_world/z 1000

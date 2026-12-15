@@ -13,12 +13,14 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.spherical_to_cartesian.0 bs.in 15250
-scoreboard players set $vector.spherical_to_cartesian.1 bs.in 42000
-scoreboard players set $vector.spherical_to_cartesian.2 bs.in 8525
+# @cases [ \
+  {vector:[15.25,42,8.525],x:"-1667..-1665",y:"-5705..-5703",z:"6111..6113"}, \
+  {vector:[0,0,2],x:0,y:0,z:2000}, \
+  {vector:[90,0,1],x:"-1001..-999",y:0,z:"-1..0"}, \
+  {vector:[0,-90,3],x:"-1..0",y:"2999..3000",z:"-1..0"} \
+]
 
-function #bs.vector:spherical_to_cartesian {scaling:1000}
-
-assert score $vector.spherical_to_cartesian.0 bs.out matches -1667..-1665
-assert score $vector.spherical_to_cartesian.1 bs.out matches -5704..-5702
-assert score $vector.spherical_to_cartesian.2 bs.out matches 6111..6113
+$data modify storage bs.vector:spherical_to_cartesian in set value {vector:$(vector)}
+$assert result $(x) run compute default float bs.vector:spherical_to_cartesian/x 1000
+$assert result $(y) run compute default float bs.vector:spherical_to_cartesian/y 1000
+$assert result $(z) run compute default float bs.vector:spherical_to_cartesian/z 1000

@@ -13,14 +13,11 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.dot_product.u.0 bs.in 24
-scoreboard players set $vector.dot_product.u.1 bs.in 35
-scoreboard players set $vector.dot_product.u.2 bs.in 42
+# @cases [ \
+  {in:{a:[2.4,3.5,4.2],b:[3.5,4.2,4.5]},result:"41999..42001"}, \
+  {in:{a:[1,0,0],b:[0,1,0]},result:0}, \
+  {in:{a:[1,2,3],b:[-4,5,-6]},result:-12000} \
+]
 
-scoreboard players set $vector.dot_product.v.0 bs.in 35
-scoreboard players set $vector.dot_product.v.1 bs.in 42
-scoreboard players set $vector.dot_product.v.2 bs.in 45
-
-function #bs.vector:dot_product {scaling:10}
-
-assert score $vector.dot_product bs.out matches 420
+$data modify storage bs.vector:dot_product in set value $(in)
+$assert result $(result) run compute default float bs.vector:dot_product 1000

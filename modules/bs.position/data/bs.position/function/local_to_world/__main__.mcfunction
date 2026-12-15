@@ -13,6 +13,10 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$scoreboard players operation $(name).0 $(objective) = @s bs.pos.x
-$scoreboard players operation $(name).1 $(objective) = @s bs.pos.y
-$scoreboard players operation $(name).2 $(objective) = @s bs.pos.z
+rotate B5-0-0-0-1 ~ ~
+data modify storage bs.position: rotation set from entity B5-0-0-0-1 Rotation
+
+execute store result score #z bs.ctx run compute default float bs.position:_local_to_world/z
+execute store result score @s bs.pos.x run compute default float bs.position:_local_to_world/x
+execute store result score @s bs.pos.y run compute default float bs.position:_local_to_world/y
+scoreboard players operation @s bs.pos.z = #z bs.ctx
