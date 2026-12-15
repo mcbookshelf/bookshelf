@@ -69,49 +69,49 @@ $order2[zy]:
   and: z and y
 
 
-feature function on_cuboid/$order3 > Run a command at each position of a cuboid, along $order3.then.
+feature function on_cuboid/${order3} > Run a command at each position of a cuboid, along ${order3.then}.
   since 2026/02/15 26.1
   @position > corner the cuboid starts from
   @dimension > dimension of the cuboid
   $cuboid
 
-feature function on_cuboid_outline/$order3 > Run a command at each position on the outside of a cuboid sized along $order3.and, one layer along $order3.last at a time.
+feature function on_cuboid_outline/${order3} > Run a command at each position on the outside of a cuboid sized along ${order3.and}, one layer along ${order3.last} at a time.
   since 2026/10/11 26.3
   @position > corner the cuboid starts from
   @dimension > dimension of the cuboid
   $cuboid
 
-feature function on_ellipse/$order2 > Run a command at each position inside an ellipse, the size being the one of the rectangle it fits in, along $order2.then.
+feature function on_ellipse/${order2} > Run a command at each position inside an ellipse, the size being the one of the rectangle it fits in, along ${order2.then}.
   since 2026/10/11 26.3
   @position > corner of the rectangle the ellipse fits in
   @dimension > dimension of the ellipse
   $rectangle
 
-feature function on_ellipse_outline/$order2 > Run a command at each position on the edge of an ellipse, the size being the one of the rectangle it fits in, along $order2.then.
+feature function on_ellipse_outline/${order2} > Run a command at each position on the edge of an ellipse, the size being the one of the rectangle it fits in, along ${order2.then}.
   since 2026/10/11 26.3
   @position > corner of the rectangle the ellipse fits in
   @dimension > dimension of the ellipse
   $rectangle
 
-feature function on_ellipsoid/$order3 > Run a command at each position inside an ellipsoid, the size being the one of the cuboid it fits in, along $order3.then.
+feature function on_ellipsoid/${order3} > Run a command at each position inside an ellipsoid, the size being the one of the cuboid it fits in, along ${order3.then}.
   since 2026/10/11 26.3
   @position > corner of the cuboid the ellipsoid fits in
   @dimension > dimension of the ellipsoid
   $cuboid
 
-feature function on_ellipsoid_outline/$order3 > Run a command at each position on the outside of an ellipsoid, the size being the one of the cuboid it fits in, along $order3.then.
+feature function on_ellipsoid_outline/${order3} > Run a command at each position on the outside of an ellipsoid, the size being the one of the cuboid it fits in, along ${order3.then}.
   since 2026/10/11 26.3
   @position > corner of the cuboid the ellipsoid fits in
   @dimension > dimension of the ellipsoid
   $cuboid
 
-feature function on_rectangle/$order2 > Run a command at each position of a rectangle, along $order2.then.
+feature function on_rectangle/${order2} > Run a command at each position of a rectangle, along ${order2.then}.
   since 2026/02/15 26.1
   @position > corner the rectangle starts from
   @dimension > dimension of the rectangle
   $rectangle
 
-feature function on_rectangle_outline/$order2 > Run a command at each position on the edge of a rectangle sized along $order2.and, in no set order.
+feature function on_rectangle_outline/${order2} > Run a command at each position on the edge of a rectangle sized along ${order2.and}, in no set order.
   since 2026/10/11 26.3
   @position > corner the rectangle starts from
   @dimension > dimension of the rectangle

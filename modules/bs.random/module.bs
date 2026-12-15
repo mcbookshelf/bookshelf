@@ -33,19 +33,19 @@ feature function weighted_choice > Select a random value from a list, each with 
   output storage: any > value chosen
   output result: int > index of the value chosen
 
-feature function simplex_noise/$dim > Get the simplex noise value at a position $dim.where.
+feature function simplex_noise/${dim} > Get the simplex noise value at a position ${dim.where}.
   authors Aksiome
   contributors SBtree
-  since $dim.since
+  since ${dim.since}
   input storage
     pos: [int] @ 1..3 > block coordinates, as many as the noise has dimensions
     size: int @ 1..2097152 > width of a noise cell, in blocks: a larger cell gives a smoother noise
     seed: int > seed of the noise: the same seed gives the same noise
   output storage: float @ -1..1 > noise value at the coordinates
 
-feature function fractal_noise/$dim > Get the fractal noise value at a position $dim.where: layers of simplex noise added from coarse to fine.
+feature function fractal_noise/${dim} > Get the fractal noise value at a position ${dim.where}: layers of simplex noise added from coarse to fine.
   authors Aksiome
-  since $dim.since
+  since ${dim.since}
   input storage
     pos: [int] @ 1..3 > block coordinates, as many as the noise has dimensions
     size: int @ 1..2097152 > width of a noise cell, in blocks: a larger cell gives a smoother noise

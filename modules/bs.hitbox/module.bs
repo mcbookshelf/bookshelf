@@ -72,10 +72,10 @@ feature function get_block/outline_with_fluid > Get the outline of a block and o
   since 2025/10/07 1.21.10
   $get_block
 
-feature function get_entity/$kind > $kind.get
-  since $kind.since
+feature function get_entity/${kind} > ${kind.get}
+  since ${kind.since}
   @executor > entity to get the box of
-  output result: int @ 0..1 > `1` if the entity $kind.test, `0` otherwise
+  output result: int @ 0..1 > `1` if the entity ${kind.test}, `0` otherwise
   output storage: [[float] @ 7]
   > the boxes of the entity as `[[x1,y1,z1,x2,y2,z2,flag],...]`, from the min corner to the max corner, measured in blocks from the position of the entity, with its scale applied
   >
@@ -140,7 +140,7 @@ feature block_tag is_liquid > Liquid blocks, whose level sets the height of thei
 feature block_tag is_waterloggable > Blocks that can be waterlogged, holding water when their waterlogged state is true, such as slabs and stairs.
   since 2025/11/11 1.21.10
 
-feature predicate get_entity/$kind > $kind.all
+feature predicate get_entity/${kind} > ${kind.all}
   since 2026/09/29 26.3
   @executor > entity to test
   output success > whether the provider may return a box for it

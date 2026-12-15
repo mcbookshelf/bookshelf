@@ -13,14 +13,13 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-setblock ~ ~ ~ minecraft:bookshelf
-execute unless function #bs.block:is_spawnable run fail "Block should be spawnable"
+# @cases [ \
+  {block:"minecraft:stone",check:"predicate"}, \
+  {block:"minecraft:glass",check:"not predicate"}, \
+  {block:"minecraft:barrier",check:"not predicate"}, \
+  {block:"minecraft:stone_slab[type=top]",check:"predicate"}, \
+  {block:"minecraft:stone_slab[type=bottom]",check:"not predicate"} \
+]
 
-setblock ~ ~ ~ minecraft:stone_slab[type=top]
-execute unless function #bs.block:is_spawnable run fail "Block should be spawnable"
-
-setblock ~ ~ ~ minecraft:stone_slab[type=bottom]
-execute if function #bs.block:is_spawnable run fail "Block should not be spawnable"
-
-setblock ~ ~ ~ minecraft:glass
-execute if function #bs.block:is_spawnable run fail "Block should not be spawnable"
+$setblock ~ ~ ~ $(block) strict
+$assert $(check) bs.block:is_spawnable

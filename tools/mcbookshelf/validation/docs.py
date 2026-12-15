@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from mcbookshelf import constants
+from mcbookshelf.meta import MetadataError
 from mcbookshelf.references import scan
 from mcbookshelf.validation.issue import Issue
 from mcbookshelf.workspace import Workspace, ownership
@@ -59,11 +60,31 @@ def page_references(ws: Workspace, page: Path) -> Iterator[Issue]:
             continue
         if module is None:
             message = f"'{reference.id}': {reference.namespace} is not a module"
-        elif reference.path in {HELP, *module.features, *module.aliases, *module.groups}:
+        elif reference.path in {
+            HELP,
+            *module.features,
+            *module.aliases,
+            *module.groups,
+            *_storages(ws, reference.namespace),
+        }:
             continue
         else:
             message = f"'{reference.id}' is not a feature of {reference.namespace}"
         yield Issue(message, _path(page), reference.line)
+
+
+def _storages(ws: Workspace, name: str) -> frozenset[str]:
+    """The paths of the storages the features of a module read or write."""
+    try:
+        features = ws.load_module(name).features
+    except MetadataError:
+        return frozenset()
+    return frozenset(
+        slot.target.id.partition(":")[2]
+        for feature in features
+        for slot in feature.slots
+        if slot.target and slot.target.id.startswith(f"{name}:")
+    )
 
 
 def _page(ws: Workspace, name: str) -> Path | None:

@@ -13,6 +13,13 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-setblock ~ ~ ~ minecraft:bookshelf
-data modify storage bs:in block.match.block set value "minecraft:bookshelf"
-execute unless function #bs.block:match run fail "Fail to match the given block"
+# @cases [ \
+  {block:"minecraft:stone_stairs[facing=east]",match:"run"}, \
+  {block:"#minecraft:stairs",match:"run"}, \
+  {block:"minecraft:stone_stairs[facing=west]",match:"not run"}, \
+  {block:"minecraft:stone",match:"not run"} \
+]
+
+setblock ~ ~ ~ minecraft:stone_stairs[facing=east] strict
+$data modify storage bs.block:match in set value {block:"$(block)"}
+$assert $(match) function #bs.block:match

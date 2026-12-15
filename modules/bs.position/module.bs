@@ -29,24 +29,24 @@ $rot[v]:
   scores: `bs.rot.v` score
 
 
-feature function add_pos/$pos > Add the $pos.scores of entities to their $pos.value.
+feature function add_pos/${pos} > Add the ${pos.scores} of entities to their ${pos.value}.
   authors Aksiome, Leirof
   contributors RacoonJohn
   since 2024/01/22 1.20.4
   @executor: entity[] > entities to move
   input arguments
     scale: number > factor applied to the scores: with `0.001`, a score of 1500 adds 1.5 blocks
-  input state > the $pos.scores of each entity
+  input state > the ${pos.scores} of each entity
   output state > each entity is teleported
 
-feature function add_rot/$rot > Add the $rot.scores of entities to their $rot.value.
+feature function add_rot/${rot} > Add the ${rot.scores} of entities to their ${rot.value}.
   authors Aksiome, Leirof
   contributors RacoonJohn
   since 2024/01/22 1.20.4
   @executor: entity[] > entities to rotate
   input arguments
     scale: number > factor applied to the scores: with `0.001`, a score of 1500 adds 1.5 degrees
-  input state > the $rot.scores of each entity
+  input state > the ${rot.scores} of each entity
   output state > each entity is rotated
 
 feature function add_pos_and_rot > Add the position and rotation scores of entities to their position and rotation, in one teleport.
@@ -77,7 +77,7 @@ feature function local_to_world > Convert a position held in scores from the loc
   input state > the `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores of the entity, along the local axes: left, up and forward
   output state > the same scores, along the world axes
 
-feature function get_pos/$pos > Store the $pos.value of the execution in the $pos.scores of an entity.
+feature function get_pos/${pos} > Store the ${pos.value} of the execution in the ${pos.scores} of an entity.
   authors Aksiome, Leirof
   contributors RacoonJohn
   since 2017/05/14 1.12
@@ -85,9 +85,9 @@ feature function get_pos/$pos > Store the $pos.value of the execution in the $po
   @position > position to read
   input arguments
     scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
-  output state > the $pos.scores of the entity
+  output state > the ${pos.scores} of the entity
 
-feature function get_rot/$rot > Store the $rot.value of the execution in the $rot.scores of an entity.
+feature function get_rot/${rot} > Store the ${rot.value} of the execution in the ${rot.scores} of an entity.
   authors Aksiome, Leirof, theogiraudet
   contributors RacoonJohn
   since 2017/05/14 1.12
@@ -95,7 +95,7 @@ feature function get_rot/$rot > Store the $rot.value of the execution in the $ro
   @rotation > rotation to read
   input arguments
     scale: number > factor applied to each value before it is stored: with `1000`, 1.5 is stored as 1500
-  output state > the $rot.scores of the entity
+  output state > the ${rot.scores} of the entity
 
 feature function get_pos_and_rot > Store the position and the rotation of the execution in the scores of an entity.
   authors Aksiome, Leirof
@@ -138,24 +138,24 @@ feature function get_distance > Get the distance between an entity and the posit
     scale: number > factor applied to the distance: with `1000`, 1.5 blocks give 1500
   output result: int @ 0.. > distance in blocks, multiplied by the scale
 
-feature function set_pos/$pos > Set the $pos.value of entities from their $pos.scores.
+feature function set_pos/${pos} > Set the ${pos.value} of entities from their ${pos.scores}.
   authors Aksiome, Leirof
   contributors RacoonJohn
   since 2017/05/14 1.12
   @executor: entity[] > entities to move
   input arguments
     scale: number > factor applied to the scores: with `0.001`, a score of 1500 is 1.5 blocks
-  input state > the $pos.scores of each entity
+  input state > the ${pos.scores} of each entity
   output state > each entity is teleported
 
-feature function set_rot/$rot > Set the $rot.value of entities from their $rot.scores.
+feature function set_rot/${rot} > Set the ${rot.value} of entities from their ${rot.scores}.
   authors Aksiome, Leirof, theogiraudet
   contributors RacoonJohn
   since 2017/05/14 1.12
   @executor: entity[] > entities to rotate
   input arguments
     scale: number > factor applied to the scores: with `0.001`, a score of 1500 is 1.5 degrees
-  input state > the $rot.scores of each entity
+  input state > the ${rot.scores} of each entity
   output state > each entity is rotated
 
 feature function set_pos_and_rot > Set the position and the rotation of entities from their scores, in one teleport.
