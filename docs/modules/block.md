@@ -4,17 +4,62 @@
 
 Manipulate blocks with their states and NBT, and combine block properties.
 
-```{admonition} Three shapes of a block
-:class: info
-
-Functions name the shape they take or give. An **id** is `minecraft:oak_stairs`. A **state** is the compound `{id, properties}`. A **block** is the argument `setblock` takes, `minecraft:oak_stairs[facing=east]`.
-```
-
 ```{pull-quote}
 "Architecture is the thoughtful making of space."
 
 -- Louis Kahn
 ```
+
+---
+
+## Block states
+
+Most functions work on the **current block state**, kept in `bs.block:state value`. A state is the compound Minecraft uses for the `block_state` of a block display: an `id` and, when the block has any, its `properties`. Properties left out take their default value.
+
+```mcfunction
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs",properties:{facing:"east"}}
+```
+
+The functions chain on it: get a state from the world or from an id, edit it, then place it, spawn it or read its attributes.
+
+*Example: copy the stairs below your feet 3 blocks up, turned to the east and made of spruce*
+
+```mcfunction
+# Once
+execute positioned ~ ~-1 ~ run function #bs.block:get_state
+function #bs.block:replace_id.in {id:"minecraft:spruce_stairs"}
+function #bs.block:replace_properties.in {properties:{facing:"east"}}
+execute positioned ~ ~2 ~ run function #bs.block:set_state
+```
+
+```{admonition} Unknown blocks
+:class: warning
+
+Functions fail on a state whose `id` is not a block: lookups give no output, and edits leave the state unchanged.
+```
+
+---
+
+## Traits
+
+`map_id` and `mix_id` swap a block for another one of the same shape: stairs stay stairs, slabs stay slabs, full blocks stay full blocks. They pick it by its **traits**, read from the words of its id:
+
+| Trait | Values, for example |
+|-------|---------------------|
+| `material` | `oak`, `spruce`, `stone`, `deepslate`, `sandstone`, `copper`, `glass`, `wool` |
+| `color` | the 16 dye colors: `red`, `light_blue`… |
+| `form` | `planks`, `log`, `stripped_log`, `bricks`, `tiles`, `polished`, `chiseled`, `cut`, `smooth`, `cobbled` |
+| `mineral` | the mineral of an ore: `coal`, `iron`, `gold`, `diamond`… |
+| `condition` | `cracked`, `mossy` |
+| `oxidation` | `exposed`, `weathered`, `oxidized` |
+| `waxed` | `waxed` |
+
+A block has at most one value per trait: `mossy_stone_brick_stairs` is made of `stone`, in the `bricks` form, and `mossy`. Plain `stone_stairs` have no form.
+
+- `map_id` gives the block the value the given block has for each listed trait, even no value.
+- `mix_id` gives it only the values it has none of.
+
+When no block of the shape has all the traits asked for, the listed traits come first, in their order, then the other traits of the block. For each one, a block with the value wins, then a block without the trait. The function fails when no block of the shape has the value of the first listed trait, or when either block has no traits, such as a furnace.
 
 ---
 
@@ -33,28 +78,26 @@ The following functions are available in this module.
 
 ```mcfunction
 # Once
-execute positioned ~ ~-1 ~ run function #bs.block:get_id
-data modify storage bs.block:emit_particle in set value {position:"~ ~.5 ~",speed:5,count:30}
-data modify storage bs.block:emit_particle in.block set from storage bs.block:get_id out
-execute positioned ~ ~-1 ~ run function #bs.block:emit_particle
+execute positioned ~ ~-1 ~ run function #bs.block:get_state
+execute positioned ~ ~-1 ~ run function #bs.block:emit_particle.in {with:{position:"~ ~1 ~",speed:5,count:30}}
 ```
 
 ---
 
-### Fill block
+### Fill
 
 ``````{tab-set}
-`````{tab-item} Block
+`````{tab-item} State
 
-```{feature} bs.block:fill_block
+```{feature} bs.block:fill_state
 ```
 
-*Example: fill a cube of stone around you*
+*Example: fill a cube of east facing oak stairs around you*
 
 ```mcfunction
 # Once
-data modify storage bs.block:fill_block in set value {block:"minecraft:stone",from:"~-3 ~-3 ~-3",to:"~3 ~3 ~3"}
-function #bs.block:fill_block
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs",properties:{facing:"east"}}
+function #bs.block:fill_state.in {from:"~-3 ~-3 ~-3",to:"~3 ~3 ~3",with:{}}
 ```
 
 `````
@@ -63,12 +106,82 @@ function #bs.block:fill_block
 ```{feature} bs.block:fill_id
 ```
 
-*Example: turn every oak stairs around you into spruce stairs, keeping their state*
+*Example: turn every stairs around you into spruce stairs, keeping their state*
 
 ```mcfunction
 # Once
-data modify storage bs.block:fill_id in set value {block:"minecraft:spruce_stairs",from:"~-3 ~-3 ~-3",to:"~3 ~3 ~3",filter:"minecraft:oak_stairs"}
-function #bs.block:fill_id
+function #bs.block:fill_id.in {id:"minecraft:spruce_stairs",from:"~-3 ~-3 ~-3",to:"~3 ~3 ~3",with:{filter:"#minecraft:stairs"}}
+```
+
+`````
+``````
+
+---
+
+### Get block
+
+``````{tab-set}
+`````{tab-item} Id
+
+```{feature} bs.block:get_id
+```
+
+*Example: get the id of the block below your feet*
+
+```mcfunction
+# Once
+execute positioned ~ ~-1 ~ run function #bs.block:get_id
+
+# See the result
+data get storage bs.block:state value
+```
+
+`````
+`````{tab-item} State
+
+```{feature} bs.block:get_state
+```
+
+*Example: get the block below your feet, with all its properties*
+
+```mcfunction
+# Once
+execute positioned ~ ~-1 ~ run function #bs.block:get_state
+
+# See the result
+data get storage bs.block:state value
+```
+
+`````
+`````{tab-item} Item
+
+```{feature} bs.block:get_item
+```
+
+*Example: get the item of the block below your feet*
+
+```mcfunction
+# Once
+execute positioned ~ ~-1 ~ run function #bs.block:get_item
+
+# See the result
+data get storage bs.block:get_item out
+```
+
+`````
+`````{tab-item} String
+
+```{feature} bs.block:get_string
+```
+
+*Example: get the block below your feet as a block argument*
+
+```mcfunction
+# Once
+execute positioned ~ ~-1 ~ run function #bs.block:get_string
+
+# See the result
+data get storage bs.block:get_string out
 ```
 
 `````
@@ -229,54 +342,39 @@ data get storage bs.block:get_speed_factor out
 
 ---
 
-### Get block
+### From id or item
 
 ``````{tab-set}
-`````{tab-item} Block
-
-```{feature} bs.block:get_block
-```
-
-*Example: get the block below your feet as a block argument, ready for a setblock*
-
-```mcfunction
-# Once
-execute positioned ~ ~-1 ~ run function #bs.block:get_block
-
-# See the result
-data get storage bs.block:get_block out
-```
-
-`````
 `````{tab-item} Id
 
-```{feature} bs.block:get_id
+```{feature} bs.block:from_id
 ```
 
-*Example: get the id of the block below your feet*
+*Example: get oak stairs with their default properties*
 
 ```mcfunction
 # Once
-execute positioned ~ ~-1 ~ run function #bs.block:get_id
+function #bs.block:from_id.in {id:"minecraft:oak_stairs"}
 
 # See the result
-data get storage bs.block:get_id out
+data get storage bs.block:state value
 ```
 
 `````
-`````{tab-item} State
+`````{tab-item} Item
 
-```{feature} bs.block:get_state
+```{feature} bs.block:from_item
 ```
 
-*Example: get the id and every property of the block below your feet*
+*Example: get the block placed by the item in your mainhand*
 
 ```mcfunction
 # Once
-execute positioned ~ ~-1 ~ run function #bs.block:get_state
+data modify storage bs.block:from_item in.item set from entity @s SelectedItem.id
+function #bs.block:from_item
 
 # See the result
-data get storage bs.block:get_state out
+data get storage bs.block:state value
 ```
 
 `````
@@ -292,11 +390,11 @@ data get storage bs.block:get_state out
 ```{feature} bs.block:is_touching_power
 ```
 
-*Example: check whether the current position should activate a redstone mechanism*
+*Example: check whether you stand next to a powered block or a power source*
 
 ```mcfunction
 # Once
-execute if function #bs.block:is_touching_power run say ACTIVATE
+execute if function #bs.block:is_touching_power run say POWERED
 ```
 
 `````
@@ -305,109 +403,24 @@ execute if function #bs.block:is_touching_power run say ACTIVATE
 ```{feature} bs.block:is_touching_strong_power
 ```
 
-*Example: check whether the current position is next to a strongly powered block*
+*Example: check whether you stand next to a strongly powered block*
 
 ```mcfunction
 # Once
-execute if function #bs.block:is_touching_strong_power run say STRONG
+execute if function #bs.block:is_touching_strong_power run say STRONG POWER
 ```
 
 `````
 `````{tab-item} Weak
 
-````{feature} bs.block:is_touching_weak_power
-```{admonition} Unsupported Redstone Components
-:class: warning
-
-The `trapped_chest` block is not supported by these functions. They rely on block states to determine power, and `trapped_chest` blocks do not update their block state when opened.
+```{feature} bs.block:is_touching_weak_power
 ```
-````
 
-*Example: check whether the current position is next to a weakly powered block*
+*Example: check whether you stand next to a weakly powered block*
 
 ```mcfunction
 # Once
-execute if function #bs.block:is_touching_weak_power run say WEAK
-```
-
-`````
-``````
-
----
-
-### Load virtual block
-
-``````{tab-set}
-`````{tab-item} Block
-
-```{feature} bs.block:load_block
-```
-
-*Example: load the block below your feet, then read it as a block argument*
-
-```mcfunction
-# Once
-execute positioned ~ ~-1 ~ run function #bs.block:load_block
-function #bs.block:read_block
-
-# See the result
-data get storage bs.block:read_block out
-```
-
-`````
-`````{tab-item} Id
-
-```{feature} bs.block:load_id
-```
-
-*Example: load the block below your feet with default properties*
-
-```mcfunction
-# Once
-execute positioned ~ ~-1 ~ run function #bs.block:load_id
-function #bs.block:read_block
-
-# See the result
-data get storage bs.block:read_block out
-```
-
-`````
-`````{tab-item} From state
-
-```{feature} bs.block:load_from_state
-```
-
-*Example: load oak stairs facing east*
-
-```mcfunction
-# Once
-data modify storage bs.block:load_from_state in set value {block:{id:"minecraft:oak_stairs",properties:{facing:"east"}}}
-function #bs.block:load_from_state
-function #bs.block:read_block
-
-# See the result
-data get storage bs.block:read_block out
-```
-
-`````
-`````{tab-item} From item
-
-````{feature} bs.block:load_from_item
-```{important}
-Minecraft does not map items and blocks one to one. When several blocks drop the same item, this function loads one of them.
-```
-````
-
-*Example: load the block dropped as a bookshelf item*
-
-```mcfunction
-# Once
-data modify storage bs.block:load_from_item in set value {item:"minecraft:bookshelf"}
-function #bs.block:load_from_item
-function #bs.block:read_id
-
-# See the result
-data get storage bs.block:read_id out
+execute if function #bs.block:is_touching_weak_power run say WEAK POWER
 ```
 
 `````
@@ -418,6 +431,40 @@ data get storage bs.block:read_id out
 ### Lookup attributes
 
 ``````{tab-set}
+`````{tab-item} Item
+
+```{feature} bs.block:lookup_item
+```
+
+*Example: get the item of redstone wire*
+
+```mcfunction
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:redstone_wire"}
+function #bs.block:lookup_item
+
+# See the result: minecraft:redstone
+data get storage bs.block:lookup_item out
+```
+
+`````
+`````{tab-item} String
+
+```{feature} bs.block:lookup_string
+```
+
+*Example: get east facing oak stairs as a block argument*
+
+```mcfunction
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs",properties:{facing:"east"}}
+function #bs.block:lookup_string
+
+# See the result: minecraft:oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+data get storage bs.block:lookup_string out
+```
+
+`````
 `````{tab-item} Blast resistance
 
 ```{feature} bs.block:lookup_blast_resistance
@@ -427,7 +474,7 @@ data get storage bs.block:read_id out
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_blast_resistance in set value {block:"minecraft:obsidian"}
+data modify storage bs.block:state value set value {id:"minecraft:obsidian"}
 function #bs.block:lookup_blast_resistance
 
 # See the result
@@ -444,7 +491,7 @@ data get storage bs.block:lookup_blast_resistance out
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_friction in set value {block:"minecraft:ice"}
+data modify storage bs.block:state value set value {id:"minecraft:ice"}
 function #bs.block:lookup_friction
 
 # See the result
@@ -457,11 +504,11 @@ data get storage bs.block:lookup_friction out
 ```{feature} bs.block:lookup_hardness
 ```
 
-*Example: get the hardness of obsidian*
+*Example: get the hardness of stone*
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_hardness in set value {block:"minecraft:obsidian"}
+data modify storage bs.block:state value set value {id:"minecraft:stone"}
 function #bs.block:lookup_hardness
 
 # See the result
@@ -478,7 +525,7 @@ data get storage bs.block:lookup_hardness out
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_instrument in set value {block:"minecraft:gold_block"}
+data modify storage bs.block:state value set value {id:"minecraft:gold_block"}
 function #bs.block:lookup_instrument
 
 # See the result
@@ -495,7 +542,7 @@ data get storage bs.block:lookup_instrument out
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_jump_factor in set value {block:"minecraft:honey_block"}
+data modify storage bs.block:state value set value {id:"minecraft:honey_block"}
 function #bs.block:lookup_jump_factor
 
 # See the result
@@ -508,11 +555,11 @@ data get storage bs.block:lookup_jump_factor out
 ```{feature} bs.block:lookup_luminance
 ```
 
-*Example: get the light level emitted by a light block at level 7*
+*Example: get the light level emitted by a light block of level 4*
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_luminance in set value {block:{id:"minecraft:light",properties:{level:"7"}}}
+data modify storage bs.block:state value set value {id:"minecraft:light",properties:{level:"4"}}
 function #bs.block:lookup_luminance
 
 # See the result
@@ -525,15 +572,15 @@ data get storage bs.block:lookup_luminance out
 ```{feature} bs.block:lookup_sounds
 ```
 
-*Example: get the break sound of glass*
+*Example: get the sounds of glass*
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_sounds in set value {block:"minecraft:glass"}
+data modify storage bs.block:state value set value {id:"minecraft:glass"}
 function #bs.block:lookup_sounds
 
 # See the result
-data get storage bs.block:lookup_sounds out.break
+data get storage bs.block:lookup_sounds out
 ```
 
 `````
@@ -546,7 +593,7 @@ data get storage bs.block:lookup_sounds out.break
 
 ```mcfunction
 # Once
-data modify storage bs.block:lookup_speed_factor in set value {block:"minecraft:soul_sand"}
+data modify storage bs.block:state value set value {id:"minecraft:soul_sand"}
 function #bs.block:lookup_speed_factor
 
 # See the result
@@ -563,12 +610,12 @@ data get storage bs.block:lookup_speed_factor out
 ```{feature} bs.block:match
 ```
 
-*Example: check whether the block at 0 1 0 is oak stairs facing east, whatever their shape*
+*Example: check whether the block below your feet is stairs facing east*
 
 ```mcfunction
 # Once
-data modify storage bs.block:match in set value {block:"minecraft:oak_stairs[facing=east]"}
-execute positioned 0 1 0 if function #bs.block:match run say It's a match
+data modify storage bs.block:match in set value {block:"#minecraft:stairs[facing=east]"}
+execute positioned ~ ~-1 ~ if function #bs.block:match run say EAST STAIRS
 ```
 
 ---
@@ -584,14 +631,12 @@ execute positioned 0 1 0 if function #bs.block:match run say It's a match
 *Example: turn oak stairs into spruce stairs, keeping their state*
 
 ```mcfunction
-# Once (on oak stairs)
-function #bs.block:load_block
-data modify storage bs.block:replace_id in set value {block:"minecraft:spruce_stairs"}
-function #bs.block:replace_id
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs",properties:{facing:"east",half:"top"}}
+function #bs.block:replace_id.in {id:"minecraft:spruce_stairs"}
 
 # See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
+data get storage bs.block:state value
 ```
 
 `````
@@ -600,41 +645,32 @@ data get storage bs.block:read_block out
 ```{feature} bs.block:map_id
 ```
 
-*Example: turn any oak block into its spruce counterpart*
+*Example: turn oak stairs into spruce stairs, from spruce planks, keeping their state*
 
 ```mcfunction
-# Once (on oak stairs, an oak slab, an oak fence...)
-function #bs.block:load_block
-data modify storage bs.block:map_id in set value {block:"minecraft:spruce_planks"}
-function #bs.block:map_id
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs"}
+function #bs.block:map_id.in {id:"minecraft:spruce_planks",traits:["material"]}
 
 # See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
+data get storage bs.block:state value
 ```
 
 `````
 `````{tab-item} Mix
 
-````{feature} bs.block:mix_id
-```{admonition} Experimental
-:class: warning
-
-Block traits are handcrafted and cannot be exhaustive: this function may behave unpredictably on blocks whose relationships are ambiguous.
+```{feature} bs.block:mix_id
 ```
-````
 
-*Example: mix mossy cobblestone with bricks into mossy stone bricks*
+*Example: turn stone stairs into stone brick stairs, from stone bricks*
 
 ```mcfunction
-# Once (on mossy cobblestone)
-function #bs.block:load_block
-data modify storage bs.block:mix_id in set value {block:"minecraft:bricks"}
-function #bs.block:mix_id
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:stone_stairs"}
+function #bs.block:mix_id.in {id:"minecraft:stone_bricks",traits:["form"]}
 
 # See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
+data get storage bs.block:state value
 ```
 
 `````
@@ -650,36 +686,15 @@ data get storage bs.block:read_block out
 ```{feature} bs.block:replace_properties
 ```
 
-*Example: make the loaded block face east*
+*Example: turn stairs to the east and upside down*
 
 ```mcfunction
-# Once (on stairs)
-function #bs.block:load_block
-data modify storage bs.block:replace_properties in set value {properties:{facing:"east"}}
-function #bs.block:replace_properties
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs"}
+function #bs.block:replace_properties.in {properties:{facing:"east",half:"top"}}
 
 # See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
-```
-
-`````
-`````{tab-item} Reset
-
-```{feature} bs.block:reset_properties
-```
-
-*Example: reset the facing and shape of the loaded block*
-
-```mcfunction
-# Once (on stairs)
-function #bs.block:load_block
-data modify storage bs.block:reset_properties in set value {properties:["facing","shape"]}
-function #bs.block:reset_properties
-
-# See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
+data get storage bs.block:state value
 ```
 
 `````
@@ -688,17 +703,21 @@ data get storage bs.block:read_block out
 ```{feature} bs.block:shift_properties
 ```
 
-*Example: rotate the loaded block twice*
+*Example: turn a sign by a quarter turn*
 
 ```mcfunction
-# Once (on stairs)
-function #bs.block:load_block
-data modify storage bs.block:shift_properties in set value {properties:[{name:"facing",by:2}]}
-function #bs.block:shift_properties
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:oak_sign",properties:{rotation:"0"}}
+function #bs.block:shift_properties.in {properties:{rotation:4}}
 
 # See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
+data get storage bs.block:state value
+```
+
+```{admonition} Order of the values
+:class: info
+
+Numbers go up, `false` comes before `true`, and the other values follow the order Minecraft gives them. `facing` goes north, south, west, east, so shifting it by 2 turns a block around.
 ```
 
 `````
@@ -707,17 +726,15 @@ data get storage bs.block:read_block out
 ```{feature} bs.block:merge_properties
 ```
 
-*Example: give the loaded stairs the facing of the block below your feet*
+*Example: give oak stairs the facing and half of the stairs below your feet*
 
 ```mcfunction
-# Once (on stairs)
-function #bs.block:load_block
-data modify storage bs.block:merge_properties in set value {properties:["facing"]}
-execute positioned ~ ~-1 ~ run function #bs.block:merge_properties
+# Once
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs"}
+execute positioned ~ ~-1 ~ run function #bs.block:merge_properties.in {properties:["facing","half"]}
 
 # See the result
-function #bs.block:read_block
-data get storage bs.block:read_block out
+data get storage bs.block:state value
 ```
 
 `````
@@ -733,14 +750,12 @@ data get storage bs.block:read_block out
 ```{feature} bs.block:play_break_sound
 ```
 
-*Example: play the break sound of the block below your feet*
+*Example: play the break sound of glass*
 
 ```mcfunction
 # Once
-execute positioned ~ ~-1 ~ run function #bs.block:get_id
-data modify storage bs.block:play_break_sound in set value {source:"block"}
-data modify storage bs.block:play_break_sound in.block set from storage bs.block:get_id out
-function #bs.block:play_break_sound
+data modify storage bs.block:state value set value {id:"minecraft:glass"}
+function #bs.block:play_break_sound.in {with:{source:"block"}}
 ```
 
 `````
@@ -753,8 +768,8 @@ function #bs.block:play_break_sound
 
 ```mcfunction
 # Once
-data modify storage bs.block:play_fall_sound in set value {block:"minecraft:glass",source:"block"}
-function #bs.block:play_fall_sound
+data modify storage bs.block:state value set value {id:"minecraft:glass"}
+function #bs.block:play_fall_sound.in {with:{source:"block"}}
 ```
 
 `````
@@ -767,8 +782,8 @@ function #bs.block:play_fall_sound
 
 ```mcfunction
 # Once
-data modify storage bs.block:play_hit_sound in set value {block:"minecraft:glass",source:"block"}
-function #bs.block:play_hit_sound
+data modify storage bs.block:state value set value {id:"minecraft:glass"}
+function #bs.block:play_hit_sound.in {with:{source:"block"}}
 ```
 
 `````
@@ -781,8 +796,8 @@ function #bs.block:play_hit_sound
 
 ```mcfunction
 # Once
-data modify storage bs.block:play_place_sound in set value {block:"minecraft:glass",source:"block"}
-function #bs.block:play_place_sound
+data modify storage bs.block:state value set value {id:"minecraft:glass"}
+function #bs.block:play_place_sound.in {with:{source:"block"}}
 ```
 
 `````
@@ -791,89 +806,12 @@ function #bs.block:play_place_sound
 ```{feature} bs.block:play_step_sound
 ```
 
-*Example: play the step sound of the block below your feet, at your feet*
+*Example: play the step sound of the block below your feet*
 
 ```mcfunction
 # Once
 execute positioned ~ ~-1 ~ run function #bs.block:get_id
-data modify storage bs.block:play_step_sound in set value {source:"block",position:"~ ~1 ~"}
-data modify storage bs.block:play_step_sound in.block set from storage bs.block:get_id out
-execute positioned ~ ~-1 ~ run function #bs.block:play_step_sound
-```
-
-`````
-``````
-
----
-
-### Read virtual block
-
-``````{tab-set}
-`````{tab-item} Block
-
-```{feature} bs.block:read_block
-```
-
-*Example: get the loaded block as a block argument, ready for a setblock*
-
-```mcfunction
-# Once
-function #bs.block:load_block
-function #bs.block:read_block
-
-# See the result
-data get storage bs.block:read_block out
-```
-
-`````
-`````{tab-item} Id
-
-```{feature} bs.block:read_id
-```
-
-*Example: get the id of the loaded block*
-
-```mcfunction
-# Once
-function #bs.block:load_block
-function #bs.block:read_id
-
-# See the result
-data get storage bs.block:read_id out
-```
-
-`````
-`````{tab-item} State
-
-```{feature} bs.block:read_state
-```
-
-*Example: get the id and every property of the loaded block*
-
-```mcfunction
-# Once
-function #bs.block:load_block
-function #bs.block:read_state
-
-# See the result
-data get storage bs.block:read_state out
-```
-
-`````
-`````{tab-item} Item
-
-```{feature} bs.block:read_item
-```
-
-*Example: get the item dropped by the loaded block*
-
-```mcfunction
-# Once
-function #bs.block:load_block
-function #bs.block:read_item
-
-# See the result
-data get storage bs.block:read_item out
+function #bs.block:play_step_sound.in {with:{source:"block"}}
 ```
 
 `````
@@ -884,17 +822,17 @@ data get storage bs.block:read_item out
 ### Set block
 
 ``````{tab-set}
-`````{tab-item} Block
+`````{tab-item} State
 
-```{feature} bs.block:set_block
+```{feature} bs.block:set_state
 ```
 
-*Example: place stone at 0 0 0, destroying the block there*
+*Example: place east facing oak stairs at 0 0 0, destroying the block there*
 
 ```mcfunction
 # Once
-data modify storage bs.block:set_block in set value {block:"minecraft:stone",mode:"destroy"}
-execute positioned 0 0 0 run function #bs.block:set_block
+data modify storage bs.block:state value set value {id:"minecraft:oak_stairs",properties:{facing:"east"}}
+execute positioned 0 0 0 run function #bs.block:set_state.in {with:{mode:"destroy"}}
 ```
 
 `````
@@ -903,12 +841,11 @@ execute positioned 0 0 0 run function #bs.block:set_block
 ```{feature} bs.block:set_id
 ```
 
-*Example: turn the stairs at 0 0 0 into oak stairs, keeping their state*
+*Example: turn the chest at 0 0 0 into a trapped chest, keeping its state and items*
 
 ```mcfunction
 # Once
-data modify storage bs.block:set_id in set value {block:"minecraft:oak_stairs"}
-execute positioned 0 0 0 run function #bs.block:set_id
+execute positioned 0 0 0 run function #bs.block:set_id.in {id:"minecraft:trapped_chest",with:{}}
 ```
 
 `````
@@ -929,8 +866,6 @@ execute positioned 0 0 0 run function #bs.block:set_id
 ```mcfunction
 # Once
 execute positioned 0 0 0 run function #bs.block:get_state
-data modify storage bs.block:spawn_block_display in set value {}
-data modify storage bs.block:spawn_block_display in.block set from storage bs.block:get_state out
 function #bs.block:spawn_block_display
 ```
 
@@ -945,8 +880,6 @@ function #bs.block:spawn_block_display
 ```mcfunction
 # Once
 execute positioned 0 0 0 run function #bs.block:get_state
-data modify storage bs.block:spawn_solid_block_display in set value {}
-data modify storage bs.block:spawn_solid_block_display in.block set from storage bs.block:get_state out
 function #bs.block:spawn_solid_block_display
 ```
 
@@ -961,13 +894,13 @@ function #bs.block:spawn_solid_block_display
 ```mcfunction
 # Once
 execute positioned 0 0 0 run function #bs.block:get_state
-data modify storage bs.block:spawn_falling_block in set value {nbt:{NoGravity:1b}}
-data modify storage bs.block:spawn_falling_block in.block set from storage bs.block:get_state out
-function #bs.block:spawn_falling_block
+function #bs.block:spawn_falling_block.in {with:{nbt:{NoGravity:true}}}
 ```
 
 `````
 ``````
+
+---
 
 ## Predicates
 

@@ -86,19 +86,19 @@ feature function move/init > Start a move: read where linked entities are from t
   @executor: entity[] > linked entities
   output success > whether the entity has a parent
 
-feature function move/follow_$axis > Part of a move: keep the $axis.value relative to the parent, as the $axis.score score gives it.
+feature function move/follow_${axis} > Part of a move: keep the ${axis.value} relative to the parent, as the ${axis.score} score gives it.
   authors Aksiome, Leirof
   since 2018/06/29 1.13
   @executor: entity[] > linked entities, after `#bs.link:move/init`
-  input state > the $axis.score score of each entity
+  input state > the ${axis.score} score of each entity
 
-feature function move/invert_$axis > Part of a move: change the $axis.value by the opposite of the change of the parent since the last move.
+feature function move/invert_${axis} > Part of a move: change the ${axis.value} by the opposite of the change of the parent since the last move.
   authors Aksiome, Leirof
   since 2018/06/29 1.13
   @executor: entity[] > linked entities, after `#bs.link:move/init`
-  input state > the $axis.score score of each entity
+  input state > the ${axis.score} score of each entity
   output success > whether the entity has a parent
-  output state > the $axis.score score of each entity
+  output state > the ${axis.score} score of each entity
 
 feature function move/apply > End a move: teleport linked entities by the changes that the parts gave. A coordinate or angle without a part doesn't change.
   authors Aksiome, Leirof
@@ -107,13 +107,13 @@ feature function move/apply > End a move: teleport linked entities by the change
   output success > whether the entity has a parent
   output state > each entity is teleported and rotated
 
-feature function follow_pos/$pos > Move linked entities to keep their $pos.value relative to their parent.
+feature function follow_pos/${pos} > Move linked entities to keep their ${pos.value} relative to their parent.
   authors Aksiome, Leirof
   since 2018/06/29 1.13
   $move
   output state > each entity is teleported
 
-feature function follow_rot/$rot > Rotate linked entities to keep their $rot.value relative to their parent.
+feature function follow_rot/${rot} > Rotate linked entities to keep their ${rot.value} relative to their parent.
   authors Aksiome, Leirof
   since 2018/06/29 1.13
   $move
@@ -125,17 +125,17 @@ feature function follow_pos_and_rot > Move and rotate linked entities to keep th
   $move
   output state > each entity is teleported and rotated
 
-feature function invert_pos/$pos > Change the $pos.value of linked entities opposite to the moves of their parent.
+feature function invert_pos/${pos} > Change the ${pos.value} of linked entities opposite to the moves of their parent.
   authors Aksiome, Leirof
   since 2018/06/29 1.13
   $move
-  output state > each entity is teleported, and its $pos.scores are updated
+  output state > each entity is teleported, and its ${pos.scores} are updated
 
-feature function invert_rot/$rot > Change the $rot.value of linked entities opposite to the turns of their parent.
+feature function invert_rot/${rot} > Change the ${rot.value} of linked entities opposite to the turns of their parent.
   authors Aksiome, Leirof
   since 2018/06/29 1.13
   $move
-  output state > each entity is rotated, and its $rot.scores are updated
+  output state > each entity is rotated, and its ${rot.scores} are updated
 
 feature function invert_pos_and_rot > Move and rotate linked entities opposite to the moves and turns of their parent, in one teleport.
   authors Aksiome, Leirof
@@ -143,7 +143,7 @@ feature function invert_pos_and_rot > Move and rotate linked entities opposite t
   $move
   output state > each entity is teleported and rotated, and its link scores are updated
 
-feature function mirror_plane/$plane > Move and rotate linked entities to mirror their parent across a plane perpendicular to the $plane axis: they invert the $plane.invert of the parent and follow the rest.
+feature function mirror_plane/${plane} > Move and rotate linked entities to mirror their parent across a plane perpendicular to the ${plane} axis: they invert the ${plane.invert} of the parent and follow the rest.
   authors Aksiome
   since 2023/09/10 1.20.1
   $move

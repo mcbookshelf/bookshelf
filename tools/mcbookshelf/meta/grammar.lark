@@ -128,8 +128,8 @@ ID: /(?!(?:0|[1-9][0-9]*)(?![_A-Za-z0-9-]))[_A-Za-z0-9][_A-Za-z0-9-]*/
 // a '$' name, defined before the features: it holds no '-', so '$axis-aligned' is '$axis'
 VARIABLE: /\$[_A-Za-z][_A-Za-z0-9]*/
 
-// the id of a feature, where a segment can be a list: 'evaluate/$spline'
-FEATURE_ID: /[A-Za-z0-9_.$:\/-]+/
+// the id of a feature, where a segment can be a list: 'evaluate/${spline}', 'play_${sound}_sound'
+FEATURE_ID: /[A-Za-z0-9_.$:\/{}-]+/
 
 // a resource location wins over an identifier
 RESOURCE_LOCATION.2: /[a-z0-9_-]+(\.[a-z0-9_-]+)+:[a-z0-9_.\/-]+/

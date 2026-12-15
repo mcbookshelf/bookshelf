@@ -111,7 +111,7 @@ give @s minecraft:brush[ \
 ]
 ```
 
-Next, test it by giving yourself a brush by running `function paintbrush:give`. Now… right-click, and you'll see "Paintbrush used!" in the chat. However, if you try again, nothing will happen. This is because the player now has the `painterbrush:use` advancement, which prevents it from triggering again. Since advancements only trigger once per player, we need to reset it each time the brush is used.
+Next, test it by giving yourself a brush by running `function paintbrush:give`. Now… right-click, and you'll see "Paintbrush used!" in the chat. However, if you try again, nothing will happen. This is because the player now has the `paintbrush:use` advancement, which prevents it from triggering again. Since advancements only trigger once per player, we need to reset it each time the brush is used.
 
 **➔ update the `use` function**
 
@@ -156,107 +156,77 @@ Now, each time the player uses the paintbrush, the `paintbrush:use` function wil
 
 ### 4. Paint the Targeted Block
 
-Now, let's move on to painting! We'll use the `bs.block` module to apply the block type from the item held in the offhand to the targeted block. This process involves three steps:
+Now, let's move on to painting! We'll use the `bs.block` module to give the targeted block the material of the block held in the offhand. Its functions share the current block state, kept in the `bs.block:state value` storage, so this takes three steps:
 
-1. Load the targeted block into storage (`bs:out block`) as a "virtual block"
-2. Transform the virtual block using various operations (`mix_type` in this case)
-3. Generate the final result from the virtual block, which can be a block, item, particle, block display, etc. (here, we'll replace the block with its transformed version).
+1. Get the targeted block, with all its properties, as the current block state
+2. Change the id of the current block state (`map_id` in this case)
+3. Place the current block state back in the world
 
 ---
 
-#### Set Up the Transformation
+#### Get the Targeted Block
 
-The `mix_type` function uses a mapping registry to determine how blocks are transformed. Bookshelf provides two built-in registries:
-- `bs.colors`: This registry is used to transform blocks based on color properties. For example, if the held item is a colored block, it will attempt to apply the color transformation to the targeted block.
-- `bs.shapes`: This registry is used to transform blocks based on their shape. For instance, if the held block is oak planks, and the targeted block is birch stairs, this registry would map the oak plank to a corresponding block shape like oak stairs. This is ideal for transforming between blocks that have a similar structural shape.
-
-These registries allow for more specific control over how block transformations occur. In this example, we'll use `bs.shapes`. To set up the transformation, we specify the `mapping_registry` and store the block `type` from the player's offhand into an arbitrary storage.
+The `#bs.view:at_aimed_block` function ensures that execution is already at the targeted block position, so we can directly get it using `get_state`.
 
 **➔ update the `replace_block` function**
 
 `@function paintbrush:replace_block`
 ```mcfunction
-# Prepare the input of the mix_type function
-data remove storage painterbrush:input type
-data modify storage painterbrush:input mapping_registry set value "bs.shapes"
-execute store success score #success data run data modify storage painterbrush:input type set from entity @s equipment.offhand.id
-execute if score #success data matches 0 run return fail
+# Get the aimed block
+function #bs.block:get_state
 ```
-
-> Here, we use a score to check if the command succeeds. If it fails, we return immediately to prevent unintended behavior.
 
 ---
 
-#### Load the Targeted Block
+#### Change Its Material
 
-The `#bs.view:at_aimed_block` function ensures that execution is already at the targeted block position, so we can directly load it using `get_block`.
+The `map_id` function swaps the id of the current block state for another one of the same shape, taking the traits we list from the block we give it. Here, the block is the one held in the offhand, and the traits are its `material` and its `form`: with oak planks, birch stairs become oak stairs; with stone bricks, they become stone brick stairs. The properties of the block, like its orientation, are kept.
+
+Most block items share the id of their block, so we can pass the id of the held item as is: we copy it into the input of `map_id`, in the `bs.block:map_id in` storage.
 
 **➔ update the `replace_block` function**
 
 `@function paintbrush:replace_block`
 ```mcfunction
-# Prepare the input of the mix_type function
-data remove storage painterbrush:input type
-data modify storage painterbrush:input mapping_registry set value "bs.shapes"
-execute store success score #success data run data modify storage painterbrush:input type set from entity @s equipment.offhand.id
+# Get the aimed block
+function #bs.block:get_state
+
+# Prepare the input of the map_id function
+data modify storage bs.block:map_id in set value {traits:["material","form"]}
+execute store success score #success data run data modify storage bs.block:map_id in.id set from entity @s equipment.offhand.id
 execute if score #success data matches 0 run return fail
 
-# Load the aimed block
-function #bs.block:get_block
-```
-
----
-
-#### Apply the Transformation
-
-Now that the block is loaded and the transformation input is ready, we can apply `mix_type`.
-
-**➔ update the `replace_block` function**
-
-`@function paintbrush:replace_block`
-```mcfunction
-# Prepare the input of the mix_type function
-data remove storage painterbrush:input type
-data modify storage painterbrush:input mapping_registry set value "bs.shapes"
-execute store success score #success data run data modify storage painterbrush:input type set from entity @s equipment.offhand.id
-execute if score #success data matches 0 run return fail
-
-# Load the aimed block
-function #bs.block:get_block
-
-# Apply the transformation
-execute store success score #success data run function #bs.block:mix_type with storage painterbrush:input
+# Change the material of the block
+execute store success score #success data run function #bs.block:map_id
 execute if score #success data matches 0 run return fail
 ```
 
-> The `mix_type` function directly overwrites the virtual block in `bs:out` storage with the transformed value. If it returns 0, no transformation was found, so we return a failure.
+> Here, we use a score to check if each command succeeds. If the offhand is empty, or if no block of the same shape has the held material, we return immediately to prevent unintended behavior.
 
 ---
 
 #### Place the Transformed Block
 
-Finally, we apply the transformed block to the world using `set_block`.
+Finally, we place the current block state in the world using `set_state`.
 
 **➔ update the `replace_block` function**
 
 `@function paintbrush:replace_block`
 ```mcfunction
-# Prepare the input of the mix_type function
-data remove storage painterbrush:input type
-data modify storage painterbrush:input mapping_registry set value "bs.shapes"
-execute store success score #success data run data modify storage painterbrush:input type set from entity @s equipment.offhand.id
+# Get the aimed block
+function #bs.block:get_state
+
+# Prepare the input of the map_id function
+data modify storage bs.block:map_id in set value {traits:["material","form"]}
+execute store success score #success data run data modify storage bs.block:map_id in.id set from entity @s equipment.offhand.id
 execute if score #success data matches 0 run return fail
 
-# Load the aimed block
-function #bs.block:get_block
-
-# Apply the transformation
-execute store success score #success data run function #bs.block:mix_type with storage painterbrush:input
+# Change the material of the block
+execute store success score #success data run function #bs.block:map_id
 execute if score #success data matches 0 run return fail
 
-# Produce the new block
-data modify storage bs:in block.set_block set from storage bs:out block
-function #bs.block:set_block
+# Place the new block
+function #bs.block:set_state
 ```
 
 This completes the transformation process. If you try to paint a block now, you will see that the block is transformed, perfect!

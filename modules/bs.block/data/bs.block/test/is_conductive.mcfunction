@@ -13,14 +13,13 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-setblock ~ ~ ~ minecraft:bookshelf
-execute unless function #bs.block:is_conductive run fail "Block should be conductive"
+# @cases [ \
+  {block:"minecraft:stone",check:"predicate"}, \
+  {block:"minecraft:glass",check:"not predicate"}, \
+  {block:"minecraft:redstone_block",check:"not predicate"}, \
+  {block:"minecraft:stone_slab[type=double]",check:"predicate"}, \
+  {block:"minecraft:stone_slab[type=top]",check:"not predicate"} \
+]
 
-setblock ~ ~ ~ minecraft:stone_slab[type=double]
-execute unless function #bs.block:is_conductive run fail "Block should be conductive"
-
-setblock ~ ~ ~ minecraft:stone_slab[type=bottom]
-execute if function #bs.block:is_conductive run fail "Block should not be conductive"
-
-setblock ~ ~ ~ minecraft:glass
-execute if function #bs.block:is_conductive run fail "Block should not be conductive"
+$setblock ~ ~ ~ $(block) strict
+$assert $(check) bs.block:is_conductive

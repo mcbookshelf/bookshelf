@@ -221,7 +221,7 @@ A definition is a `$` name. Use it to write something only once. Put the definit
 | `$name: struct` then fields | A struct | As a type, or alone on a line between other fields to add its fields |
 | `$name:` then feature lines | Lines | Alone on a line of a feature |
 | `$name: line` | One line | Alone on a line of a feature |
-| `$name[item]:` then properties | A list | In the name of a feature. See [repeated features](#contribute-repeated-features) |
+| `$name[item]:` then properties | A list | As `${name}` in the name of a feature. See [repeated features](#contribute-repeated-features) |
 
 ```text
 $max_distance: number @ 0..2047 > distance the ray travels at most, 16 by default
@@ -274,14 +274,14 @@ $axis[z]:
 
 $point[entry, exit]
 
-feature context_float_provider $point/$axis > Get the $axis coordinate of the point.
+feature context_float_provider ${point}/${axis} > Get the ${axis} coordinate of the point.
   since 2026/10/19 26.3
-  output result: float > $axis coordinate in blocks, from the $axis.side side of the block
+  output result: float > ${axis} coordinate in blocks, from the ${axis.side} side of the block
 ```
 
 A feature with a list in its name exists once for each item. This example declares six features: `entry/x`, `entry/y`, `entry/z`, `exit/x`, `exit/y`, and `exit/z`.
 
-- The build replaces `$list` with the item, and `$list.key` with the property of the item.
+- The build replaces `${list}` with the item, and `${list.key}` with the property of the item. The braces are required, so text can follow directly: `play_${sound}_sound`.
 - It replaces them in the name of the feature, in the descriptions, and in the `authors`, `contributors`, and `since` lines.
 - You can only use a list in a feature that has it in its name.
 - Each item must have the properties that you use.

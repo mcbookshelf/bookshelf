@@ -31,5 +31,5 @@ $tree[palm]:
 $variant[1, 2, 3, 4, 5]
 
 
-feature structure $tree/$variant > $tree.is, variant $variant.
+feature structure ${tree}/${variant} > ${tree.is}, variant ${variant}.
   contributors Aksiome

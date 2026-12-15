@@ -37,43 +37,43 @@ feature context_float_provider abs_min > Get the component of a vector closest t
     vector: $vector
   output result: float > component with the smallest absolute value, with its sign
 
-feature context_float_provider world_to_local/$axis > Get the $axis component of a vector converted from the world axes to the local axes of a rotation.
+feature context_float_provider world_to_local/${axis} > Get the ${axis} component of a vector converted from the world axes to the local axes of a rotation.
   authors Aksiome, Leirof
   since 2023/10/20 1.20.2
   input storage
     vector: $vector > vector along the world axes
     rotation: $rotation
-  output result: float > component of the vector along the $axis.local local axis
+  output result: float > component of the vector along the ${axis.local} local axis
 
-feature context_float_provider local_to_world/$axis > Get the $axis component of a vector converted from the local axes of a rotation to the world axes.
+feature context_float_provider local_to_world/${axis} > Get the ${axis} component of a vector converted from the local axes of a rotation to the world axes.
   authors Aksiome
   since 2026/12/15 26.4
   input storage
     vector: $vector > vector along the local axes: left, up and forward
     rotation: $rotation
-  output result: float > $axis component of the vector along the world axes
+  output result: float > ${axis} component of the vector along the world axes
 
-feature context_float_provider cartesian_to_spherical/$spherical > Get the $spherical.value of a vector in spherical coordinates.
+feature context_float_provider cartesian_to_spherical/${spherical} > Get the ${spherical.value} of a vector in spherical coordinates.
   authors Aksiome, Leirof
   since 2023/10/20 1.20.2
   input storage
     vector: $vector > vector in cartesian coordinates
-  output result: float > $spherical.value, 0 for each angle of a zero vector
+  output result: float > ${spherical.value}, 0 for each angle of a zero vector
 
-feature context_float_provider spherical_to_cartesian/$axis > Get the $axis component of a vector given in spherical coordinates.
+feature context_float_provider spherical_to_cartesian/${axis} > Get the ${axis} component of a vector given in spherical coordinates.
   authors Aksiome
   since 2023/10/20 1.20.2
   input storage
     vector: [number] @ 3 > vector as `[h, v, r]`: a yaw and a pitch in degrees, and a length
-  output result: float > $axis component of the vector in cartesian coordinates
+  output result: float > ${axis} component of the vector in cartesian coordinates
 
-feature context_float_provider cross_product/$axis > Get the $axis component of the cross product of two vectors.
+feature context_float_provider cross_product/${axis} > Get the ${axis} component of the cross product of two vectors.
   authors Aksiome, Majoras16
   since 2023/04/27 1.19.2
   input storage
     a: $vector > first vector
     b: $vector > second vector
-  output result: float > $axis component of a × b
+  output result: float > ${axis} component of a × b
 
 feature context_float_provider dot_product > Get the dot product of two vectors.
   authors Aksiome, Majoras16
@@ -90,9 +90,9 @@ feature context_float_provider length > Get the length of a vector.
     vector: $vector
   output result: float @ 0.. > length of the vector
 
-feature context_float_provider normalize/$axis > Get the $axis component of a vector scaled to a length of 1.
+feature context_float_provider normalize/${axis} > Get the ${axis} component of a vector scaled to a length of 1.
   authors Aksiome, Leirof
   since 2018/02/19 1.19.2
   input storage
     vector: $vector
-  output result: float @ -1..1 > $axis component of the unit vector with the same direction, 0 for a zero vector
+  output result: float @ -1..1 > ${axis} component of the unit vector with the same direction, 0 for a zero vector
