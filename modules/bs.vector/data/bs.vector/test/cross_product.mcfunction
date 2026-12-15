@@ -13,16 +13,13 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.cross_product.u.0 bs.in 4
-scoreboard players set $vector.cross_product.u.1 bs.in 2
-scoreboard players set $vector.cross_product.u.2 bs.in 5
+# @cases [ \
+  {in:{a:[4,2,5],b:[1,3,9]},x:3000,y:-31000,z:10000}, \
+  {in:{a:[1,0,0],b:[0,1,0]},x:0,y:0,z:1000}, \
+  {in:{a:[0.5,0,0],b:[0,0,2]},x:0,y:-1000,z:0} \
+]
 
-scoreboard players set $vector.cross_product.v.0 bs.in 1
-scoreboard players set $vector.cross_product.v.1 bs.in 3
-scoreboard players set $vector.cross_product.v.2 bs.in 9
-
-function #bs.vector:cross_product {scaling:1}
-
-assert score $vector.cross_product.0 bs.out matches 3
-assert score $vector.cross_product.1 bs.out matches -31
-assert score $vector.cross_product.2 bs.out matches 10
+$data modify storage bs.vector:cross_product in set value $(in)
+$assert result $(x) run compute default float bs.vector:cross_product/x 1000
+$assert result $(y) run compute default float bs.vector:cross_product/y 1000
+$assert result $(z) run compute default float bs.vector:cross_product/z 1000

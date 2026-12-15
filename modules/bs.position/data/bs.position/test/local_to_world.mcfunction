@@ -13,5 +13,16 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$scoreboard players operation @s bs.rot.h = $(name).0 $(objective)
-$scoreboard players operation @s bs.rot.v = $(name).1 $(objective)
+# @dummy
+# @cases [ \
+  {rot:"-45 -35.265",x:0,y:0,z:1000,out_x:"576..578",out_y:"576..578",out_z:"576..578"}, \
+  {rot:"35 -18",x:1000,y:2000,z:-3000,out_x:"2809..2811",out_y:"974..976",out_z:"-2271..-2269"} \
+]
+
+$scoreboard players set @s bs.pos.x $(x)
+$scoreboard players set @s bs.pos.y $(y)
+$scoreboard players set @s bs.pos.z $(z)
+$execute rotated $(rot) run function #bs.position:local_to_world
+$assert score @s bs.pos.x matches $(out_x)
+$assert score @s bs.pos.y matches $(out_y)
+$assert score @s bs.pos.z matches $(out_z)

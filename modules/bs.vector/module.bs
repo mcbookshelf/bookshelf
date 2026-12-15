@@ -1,0 +1,98 @@
+> Vector math for datapacks, including rotations and coordinate conversions.
+
+name Vector
+slug bookshelf-vector
+version 5.0.0
+tags runtime
+
+$axis[x]:
+  local: left
+$axis[y]:
+  local: up
+$axis[z]:
+  local: forward
+
+$spherical[h]:
+  value: horizontal angle in degrees, from -180 to 180, as a yaw: 0 points to positive z and 90 to negative x
+$spherical[v]:
+  value: vertical angle in degrees, from -90 to 90, as a pitch: -90 points up
+$spherical[r]:
+  value: length of the vector
+
+$vector: [number] @ 3 > vector as `[x, y, z]`
+$rotation: [number] @ 2 > rotation that gives the local axes, as `[h, v]` in degrees
+
+
+feature context_float_provider abs_max > Get the component of a vector furthest from 0.
+  authors Aksiome, Leirof
+  since 2023/02/23 1.19.2
+  input storage
+    vector: $vector
+  output result: float > component with the largest absolute value, with its sign
+
+feature context_float_provider abs_min > Get the component of a vector closest to 0.
+  authors Aksiome
+  since 2023/10/17 1.20.2
+  input storage
+    vector: $vector
+  output result: float > component with the smallest absolute value, with its sign
+
+feature context_float_provider world_to_local/$axis > Get the $axis component of a vector converted from the world axes to the local axes of a rotation.
+  authors Aksiome, Leirof
+  since 2023/10/20 1.20.2
+  input storage
+    vector: $vector > vector along the world axes
+    rotation: $rotation
+  output result: float > component of the vector along the $axis.local local axis
+
+feature context_float_provider local_to_world/$axis > Get the $axis component of a vector converted from the local axes of a rotation to the world axes.
+  authors Aksiome
+  since 2026/12/15 26.4
+  input storage
+    vector: $vector > vector along the local axes: left, up and forward
+    rotation: $rotation
+  output result: float > $axis component of the vector along the world axes
+
+feature context_float_provider cartesian_to_spherical/$spherical > Get the $spherical.value of a vector in spherical coordinates.
+  authors Aksiome, Leirof
+  since 2023/10/20 1.20.2
+  input storage
+    vector: $vector > vector in cartesian coordinates
+  output result: float > $spherical.value, 0 for each angle of a zero vector
+
+feature context_float_provider spherical_to_cartesian/$axis > Get the $axis component of a vector given in spherical coordinates.
+  authors Aksiome
+  since 2023/10/20 1.20.2
+  input storage
+    vector: [number] @ 3 > vector as `[h, v, r]`: a yaw and a pitch in degrees, and a length
+  output result: float > $axis component of the vector in cartesian coordinates
+
+feature context_float_provider cross_product/$axis > Get the $axis component of the cross product of two vectors.
+  authors Aksiome, Majoras16
+  since 2023/04/27 1.19.2
+  input storage
+    a: $vector > first vector
+    b: $vector > second vector
+  output result: float > $axis component of a × b
+
+feature context_float_provider dot_product > Get the dot product of two vectors.
+  authors Aksiome, Majoras16
+  since 2023/04/27 1.19.2
+  input storage
+    a: $vector > first vector
+    b: $vector > second vector
+  output result: float > a · b
+
+feature context_float_provider length > Get the length of a vector.
+  authors Aksiome, Leirof, KubbyDev
+  since 2018/04/01 1.19.2
+  input storage
+    vector: $vector
+  output result: float @ 0.. > length of the vector
+
+feature context_float_provider normalize/$axis > Get the $axis component of a vector scaled to a length of 1.
+  authors Aksiome, Leirof
+  since 2018/02/19 1.19.2
+  input storage
+    vector: $vector
+  output result: float @ -1..1 > $axis component of the unit vector with the same direction, 0 for a zero vector

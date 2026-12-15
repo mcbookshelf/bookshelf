@@ -13,14 +13,13 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard players set $vector.abs_max.0 bs.in 52
-scoreboard players set $vector.abs_max.1 bs.in -48
-scoreboard players set $vector.abs_max.2 bs.in 12
-function #bs.vector:abs_max
-assert score $vector.abs_max bs.out matches 52
+# @cases [ \
+  {vector:[52,-48,12],result:52000}, \
+  {vector:[-85,48,72],result:-85000}, \
+  {vector:[0.5,-0.25,-0.75],result:-750}, \
+  {vector:[3,-3,1],result:3000}, \
+  {vector:[0,0,-4],result:-4000} \
+]
 
-scoreboard players set $vector.abs_max.0 bs.in -85
-scoreboard players set $vector.abs_max.1 bs.in 48
-scoreboard players set $vector.abs_max.2 bs.in 72
-function #bs.vector:abs_max
-assert score $vector.abs_max bs.out matches -85
+$data modify storage bs.vector:abs_max in set value {vector:$(vector)}
+$assert result $(result) run compute default float bs.vector:abs_max 1000

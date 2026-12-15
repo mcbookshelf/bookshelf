@@ -59,7 +59,7 @@ feature function add_pos_and_rot > Add the position and rotation scores of entit
   input state > the `bs.pos.x`, `bs.pos.y`, `bs.pos.z`, `bs.rot.h` and `bs.rot.v` scores of each entity
   output state > each entity is teleported and rotated
 
-feature function convert/canonical_to_local > Convert a position held in scores from the world axes to the local axes of a rotation: left, up and forward.
+feature function world_to_local > Convert a position held in scores from the world axes to the local axes of a rotation: left, up and forward.
   authors Aksiome
   contributors RacoonJohn
   since 2023/10/20 1.20.2
@@ -68,7 +68,7 @@ feature function convert/canonical_to_local > Convert a position held in scores 
   input state > the `bs.pos.x`, `bs.pos.y` and `bs.pos.z` scores of the entity, along the world axes
   output state > the same scores, along the local axes: left, up and forward
 
-feature function convert/local_to_canonical > Convert a position held in scores from the local axes of a rotation to the world axes.
+feature function local_to_world > Convert a position held in scores from the local axes of a rotation to the world axes.
   authors Aksiome
   contributors RacoonJohn
   since 2023/12/25 1.20.4
