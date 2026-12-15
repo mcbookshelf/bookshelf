@@ -101,6 +101,10 @@ summon minecraft:item_frame ~ ~ ~ {Tags:["ward.hitbox.item_frame.set"],Facing:1b
 execute as @n[tag=ward.hitbox.item_frame.set] run assert result 0 run function #bs.hitbox:get_entity/pushable
 execute as @n[tag=ward.hitbox.item_frame.set] run assert result 1 run function #bs.hitbox:get_entity/targetable
 
+# Armor stands are targetable
+summon minecraft:armor_stand ~ ~ ~ {Tags:["ward.hitbox.armor_stand.targetable"]}
+execute as @n[tag=ward.hitbox.armor_stand.targetable] run assert predicate bs.hitbox:get_entity/targetable
+
 # Marker armor stands have an empty box
 summon minecraft:armor_stand ~ ~ ~ {Tags:["ward.hitbox.armor_stand.set"],Marker:1b}
 execute as @n[tag=ward.hitbox.armor_stand.set] run assert result 0 run function #bs.hitbox:get_entity/sized

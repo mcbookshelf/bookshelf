@@ -13,5 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs.id: uuid set from block -30000000 0 1606 item.components.minecraft:custom_name.hover_event.uuid
-return run function bs.id:get_uuid/cache with storage bs.id:
+loot replace block -30000000 0 1606 container.0 loot {pools:[{rolls:1,entries:[{type:"item",name:"player_head",modifier:[{type:"fill_player_head",entity:"this"}]}]}]}
+data modify storage bs.id: display.UUID set from block -30000000 0 1606 item.components.minecraft:profile.id
+return run function bs.id:get_uuid/cache with storage bs.id: display

@@ -13,17 +13,13 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs.bitwise:not in set value {n:123456}
-assert result -123457 run compute default integer bs.bitwise:not
+# @cases [ \
+  {in:{n:123456},result:-123457}, \
+  {in:{n:-197364158},result:197364157}, \
+  {in:{n:0},result:-1}, \
+  {in:{n:-2147483648},result:2147483647}, \
+  {in:{n:2147483647},result:-2147483648} \
+]
 
-data modify storage bs.bitwise:not in set value {n:-197364158}
-assert result 197364157 run compute default integer bs.bitwise:not
-
-data modify storage bs.bitwise:not in set value {n:0}
-assert result -1 run compute default integer bs.bitwise:not
-
-data modify storage bs.bitwise:not in set value {n:-2147483648}
-assert result 2147483647 run compute default integer bs.bitwise:not
-
-data modify storage bs.bitwise:not in set value {n:2147483647}
-assert result -2147483648 run compute default integer bs.bitwise:not
+$data modify storage bs.bitwise:not in set value $(in)
+$assert result $(result) run compute default integer bs.bitwise:not

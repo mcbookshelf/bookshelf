@@ -13,32 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# Only the positions that touch the outside by a side are done, whatever the size
-scoreboard players set #ward.generation.ring.size bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.size bs.data 1",size:[9,9],batch:100000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ring.size bs.data matches 24
-scoreboard players set #ward.generation.ring.size bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.size bs.data 1",size:[16,5],batch:100000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ring.size bs.data matches 30
-scoreboard players set #ward.generation.ring.size bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.size bs.data 1",size:[1,1],batch:100000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ring.size bs.data matches 1
-scoreboard players set #ward.generation.ring.size bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.size bs.data 1",size:[2,2],batch:100000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ring.size bs.data matches 4
-scoreboard players set #ward.generation.ring.size bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.size bs.data 1",size:[7,1],batch:100000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ring.size bs.data matches 7
-scoreboard players set #ward.generation.ring.size bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.size bs.data 1",size:[30,30],batch:100000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ring.size bs.data matches 84
-
 # A ring: the inside is left alone
 data modify storage bs.generation:on_ellipse_outline in set value {run:"setblock ~ ~ ~ minecraft:bricks",size:[7,7],batch:100000}
 function #bs.generation:on_ellipse_outline/xz

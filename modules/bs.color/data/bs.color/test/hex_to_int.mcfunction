@@ -13,19 +13,16 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-assert result 15886907 run function #bs.color:hex_to_int.in {color:"#F26A3B"}
-assert data storage bs.color:hex_to_int {out:15886907}
+# @cases [ \
+  {in:{color:"#F26A3B"},result:15886907}, \
+  {in:{color:"#2AC855"},result:2803797}, \
+  {in:{color:"#5919C0"},result:5839296}, \
+  {in:{color:"#F26A3B92"},result:-1829606853}, \
+  {in:{color:"#2ac8553a"},result:975882325}, \
+  {in:{color:"#Ff00aB"},result:16711851} \
+]
 
-assert result 2803797 run function #bs.color:hex_to_int.in {color:"#2AC855"}
-assert result 5839296 run function #bs.color:hex_to_int.in {color:"#5919C0"}
-
-# A color with alpha gives an ARGB integer, lowercase or uppercase
-assert result -1829606853 run function #bs.color:hex_to_int.in {color:"#F26A3B92"}
-assert result 975882325 run function #bs.color:hex_to_int.in {color:"#2ac8553a"}
-
-# The color can be read from the storage
-data modify storage bs.color:hex_to_int in set value {color:"#5919C0"}
-assert result 5839296 run function #bs.color:hex_to_int
-
-# The digits of a pair can be in a different case
-assert result 16711851 run function #bs.color:hex_to_int.in {color:"#Ff00aB"}
+$assert result $(result) run function #bs.color:hex_to_int.in $(in)
+$assert data storage bs.color:hex_to_int {out:$(result)}
+$data modify storage bs.color:hex_to_int in set value $(in)
+$assert result $(result) run function #bs.color:hex_to_int

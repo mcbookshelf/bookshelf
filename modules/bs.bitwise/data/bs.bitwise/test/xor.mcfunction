@@ -13,14 +13,12 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs.bitwise:xor in set value {a:-9,b:57}
-assert result -50 run compute default integer bs.bitwise:xor
+# @cases [ \
+  {in:{a:-9,b:57},result:-50}, \
+  {in:{a:1234567890,b:123456},result:1234690194}, \
+  {in:{a:-2147483648,b:-1},result:2147483647}, \
+  {in:{a:2147483647,b:-2147483648},result:-1} \
+]
 
-data modify storage bs.bitwise:xor in set value {a:1234567890,b:123456}
-assert result 1234690194 run compute default integer bs.bitwise:xor
-
-data modify storage bs.bitwise:xor in set value {a:-2147483648,b:-1}
-assert result 2147483647 run compute default integer bs.bitwise:xor
-
-data modify storage bs.bitwise:xor in set value {a:2147483647,b:-2147483648}
-assert result -1 run compute default integer bs.bitwise:xor
+$data modify storage bs.bitwise:xor in set value $(in)
+$assert result $(result) run compute default integer bs.bitwise:xor

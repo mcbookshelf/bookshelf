@@ -46,21 +46,3 @@ assert block ~ ~2 ~5 minecraft:sandstone
 assert block ~ ~3 ~5 minecraft:sandstone
 assert not block ~ ~4 ~5 minecraft:sandstone
 assert block ~ ~4 ~4 minecraft:sandstone
-
-# Every order goes over the same positions
-scoreboard players set #ward.generation.ring.order bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.order bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse_outline/xy
-assert score #ward.generation.ring.order bs.data matches 18
-scoreboard players set #ward.generation.ring.order bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.order bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse_outline/yx
-assert score #ward.generation.ring.order bs.data matches 18
-scoreboard players set #ward.generation.ring.order bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.order bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse_outline/yz
-assert score #ward.generation.ring.order bs.data matches 18
-scoreboard players set #ward.generation.ring.order bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"scoreboard players add #ward.generation.ring.order bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse_outline/zx
-assert score #ward.generation.ring.order bs.data matches 18

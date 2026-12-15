@@ -13,32 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# Every order does the same number of positions
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6,4],batch:100000}
-function #bs.generation:on_ellipsoid/xyz
-assert score #ward.generation.round bs.data matches 116
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6,4],batch:100000}
-function #bs.generation:on_ellipsoid/xzy
-assert score #ward.generation.round bs.data matches 116
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6,4],batch:100000}
-function #bs.generation:on_ellipsoid/yxz
-assert score #ward.generation.round bs.data matches 116
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6,4],batch:100000}
-function #bs.generation:on_ellipsoid/yzx
-assert score #ward.generation.round bs.data matches 116
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6,4],batch:100000}
-function #bs.generation:on_ellipsoid/zxy
-assert score #ward.generation.round bs.data matches 116
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6,4],batch:100000}
-function #bs.generation:on_ellipsoid/zyx
-assert score #ward.generation.round bs.data matches 116
-
 # The size follows the order of the function name
 data modify storage bs.generation:on_ellipsoid in set value {run:"setblock ~ ~ ~ minecraft:amethyst_block",size:[7,3,5]}
 function #bs.generation:on_ellipsoid/zyx

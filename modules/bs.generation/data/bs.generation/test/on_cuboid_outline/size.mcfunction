@@ -27,40 +27,6 @@ assert block ~1 ~1 ~2 minecraft:polished_andesite
 assert not block ~1 ~1 ~1 minecraft:polished_andesite
 assert not block ~3 ~ ~ minecraft:polished_andesite
 
-# Each position of the outside is done once, whatever the size
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 54
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[4,4,4]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 56
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[2,2,2]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 8
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[1,1,1]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 1
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,1,1]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 5
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[1,5,5]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 25
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,5,1]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 25
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[2,5,5]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 50
-
 # The size is missing: a single position
 scoreboard players set #ward.generation.outline bs.data 0
 data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1"}

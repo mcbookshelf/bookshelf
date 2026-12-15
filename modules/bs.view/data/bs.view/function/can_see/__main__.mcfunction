@@ -13,7 +13,7 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-execute at @s anchored eyes positioned ^ ^ ^ run summon minecraft:marker ~ ~ ~ {UUID:[I;181,0,0,154507424]}
+execute at @s anchored eyes positioned ^ ^ ^ run summon minecraft:marker ~ ~ ~ {UUID:uuid("B5-0-0-0-93598A0")}
 execute as B5-0-0-0-93598A0 run function bs.view:can_see/get_relative_pos
 data modify storage bs.raycast:cast in set value {blocks:"#bs.hitbox:get_block/collision"}
 data modify storage bs.raycast:cast in merge from storage bs.view:can_see in

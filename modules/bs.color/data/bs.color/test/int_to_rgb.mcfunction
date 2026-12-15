@@ -13,15 +13,12 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-function #bs.color:int_to_rgb.in {color:15886907}
-assert data storage bs.color:int_to_rgb {out:[0.9490196078f,0.4156862745f,0.231372549f]}
+# @cases [ \
+  {in:{color:15886907},expect:{out:[0.9490196078f,0.4156862745f,0.231372549f]}}, \
+  {in:{color:2803797},expect:{out:[0.1647058824f,0.7843137255f,0.3333333333f]}}, \
+  {in:{color:5839296},expect:{out:[0.3490196078f,0.09803921569f,0.7529411765f]}}, \
+  {in:{color:-1829606853},expect:{out:[0.9490196078f,0.4156862745f,0.231372549f]}} \
+]
 
-function #bs.color:int_to_rgb.in {color:2803797}
-assert data storage bs.color:int_to_rgb {out:[0.1647058824f,0.7843137255f,0.3333333333f]}
-
-function #bs.color:int_to_rgb.in {color:5839296}
-assert data storage bs.color:int_to_rgb {out:[0.3490196078f,0.09803921569f,0.7529411765f]}
-
-# The alpha of an ARGB integer is ignored
-function #bs.color:int_to_rgb.in {color:-1829606853}
-assert data storage bs.color:int_to_rgb {out:[0.9490196078f,0.4156862745f,0.231372549f]}
+$function #bs.color:int_to_rgb.in $(in)
+$assert data storage bs.color:int_to_rgb $(expect)

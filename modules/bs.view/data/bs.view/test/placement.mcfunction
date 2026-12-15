@@ -15,46 +15,18 @@
 
 # @template ward:empty/9x9x9
 # @dummy ~4.5 ~ ~4.5
+# @cases [ \
+  {block:"minecraft:sponge",pos:"~4 ~1 ~6",rot:"0 0",expect:"~4 ~1 ~5"}, \
+  {block:"minecraft:sponge",pos:"~4 ~1 ~2",rot:"180 0",expect:"~4 ~1 ~3"}, \
+  {block:"minecraft:sponge",pos:"~6 ~1 ~4",rot:"-90 0",expect:"~5 ~1 ~4"}, \
+  {block:"minecraft:sponge",pos:"~2 ~1 ~4",rot:"90 0",expect:"~3 ~1 ~4"}, \
+  {block:"minecraft:sponge",pos:"~4 ~ ~5",rot:"0 45",expect:"~4 ~1 ~5"}, \
+  {block:"minecraft:sponge",pos:"~4 ~3 ~5",rot:"0 -45",expect:"~4 ~2 ~5"}, \
+  {block:"minecraft:cauldron",pos:"~4 ~ ~5",rot:"0 45",expect:"~4 ~1 ~5"} \
+]
 
-# against each face of a sponge, where the game would place a block
-setblock ~4 ~1 ~6 minecraft:sponge
-tp @s ~4.5 ~ ~4.5 0 0
+# against a block, where the game would place one: on the aimed face, or on top of a cauldron
+$setblock $(pos) $(block)
+$tp @s ~4.5 ~ ~4.5 $(rot)
 assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~4 ~1 ~5 minecraft:bookshelf
-fill ~ ~ ~ ~8 ~8 ~8 minecraft:air
-
-setblock ~4 ~1 ~2 minecraft:sponge
-tp @s ~4.5 ~ ~4.5 180 0
-assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~4 ~1 ~3 minecraft:bookshelf
-fill ~ ~ ~ ~8 ~8 ~8 minecraft:air
-
-setblock ~6 ~1 ~4 minecraft:sponge
-tp @s ~4.5 ~ ~4.5 -90 0
-assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~5 ~1 ~4 minecraft:bookshelf
-fill ~ ~ ~ ~8 ~8 ~8 minecraft:air
-
-setblock ~2 ~1 ~4 minecraft:sponge
-tp @s ~4.5 ~ ~4.5 90 0
-assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~3 ~1 ~4 minecraft:bookshelf
-fill ~ ~ ~ ~8 ~8 ~8 minecraft:air
-
-setblock ~4 ~ ~5 minecraft:sponge
-tp @s ~4.5 ~ ~4.5 0 45
-assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~4 ~1 ~5 minecraft:bookshelf
-fill ~ ~ ~ ~8 ~8 ~8 minecraft:air
-
-setblock ~4 ~3 ~5 minecraft:sponge
-tp @s ~4.5 ~ ~4.5 0 -45
-assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~4 ~2 ~5 minecraft:bookshelf
-fill ~ ~ ~ ~8 ~8 ~8 minecraft:air
-
-# aiming into a cauldron places on top of it, as the game does
-setblock ~4 ~ ~5 minecraft:cauldron
-tp @s ~4.5 ~ ~4.5 0 45
-assert run function #bs.view:at_block_placement.in {run:"setblock ~ ~ ~ minecraft:bookshelf",with:{}}
-assert block ~4 ~1 ~5 minecraft:bookshelf
+$assert block $(expect) minecraft:bookshelf
