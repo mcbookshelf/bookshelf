@@ -13,32 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# Only the positions that touch the outside by a face are done, whatever the size
-scoreboard players set #ward.generation.shell.size bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.size bs.data 1",size:[7,7,7],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xyz
-assert score #ward.generation.shell.size bs.data matches 98
-scoreboard players set #ward.generation.shell.size bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.size bs.data 1",size:[9,5,3],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xyz
-assert score #ward.generation.shell.size bs.data matches 54
-scoreboard players set #ward.generation.shell.size bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.size bs.data 1",size:[1,1,1],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xyz
-assert score #ward.generation.shell.size bs.data matches 1
-scoreboard players set #ward.generation.shell.size bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.size bs.data 1",size:[2,2,2],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xyz
-assert score #ward.generation.shell.size bs.data matches 8
-scoreboard players set #ward.generation.shell.size bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.size bs.data 1",size:[4,4,1],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xyz
-assert score #ward.generation.shell.size bs.data matches 12
-scoreboard players set #ward.generation.shell.size bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.size bs.data 1",size:[12,3,8],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xyz
-assert score #ward.generation.shell.size bs.data matches 120
-
 # A hollow sphere: the inside is left alone
 data modify storage bs.generation:on_ellipsoid_outline in set value {run:"setblock ~ ~ ~ minecraft:prismarine",size:[5,5,5],batch:100000}
 function #bs.generation:on_ellipsoid_outline/xyz

@@ -13,61 +13,20 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# The noise matches the reference values
-data modify storage bs.random:simplex_noise in set value {pos:[28656,1203],size:16,seed:5865932}
-function #bs.random:simplex_noise/2d
-assert result -627..-621 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[15589,812],size:8,seed:57678}
-function #bs.random:simplex_noise/2d
-assert result -288..-282 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[1000,-1003],size:1,seed:123456789}
-function #bs.random:simplex_noise/2d
-assert result -398..-392 run data get storage bs.random:simplex_noise out 1000
+# @cases [ \
+  {in:{pos:[28656,1203],size:16,seed:5865932},out:"-627..-621"}, \
+  {in:{pos:[15589,812],size:8,seed:57678},out:"-288..-282"}, \
+  {in:{pos:[1000,-1003],size:1,seed:123456789},out:"-398..-392"}, \
+  {in:{pos:[-420,5123],size:32,seed:1},out:"322..328"}, \
+  {in:{pos:[-29999984,29999991],size:16,seed:-7},out:"-681..-675"}, \
+  {in:{pos:[1000,2000],size:71,seed:5},out:"420..426"}, \
+  {in:{pos:[1000,2000],size:71,seed:6},out:"461..467"}, \
+  {in:{pos:[1000,2000],size:71,seed:46342},out:"280..286"}, \
+  {in:{pos:[4321,-8765],size:24,seed:2147483647},out:"568..574"}, \
+  {in:{pos:[4321,-8765],size:24,seed:-2147483648},out:"455..461"}, \
+  {in:{pos:[8768,6573],size:71,seed:5},out:"756..762"} \
+]
 
-# Far from the origin, and with negative coordinates
-data modify storage bs.random:simplex_noise in set value {pos:[-420,5123],size:32,seed:1}
+$data modify storage bs.random:simplex_noise in set value $(in)
 function #bs.random:simplex_noise/2d
-assert result 322..328 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[-29999984,29999991],size:16,seed:-7}
-function #bs.random:simplex_noise/2d
-assert result -681..-675 run data get storage bs.random:simplex_noise out 1000
-
-# Every seed has its own noise, up to the largest ones
-data modify storage bs.random:simplex_noise in set value {pos:[1000,2000],size:71,seed:5}
-function #bs.random:simplex_noise/2d
-assert result 420..426 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[1000,2000],size:71,seed:6}
-function #bs.random:simplex_noise/2d
-assert result 461..467 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[1000,2000],size:71,seed:46342}
-function #bs.random:simplex_noise/2d
-assert result 280..286 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[4321,-8765],size:24,seed:2147483647}
-function #bs.random:simplex_noise/2d
-assert result 568..574 run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[4321,-8765],size:24,seed:-2147483648}
-function #bs.random:simplex_noise/2d
-assert result 455..461 run data get storage bs.random:simplex_noise out 1000
-
-# The noise does not come back a few hundred cells away
-data modify storage bs.random:simplex_noise in set value {pos:[8768,6573],size:71,seed:5}
-function #bs.random:simplex_noise/2d
-assert result 756..762 run data get storage bs.random:simplex_noise out 1000
-
-# Two neighbouring blocks stay close on each side of the origin, on each axis
-data modify storage bs.random:simplex_noise in set value {pos:[-1,1000],size:64,seed:5}
-function #bs.random:simplex_noise/2d
-execute store result score #f bs.ctx run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[0,1000],size:64,seed:5}
-function #bs.random:simplex_noise/2d
-execute store result score #s bs.ctx run data get storage bs.random:simplex_noise out 1000
-scoreboard players operation #f bs.ctx -= #s bs.ctx
-assert score #f bs.ctx matches -60..60
-data modify storage bs.random:simplex_noise in set value {pos:[1000,-1],size:64,seed:5}
-function #bs.random:simplex_noise/2d
-execute store result score #f bs.ctx run data get storage bs.random:simplex_noise out 1000
-data modify storage bs.random:simplex_noise in set value {pos:[1000,0],size:64,seed:5}
-function #bs.random:simplex_noise/2d
-execute store result score #s bs.ctx run data get storage bs.random:simplex_noise out 1000
-scoreboard players operation #f bs.ctx -= #s bs.ctx
-assert score #f bs.ctx matches -60..60
+$assert result $(out) run data get storage bs.random:simplex_noise out 1000

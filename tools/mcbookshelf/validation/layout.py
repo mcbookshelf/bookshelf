@@ -79,6 +79,7 @@ def check_private(ws: Workspace, name: str) -> Iterator[Issue]:
         owner = leak.resolution.id if isinstance(leak.resolution, Owner) else leak.resolution
         message = (
             f"'{leak.reference.id}' is private to {owner}: "
-            "call its public feature or its entry, or move the file to a group both share"
+            "call its public feature or its entry, or move the file to a group both share "
+            "or out of any feature"
         )
         yield Issue(message, leak.path, leak.reference.line)

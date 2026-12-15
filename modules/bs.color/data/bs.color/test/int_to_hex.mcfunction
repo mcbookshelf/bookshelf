@@ -13,15 +13,12 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-function #bs.color:int_to_hex.in {color:15886907}
-assert data storage bs.color:int_to_hex {out:"#f26a3b"}
+# @cases [ \
+  {in:{color:15886907},expect:{out:"#f26a3b"}}, \
+  {in:{color:2803797},expect:{out:"#2ac855"}}, \
+  {in:{color:5839296},expect:{out:"#5919c0"}}, \
+  {in:{color:-1829606853},expect:{out:"#f26a3b"}} \
+]
 
-function #bs.color:int_to_hex.in {color:2803797}
-assert data storage bs.color:int_to_hex {out:"#2ac855"}
-
-function #bs.color:int_to_hex.in {color:5839296}
-assert data storage bs.color:int_to_hex {out:"#5919c0"}
-
-# The alpha of an ARGB integer is ignored
-function #bs.color:int_to_hex.in {color:-1829606853}
-assert data storage bs.color:int_to_hex {out:"#f26a3b"}
+$function #bs.color:int_to_hex.in $(in)
+$assert data storage bs.color:int_to_hex $(expect)

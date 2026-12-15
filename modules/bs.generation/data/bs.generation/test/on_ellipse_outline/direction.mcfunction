@@ -13,31 +13,19 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# On every order, a negative size on each axis stays in the cube that ends at the origin
+# @cases [ \
+  {order:"xy"}, \
+  {order:"xz"}, \
+  {order:"yx"}, \
+  {order:"yz"}, \
+  {order:"zx"}, \
+  {order:"zy"} \
+]
+
 kill @e[tag=ward.generation.ellipse_outline.direction]
 execute align xyz run summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.generation.ellipse_outline.direction"]}
 scoreboard players set #ward.generation.ellipse_outline.direction bs.data 0
 data modify storage bs.generation:on_ellipse_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipse_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipse_outline.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_ellipse_outline/xy
-assert score #ward.generation.ellipse_outline.direction bs.data matches 10
-scoreboard players set #ward.generation.ellipse_outline.direction bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipse_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipse_outline.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_ellipse_outline/xz
-assert score #ward.generation.ellipse_outline.direction bs.data matches 10
-scoreboard players set #ward.generation.ellipse_outline.direction bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipse_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipse_outline.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_ellipse_outline/yx
-assert score #ward.generation.ellipse_outline.direction bs.data matches 10
-scoreboard players set #ward.generation.ellipse_outline.direction bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipse_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipse_outline.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_ellipse_outline/yz
-assert score #ward.generation.ellipse_outline.direction bs.data matches 10
-scoreboard players set #ward.generation.ellipse_outline.direction bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipse_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipse_outline.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_ellipse_outline/zx
-assert score #ward.generation.ellipse_outline.direction bs.data matches 10
-scoreboard players set #ward.generation.ellipse_outline.direction bs.data 0
-data modify storage bs.generation:on_ellipse_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipse_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipse_outline.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_ellipse_outline/zy
+$function #bs.generation:on_ellipse_outline/$(order)
 assert score #ward.generation.ellipse_outline.direction bs.data matches 10
 kill @e[tag=ward.generation.ellipse_outline.direction]

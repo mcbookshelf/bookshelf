@@ -36,9 +36,9 @@ Manipulate strings, which vanilla commands barely support.
 
 ### ✨ Features
 
-- Concatenate strings and convert case (uppercase/lowercase)
-- Replace text with precise control over positions
-- Find substrings and count occurrences
+- Concatenate, reverse, and split strings, and convert their case
+- Find and replace substrings, or replace a range of characters
+- Convert strings to lists or values, and values to strings
 
 📚 [Documentation](https://docs.mcbookshelf.dev/en/latest/modules/string.html)
 

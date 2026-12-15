@@ -14,18 +14,13 @@
 # ------------------------------------------------------------------------------------------------------------
 
 # @dummy
+# @cases [ \
+  {levels:5,points:5,result:12}, \
+  {levels:21,points:12,result:55}, \
+  {levels:42,points:18,result:202} \
+]
 
-xp set @s 5 levels
-xp set @s 5 points
-assert result 12 run function #bs.xp:get_remaining_points
-assert result 12 run data get storage bs.xp:get_remaining_points out
-
-xp set @s 21 levels
-xp set @s 12 points
-assert result 55 run function #bs.xp:get_remaining_points
-assert result 55 run data get storage bs.xp:get_remaining_points out
-
-xp set @s 42 levels
-xp set @s 18 points
-assert result 202 run function #bs.xp:get_remaining_points
-assert result 202 run data get storage bs.xp:get_remaining_points out
+$xp set @s $(levels) levels
+$xp set @s $(points) points
+$assert result $(result) run function #bs.xp:get_remaining_points
+$assert result $(result) run data get storage bs.xp:get_remaining_points out

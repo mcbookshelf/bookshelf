@@ -19,6 +19,6 @@ data modify storage bs.raycast: ray set value {max_distance:16,_block:"bs.raycas
 data modify storage bs.raycast: ray merge from storage bs.raycast:cast in
 
 kill B5-0-0-0-E9E9F78
-summon minecraft:marker ~ ~ ~ {UUID:[I;181,0,0,245276536],Tags:["bs.raycast.omit"]}
+summon minecraft:marker ~ ~ ~ {UUID:uuid("B5-0-0-0-E9E9F78"),Tags:["bs.raycast.omit"]}
 execute as B5-0-0-0-E9E9F78 run function bs.raycast:cast/init
 return run execute if score #raycast.max bs.data matches -2147483648

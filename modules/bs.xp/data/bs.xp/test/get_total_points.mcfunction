@@ -14,15 +14,13 @@
 # ------------------------------------------------------------------------------------------------------------
 
 # @dummy
+# @cases [ \
+  {points:0,result:3333}, \
+  {points:-2500,result:833}, \
+  {points:-3200,result:133} \
+]
 
 xp set @s 42 levels
-assert result 3333 run function #bs.xp:get_total_points
-assert result 3333 run data get storage bs.xp:get_total_points out
-
-xp add @s -2500 points
-assert result 833 run function #bs.xp:get_total_points
-assert result 833 run data get storage bs.xp:get_total_points out
-
-xp add @s -700 points
-assert result 133 run function #bs.xp:get_total_points
-assert result 133 run data get storage bs.xp:get_total_points out
+$xp add @s $(points) points
+$assert result $(result) run function #bs.xp:get_total_points
+$assert result $(result) run data get storage bs.xp:get_total_points out

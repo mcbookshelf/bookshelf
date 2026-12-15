@@ -13,31 +13,19 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# On every order, a negative size on each axis stays in the cube that ends at the origin
+# @cases [ \
+  {order:"xy"}, \
+  {order:"xz"}, \
+  {order:"yx"}, \
+  {order:"yz"}, \
+  {order:"zx"}, \
+  {order:"zy"} \
+]
+
 kill @e[tag=ward.generation.rectangle.direction]
 execute align xyz run summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.generation.rectangle.direction"]}
 scoreboard players set #ward.generation.rectangle.direction bs.data 0
 data modify storage bs.generation:on_rectangle in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.rectangle.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.rectangle.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_rectangle/xy
-assert score #ward.generation.rectangle.direction bs.data matches 20
-scoreboard players set #ward.generation.rectangle.direction bs.data 0
-data modify storage bs.generation:on_rectangle in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.rectangle.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.rectangle.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_rectangle/xz
-assert score #ward.generation.rectangle.direction bs.data matches 20
-scoreboard players set #ward.generation.rectangle.direction bs.data 0
-data modify storage bs.generation:on_rectangle in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.rectangle.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.rectangle.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_rectangle/yx
-assert score #ward.generation.rectangle.direction bs.data matches 20
-scoreboard players set #ward.generation.rectangle.direction bs.data 0
-data modify storage bs.generation:on_rectangle in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.rectangle.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.rectangle.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_rectangle/yz
-assert score #ward.generation.rectangle.direction bs.data matches 20
-scoreboard players set #ward.generation.rectangle.direction bs.data 0
-data modify storage bs.generation:on_rectangle in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.rectangle.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.rectangle.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_rectangle/zx
-assert score #ward.generation.rectangle.direction bs.data matches 20
-scoreboard players set #ward.generation.rectangle.direction bs.data 0
-data modify storage bs.generation:on_rectangle in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.rectangle.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.rectangle.direction bs.data 1",size:[-5,-4],batch:1000000}
-function #bs.generation:on_rectangle/zy
+$function #bs.generation:on_rectangle/$(order)
 assert score #ward.generation.rectangle.direction bs.data matches 20
 kill @e[tag=ward.generation.rectangle.direction]

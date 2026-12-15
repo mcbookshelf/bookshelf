@@ -73,3 +73,6 @@ assert result 3 run data get storage bs.spline:evaluate out
 assert result 22084..22088 run data get storage bs.spline:evaluate out[0] 1000
 assert result 20506..20510 run data get storage bs.spline:evaluate out[1] 1000
 assert result 35661..35665 run data get storage bs.spline:evaluate out[2] 1000
+
+function #bs.spline:evaluate/linear.in {points:[[30000.5,64,-30000.5],[30001.5,64,-30001.5]],time:0.5}
+assert data storage bs.spline:evaluate {out:[30001.0f,64.0f,-30001.0f]}

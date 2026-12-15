@@ -14,10 +14,8 @@
 # ------------------------------------------------------------------------------------------------------------
 
 setblock -30000000 0 1606 minecraft:air
+kill B5-0-0-0-2
 forceload remove -30000000 1600
 
-data remove storage bs.id: hex
-data remove storage bs.id: uuid
+data remove storage bs.id: display
 data remove storage bs.id: uuids
-data remove storage bs.id: bytes
-data remove storage bs.id: chars

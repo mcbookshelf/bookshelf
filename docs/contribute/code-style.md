@@ -92,13 +92,13 @@ Global entities have fixed UUIDs. You can always select them, and no selector ma
 ```{code-block} mcfunction
 :force:
 # Marker for position, arithmetic, and various utilities
-execute unless entity B5-0-0-0-1 run summon minecraft:marker -30000000 0 1600 {UUID:[I;181,0,0,1],Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"]}
+execute unless entity B5-0-0-0-1 run summon minecraft:marker -30000000 0 1600 {UUID:uuid("B5-0-0-0-1"),Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"]}
 
 # Text display entity for interpreting text or computing transformations
-execute unless entity B5-0-0-0-2 run summon minecraft:text_display -30000000 0 1600 {UUID:[I;181,0,0,2],Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"],view_range:0f,alignment:"center"}
+execute unless entity B5-0-0-0-2 run summon minecraft:text_display -30000000 0 1600 {UUID:uuid("B5-0-0-0-2"),Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"],view_range:0f,alignment:"center"}
 
 # Item display entity for manipulating loots or computing transformations
-execute unless entity B5-0-0-0-3 run summon minecraft:item_display -30000000 0 1600 {UUID:[I;181,0,0,3],Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"],view_range:0f}
+execute unless entity B5-0-0-0-3 run summon minecraft:item_display -30000000 0 1600 {UUID:uuid("B5-0-0-0-3"),Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"],view_range:0f}
 ```
 
 Add these tags to the entities that Bookshelf creates. They follow the [Smithed conventions](https://docs.smithed.dev/conventions/):
@@ -139,7 +139,7 @@ If you must select a temporary entity from another place, give it a fixed UUID. 
 The UUID is `B5-0-0-0-` and a last group of your choice:
 
 - Pick up to 7 hex digits at random, for example `B5-0-0-0-3FA91C2`. You don't need to check which ones other modules use.
-- In the data of the entity, the UUID is `[I;181,0,0,<n>]`, where `<n>` is the last group as a decimal number: `3FA91C2` is `66752962`. With 7 digits or fewer, this number is never negative.
+- In the data of the entity, write the same UUID with `uuid()`: `{UUID:uuid("B5-0-0-0-3FA91C2")}`.
 
 An entity that you summon in a chunk whose entities aren't loaded can't be selected, but it still takes its UUID. Summon the entity only in a loaded chunk. Kill the entity of a previous call first: the command limit can stop a call before it kills its entity.
 
@@ -147,6 +147,6 @@ An entity that you summon in a chunk whose entities aren't loaded can't be selec
 :force:
 execute unless loaded ~ ~ ~ run return fail
 kill B5-0-0-0-3FA91C2
-summon minecraft:marker ~ ~ ~ {UUID:[I;181,0,0,66752962]}
+summon minecraft:marker ~ ~ ~ {UUID:uuid("B5-0-0-0-3FA91C2")}
 execute as B5-0-0-0-3FA91C2 run function bs.<module>:...
 ```

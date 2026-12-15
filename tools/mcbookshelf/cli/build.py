@@ -13,6 +13,18 @@ from . import ui
 
 LINKED = Build(link=True)
 STUB = Build(stub=True)
+EVERY = watchfiles.DefaultFilter()
+
+
+class StubFilter(watchfiles.DefaultFilter):
+    """The changes a stub can follow: a file added or removed, metadata or a plugin edited."""
+
+    def __call__(self, change: watchfiles.Change, path: str) -> bool:
+        if not super().__call__(change, path):
+            return False
+        name = Path(path).name
+        edited = name == constants.MODULE_FILE or name.endswith(".py")
+        return change != watchfiles.Change.modified or edited
 
 
 @click.command()
@@ -41,7 +53,11 @@ def watch(names: tuple[str, ...]) -> None:
 
 @click.command()
 @click.argument("names", default=lambda: workspace.current().modules(), nargs=-1)
-@click.option("--watch", is_flag=True, help="Update it again when a module changes.")
+@click.option(
+    "--watch",
+    is_flag=True,
+    help="Update it again when a module adds or removes a file, or edits metadata or a plugin.",
+)
 def stub(names: tuple[str, ...], *, watch: bool) -> None:
     """Write the files the modules generate, for the editor to know them, without their packs."""
     ui.heading("🧩 UPDATING THE STUB…")
@@ -54,15 +70,15 @@ def stub(names: tuple[str, ...], *, watch: bool) -> None:
     try:
         run([name for name in names if is_stub_stale(name)], STUB)
         ui.dim("Watching the modules…")
-        for _ in changes(constants.MODULES_DIR):
+        for _ in changes(constants.MODULES_DIR, watch_filter=StubFilter()):
             run([name for name in names if is_stub_stale(name)], STUB)
     except KeyboardInterrupt:
         raise SystemExit(130) from None
 
 
-def changes(*directories: Path) -> Iterator[None]:
+def changes(*directories: Path, watch_filter: watchfiles.BaseFilter = EVERY) -> Iterator[None]:
     """Wait for each change of the directories and read the workspace again."""
-    for _ in watchfiles.watch(*directories):
+    for _ in watchfiles.watch(*directories, watch_filter=watch_filter):
         workspace.current.cache_clear()
         yield
 

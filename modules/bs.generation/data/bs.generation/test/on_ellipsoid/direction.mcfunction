@@ -13,31 +13,19 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# On every order, a negative size on each axis stays in the cube that ends at the origin
+# @cases [ \
+  {order:"xyz"}, \
+  {order:"xzy"}, \
+  {order:"yxz"}, \
+  {order:"yzx"}, \
+  {order:"zxy"}, \
+  {order:"zyx"} \
+]
+
 kill @e[tag=ward.generation.ellipsoid.direction]
 execute align xyz run summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.generation.ellipsoid.direction"]}
 scoreboard players set #ward.generation.ellipsoid.direction bs.data 0
 data modify storage bs.generation:on_ellipsoid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipsoid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipsoid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_ellipsoid/xyz
-assert score #ward.generation.ellipsoid.direction bs.data matches 28
-scoreboard players set #ward.generation.ellipsoid.direction bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipsoid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipsoid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_ellipsoid/xzy
-assert score #ward.generation.ellipsoid.direction bs.data matches 28
-scoreboard players set #ward.generation.ellipsoid.direction bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipsoid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipsoid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_ellipsoid/yxz
-assert score #ward.generation.ellipsoid.direction bs.data matches 28
-scoreboard players set #ward.generation.ellipsoid.direction bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipsoid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipsoid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_ellipsoid/yzx
-assert score #ward.generation.ellipsoid.direction bs.data matches 28
-scoreboard players set #ward.generation.ellipsoid.direction bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipsoid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipsoid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_ellipsoid/zxy
-assert score #ward.generation.ellipsoid.direction bs.data matches 28
-scoreboard players set #ward.generation.ellipsoid.direction bs.data 0
-data modify storage bs.generation:on_ellipsoid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.ellipsoid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.ellipsoid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_ellipsoid/zyx
+$function #bs.generation:on_ellipsoid/$(order)
 assert score #ward.generation.ellipsoid.direction bs.data matches 28
 kill @e[tag=ward.generation.ellipsoid.direction]

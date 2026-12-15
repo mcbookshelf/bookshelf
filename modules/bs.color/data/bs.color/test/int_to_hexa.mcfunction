@@ -13,11 +13,11 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-function #bs.color:int_to_hexa.in {color:-1829606853}
-assert data storage bs.color:int_to_hexa {out:"#f26a3b92"}
+# @cases [ \
+  {in:{color:-1829606853},expect:{out:"#f26a3b92"}}, \
+  {in:{color:975882325},expect:{out:"#2ac8553a"}}, \
+  {in:{color:-849798720},expect:{out:"#5919c0cd"}} \
+]
 
-function #bs.color:int_to_hexa.in {color:975882325}
-assert data storage bs.color:int_to_hexa {out:"#2ac8553a"}
-
-function #bs.color:int_to_hexa.in {color:-849798720}
-assert data storage bs.color:int_to_hexa {out:"#5919c0cd"}
+$function #bs.color:int_to_hexa.in $(in)
+$assert data storage bs.color:int_to_hexa $(expect)
