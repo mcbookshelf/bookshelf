@@ -13,20 +13,14 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs.bitwise:bit_length in set value {n:1568}
-assert result 11 run compute default integer bs.bitwise:bit_length
+# @cases [ \
+  {in:{n:1568},result:11}, \
+  {in:{n:174653179},result:28}, \
+  {in:{n:0},result:0}, \
+  {in:{n:1},result:1}, \
+  {in:{n:2147483647},result:31}, \
+  {in:{n:-1},result:32} \
+]
 
-data modify storage bs.bitwise:bit_length in set value {n:174653179}
-assert result 28 run compute default integer bs.bitwise:bit_length
-
-data modify storage bs.bitwise:bit_length in set value {n:0}
-assert result 0 run compute default integer bs.bitwise:bit_length
-
-data modify storage bs.bitwise:bit_length in set value {n:1}
-assert result 1 run compute default integer bs.bitwise:bit_length
-
-data modify storage bs.bitwise:bit_length in set value {n:2147483647}
-assert result 31 run compute default integer bs.bitwise:bit_length
-
-data modify storage bs.bitwise:bit_length in set value {n:-1}
-assert result 32 run compute default integer bs.bitwise:bit_length
+$data modify storage bs.bitwise:bit_length in set value $(in)
+$assert result $(result) run compute default integer bs.bitwise:bit_length

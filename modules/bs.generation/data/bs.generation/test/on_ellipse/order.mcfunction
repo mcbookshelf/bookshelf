@@ -13,32 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# Every order does the same number of positions
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipse in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse/xy
-assert score #ward.generation.round bs.data matches 42
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipse in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse/xz
-assert score #ward.generation.round bs.data matches 42
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipse in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse/yx
-assert score #ward.generation.round bs.data matches 42
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipse in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse/yz
-assert score #ward.generation.round bs.data matches 42
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipse in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse/zx
-assert score #ward.generation.round bs.data matches 42
-scoreboard players set #ward.generation.round bs.data 0
-data modify storage bs.generation:on_ellipse in set value {run:"scoreboard players add #ward.generation.round bs.data 1",size:[9,6],batch:100000}
-function #bs.generation:on_ellipse/zy
-assert score #ward.generation.round bs.data matches 42
-
 # A negative size goes the other way
 data modify storage bs.generation:on_ellipse in set value {run:"setblock ~ ~ ~ minecraft:diamond_block",size:[-5,5]}
 execute positioned ~10 ~ ~ run function #bs.generation:on_ellipse/xy

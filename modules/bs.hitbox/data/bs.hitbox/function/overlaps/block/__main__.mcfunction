@@ -20,7 +20,7 @@ execute unless data storage bs.hitbox:get_block out[0] run return run function b
 execute store result score #s bs.ctx run function bs.hitbox:utils/provide_entities with storage bs.hitbox:overlaps in
 execute if score #s bs.ctx matches 0 run return fail
 
-execute at @s run summon minecraft:marker ~ ~ ~ {UUID:[I;181,0,0,180789213]}
+execute at @s run summon minecraft:marker ~ ~ ~ {UUID:uuid("B5-0-0-0-AC69FDD")}
 execute align xyz as B5-0-0-0-AC69FDD run function bs.hitbox:utils/get_relative_pos
 execute store result score #m bs.ctx run data get storage bs.hitbox:get_entity out
 execute store result score #n bs.ctx run data get storage bs.hitbox:get_block out

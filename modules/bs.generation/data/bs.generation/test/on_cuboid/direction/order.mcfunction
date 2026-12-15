@@ -1,0 +1,31 @@
+# ------------------------------------------------------------------------------------------------------------
+# Copyright (c) 2026 Gunivers
+#
+# This file is part of the Bookshelf project (https://github.com/mcbookshelf/bookshelf).
+#
+# This source code is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
+#
+# Conditions:
+# - You may use this file in compliance with the MPL v2.0
+# - Any modifications must be documented and disclosed under the same license
+#
+# For more details, refer to the MPL v2.0.
+# ------------------------------------------------------------------------------------------------------------
+
+# @cases [ \
+  {order:"xyz"}, \
+  {order:"xzy"}, \
+  {order:"yxz"}, \
+  {order:"yzx"}, \
+  {order:"zxy"}, \
+  {order:"zyx"} \
+]
+
+kill @e[tag=ward.generation.cuboid.direction]
+execute align xyz run summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.generation.cuboid.direction"]}
+scoreboard players set #ward.generation.cuboid.direction bs.data 0
+data modify storage bs.generation:on_cuboid in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
+$function #bs.generation:on_cuboid/$(order)
+assert score #ward.generation.cuboid.direction bs.data matches 60
+kill @e[tag=ward.generation.cuboid.direction]

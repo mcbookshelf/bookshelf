@@ -13,42 +13,18 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-function #bs.spline:evaluate/bezier.in {points:[[64.785, 4.705, 50.587], [-71.634, 55.195, 2.907], [-23.545, -33.873, 71.108], [38.042, -89.927, 25.889]],time:0.313}
-assert result -14330..-14326 run data get storage bs.spline:evaluate out[0] 1000
-assert result 16388..16392 run data get storage bs.spline:evaluate out[1] 1000
-assert result 32840..32844 run data get storage bs.spline:evaluate out[2] 1000
+# @cases [ \
+  {points:[[64.785,4.705,50.587],[-71.634,55.195,2.907],[-23.545,-33.873,71.108],[38.042,-89.927,25.889]],time:0.313,x:"-14330..-14326",y:"16388..16392",z:"32840..32844"}, \
+  {points:[[-27.525,56.095,-11.872],[9.349,28.978,67.016],[-63.984,-64.11,98.773],[73.549,93.367,-62.082]],time:0.469,x:"-15247..-15243",y:"7061..7065",z:"53012..53016"}, \
+  {points:[[90.175,-84.328,58.944],[-97.564,18.333,-29.886],[-48.731,37.517,-2.049],[-84.821,30.197,9.181]],time:0.558,x:"-58979..-58975",y:"19448..19452",z:"-3937..-3933"}, \
+  {points:[[94.161,-16.992,-8.139],[29.825,77.95,41.261],[87.479,79.652,-98.129],[-3.48,-45.417,18.823]],time:0.643,x:"49426..49430",y:"41585..41589",z:"-28676..-28672"}, \
+  {points:[[-65.14,53.725,22.476],[-12.9,-29.19,-9.797],[70.284,-67.485,-23.859],[-88.474,83.88,-90.663]],time:0.662,x:"121..125",y:"-10204..-10200",z:"-38262..-38258"}, \
+  {points:[[97.889,-64.463,-21.042],[7.604,-12.778,-79.174],[40.714,-14.365,40.136],[99.31,-18.692,34.775]],time:0.218,x:"55419..55423",y:"-37735..-37731",z:"-36894..-36890"}, \
+  {points:[[35.07,-64.012,8.328],[-23.277,-80.464,-24.031],[-8.646,-30.478,-20.489],[0.607,9.235,30.675]],time:0.456,x:"-6656..-6652",y:"-52349..-52345",z:"-12434..-12430"}, \
+  {points:[[-92.628,38.556,-75.102],[-73.833,15.066,-81.174],[59.332,-2.553,-51.87],[-13.502,53.496,79.353]],time:0.615,x:"-2701..-2697",y:"17647..17651",z:"-30688..-30684"} \
+]
 
-function #bs.spline:evaluate/bezier.in {points:[[-27.525, 56.095, -11.872], [9.349, 28.978, 67.016], [-63.984, -64.11, 98.773], [73.549, 93.367, -62.082]],time:0.469}
-assert result -15247..-15243 run data get storage bs.spline:evaluate out[0] 1000
-assert result 7061..7065 run data get storage bs.spline:evaluate out[1] 1000
-assert result 53012..53016 run data get storage bs.spline:evaluate out[2] 1000
-
-function #bs.spline:evaluate/bezier.in {points:[[90.175, -84.328, 58.944], [-97.564, 18.333, -29.886], [-48.731, 37.517, -2.049], [-84.821, 30.197, 9.181]],time:0.558}
-assert result -58979..-58975 run data get storage bs.spline:evaluate out[0] 1000
-assert result 19448..19452 run data get storage bs.spline:evaluate out[1] 1000
-assert result -3937..-3933 run data get storage bs.spline:evaluate out[2] 1000
-
-function #bs.spline:evaluate/bezier.in {points:[[94.161, -16.992, -8.139], [29.825, 77.95, 41.261], [87.479, 79.652, -98.129], [-3.48, -45.417, 18.823]],time:0.643}
-assert result 49426..49430 run data get storage bs.spline:evaluate out[0] 1000
-assert result 41585..41589 run data get storage bs.spline:evaluate out[1] 1000
-assert result -28676..-28672 run data get storage bs.spline:evaluate out[2] 1000
-
-function #bs.spline:evaluate/bezier.in {points:[[-65.14, 53.725, 22.476], [-12.9, -29.19, -9.797], [70.284, -67.485, -23.859], [-88.474, 83.88, -90.663]],time:0.662}
-assert result 121..125 run data get storage bs.spline:evaluate out[0] 1000
-assert result -10204..-10200 run data get storage bs.spline:evaluate out[1] 1000
-assert result -38262..-38258 run data get storage bs.spline:evaluate out[2] 1000
-
-function #bs.spline:evaluate/bezier.in {points:[[97.889, -64.463, -21.042], [7.604, -12.778, -79.174], [40.714, -14.365, 40.136], [99.31, -18.692, 34.775]],time:0.218}
-assert result 55419..55423 run data get storage bs.spline:evaluate out[0] 1000
-assert result -37735..-37731 run data get storage bs.spline:evaluate out[1] 1000
-assert result -36894..-36890 run data get storage bs.spline:evaluate out[2] 1000
-
-function #bs.spline:evaluate/bezier.in {points:[[35.07, -64.012, 8.328], [-23.277, -80.464, -24.031], [-8.646, -30.478, -20.489], [0.607, 9.235, 30.675]],time:0.456}
-assert result -6656..-6652 run data get storage bs.spline:evaluate out[0] 1000
-assert result -52349..-52345 run data get storage bs.spline:evaluate out[1] 1000
-assert result -12434..-12430 run data get storage bs.spline:evaluate out[2] 1000
-
-function #bs.spline:evaluate/bezier.in {points:[[-92.628, 38.556, -75.102], [-73.833, 15.066, -81.174], [59.332, -2.553, -51.87], [-13.502, 53.496, 79.353]],time:0.615}
-assert result -2701..-2697 run data get storage bs.spline:evaluate out[0] 1000
-assert result 17647..17651 run data get storage bs.spline:evaluate out[1] 1000
-assert result -30688..-30684 run data get storage bs.spline:evaluate out[2] 1000
+$function #bs.spline:evaluate/bezier.in {points:$(points),time:$(time)}
+$assert result $(x) run data get storage bs.spline:evaluate out[0] 1000
+$assert result $(y) run data get storage bs.spline:evaluate out[1] 1000
+$assert result $(z) run data get storage bs.spline:evaluate out[2] 1000

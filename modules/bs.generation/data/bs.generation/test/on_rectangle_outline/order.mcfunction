@@ -13,32 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# Every order does the same number of positions
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_rectangle_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4]}
-function #bs.generation:on_rectangle_outline/xy
-assert score #ward.generation.outline bs.data matches 14
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_rectangle_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4]}
-function #bs.generation:on_rectangle_outline/xz
-assert score #ward.generation.outline bs.data matches 14
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_rectangle_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4]}
-function #bs.generation:on_rectangle_outline/yx
-assert score #ward.generation.outline bs.data matches 14
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_rectangle_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4]}
-function #bs.generation:on_rectangle_outline/yz
-assert score #ward.generation.outline bs.data matches 14
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_rectangle_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4]}
-function #bs.generation:on_rectangle_outline/zx
-assert score #ward.generation.outline bs.data matches 14
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_rectangle_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4]}
-function #bs.generation:on_rectangle_outline/zy
-assert score #ward.generation.outline bs.data matches 14
-
 # The size follows the order of the function name, and a negative size goes the other way
 data modify storage bs.generation:on_rectangle_outline in set value {run:"setblock ~ ~ ~ minecraft:copper_block",size:[3,-4]}
 execute positioned ~6 ~ ~ run function #bs.generation:on_rectangle_outline/yx

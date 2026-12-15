@@ -76,7 +76,6 @@ class ModuleIndex:
             return alias
         parts = path.split("/")
         if any(part.startswith("_") for part in parts):
-            # A private file belongs to the feature or group of its folder, like a function.
             path = "/".join(part.removeprefix("_") for part in parts[:-1])
         return longest_prefix(self.features | self.groups, path)
 
@@ -129,6 +128,13 @@ class Index:
         if any(candidate.startswith(f"{prefix}/") for candidate in module.features):
             return Reason.AMBIGUOUS
         return Owner(reference.namespace, longest_prefix(module.groups, prefix))
+
+    def named(self, reference: Reference) -> bool:
+        """Whether a reference is the id of a feature, of one of its aliases, or of a group."""
+        module = self.modules.get(reference.namespace)
+        if module is None or reference.dynamic:
+            return False
+        return reference.path in {*module.features, *module.aliases, *module.groups}
 
 
 def without_weak(owners: Iterable[Owner], weak: Iterable[str]) -> set[Owner]:

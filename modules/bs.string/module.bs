@@ -1,0 +1,95 @@
+> Manipulate strings, which vanilla commands barely support.
+
+name String
+slug bookshelf-string
+version 5.0.0
+tags runtime
+authors Aure31
+
+$unlimited: int > maximum number of matches to use, all of them by default or with -1
+
+
+feature function concat > Join a list of strings into one string.
+  since 2025/01/10 1.21.4
+  input arguments
+    list: [string] > strings to join, in order
+  output storage: string > strings joined
+  output success > whether the strings are joined, false past 32768 strings
+
+feature function upper > Convert a string to uppercase.
+  since 2025/01/11 1.21.4
+  input arguments
+    str: string > string to convert
+  output storage: string > string in uppercase
+  output success > whether the string is converted, false past 32768 characters
+
+feature function lower > Convert a string to lowercase.
+  since 2025/01/11 1.21.4
+  input arguments
+    str: string > string to convert
+  output storage: string > string in lowercase
+  output success > whether the string is converted, false past 32768 characters
+
+feature function find > Find the occurrences of a substring in a string, from left to right.
+  since 2025/01/12 1.21.4
+  input arguments
+    str: string > string to search in
+    substr: string > substring to search for, occurrences that overlap included
+    count?: int > maximum number of occurrences to find, 1 by default, all of them with -1
+  output storage: [int] > index of each occurrence found, in order
+  output result: int @ 0.. > index of the first occurrence
+  output success > whether the substring is found, false when a string is empty or count is 0
+
+feature function replace > Replace the occurrences of a substring, from left to right.
+  since 2025/01/15 1.21.4
+  input arguments
+    str: string > string to replace in
+    old: string @ 1.. > substring to replace
+    new: string > substring to put in its place
+    count?: $unlimited
+  output storage: string > string after the replacements
+  output success > whether the string is replaced, false when old is empty
+
+feature function replace_range > Replace the characters between two indexes with a substring.
+  since 2025/01/25 1.21.4
+  input arguments
+    str: string > string to replace in
+    new: string > substring to put in place of the characters, empty to remove them
+    start: int > index of the first character to replace, from the end when negative
+    end: int > index after the last character to replace, from the end when negative: equal to start, it inserts the substring
+  output storage: string > string after the replacement
+  output success > whether the string is replaced, false when an index is out of the string
+
+feature function reverse > Reverse the order of the characters of a string.
+  since 2025/03/01 1.21.4
+  input arguments
+    str: string > string to reverse
+  output storage: string > string reversed
+  output success > whether the string is reversed, false past 32768 characters
+
+feature function split > Split a string at each occurrence of a separator, from left to right.
+  since 2025/01/15 1.21.4
+  input arguments
+    str: string > string to split
+    separator: string > substring that separates the parts, empty to split each character
+    count?: $unlimited
+  output storage: [string] > parts of the string, in order: an empty string gives one empty part
+
+feature function parse > Convert a string to the value it writes, such as a number or a list.
+  since 2025/01/11 1.21.4
+  input arguments
+    str: string > SNBT of the value, such as `"42"` or `"[1b,2b]"`
+  output storage: any > value of the string
+  output success > whether the string is a valid value
+
+feature function to_list > Split a string into its characters.
+  since 2025/01/15 1.21.4
+  input arguments
+    str: string > string to split
+  output storage: [string] > each character of the string, in order
+
+feature function to_string > Convert a value to its string.
+  since 2025/01/11 1.21.4
+  input arguments
+    value: any > value to convert
+  output storage: string > SNBT of the value, without quotes for a string

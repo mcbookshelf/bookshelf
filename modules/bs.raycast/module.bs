@@ -7,8 +7,8 @@ tags runtime
 authors Aksiome
 
 $run: #[command(slash="forbidden",empty="forbidden")] string
-$provider: #[id(registry="function",tags="allowed")] string
-$entities: $provider > [entity provider](hitbox.md#entity-providers) of the entities the ray hits, such as `#bs.hitbox:get_entity/sized`: without it, the ray goes through entities
+$blocks: #[id(registry="function",tags="allowed")] string > [block provider](hitbox.md#block-providers) of the blocks the ray hits, such as `#bs.hitbox:get_block/collision`: without it, the ray goes through blocks
+$entities: #[id(registry="function",tags="allowed")] string > [entity provider](hitbox.md#entity-providers) of the entities the ray hits, such as `#bs.hitbox:get_entity/sized`: without it, the ray goes through entities
 $selector: string > selector arguments the entities must match, such as `tag=my_pack.target`
 $max_distance: number @ 0..2047 > distance the ray travels at most, 16 by default
 
@@ -37,7 +37,7 @@ feature function cast > Cast a ray and check if it hits a block or an entity.
   @rotation > direction of the ray
   @dimension > dimension of the ray
   input arguments
-    blocks?: $provider > [block provider](hitbox.md#block-providers) of the blocks the ray hits, such as `#bs.hitbox:get_block/collision`: without it, the ray goes through blocks
+    blocks?: $blocks
     entities?: $entities
     selector?: $selector
     max_distance?: $max_distance
@@ -53,7 +53,7 @@ feature function pierce > Cast a ray that goes through every block and entity it
   @rotation > direction of the ray
   @dimension > dimension of the ray
   input arguments
-    blocks?: $provider
+    blocks?: $blocks
     entities?: $entities
     selector?: $selector
     max_distance?: $max_distance

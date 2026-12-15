@@ -13,9 +13,8 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard objectives add bs.data dummy [{text:"BS ",color:"dark_gray"},{text:"Data",color:"aqua"}]
-scoreboard objectives add bs.out dummy [{text:"BS ",color:"dark_gray"},{text:"Output",color:"aqua"}]
-scoreboard objectives add bs.ctx dummy [{text:"BS ",color:"dark_gray"},{text:"Ctx",color:"aqua"}]
-scoreboard objectives add bs.const dummy [{text:"BS ",color:"dark_gray"},{text:"Const",color:"aqua"}]
+forceload add -30000000 1600
+execute unless entity B5-0-0-0-1 run summon minecraft:marker -30000000 0 1600 {UUID:uuid("B5-0-0-0-1"),Tags:["bs.entity","bs.persistent","smithed.entity","smithed.strict"]}
+setblock -30000000 0 1606 minecraft:decorated_pot
 
-scoreboard players set 8 bs.const 8
+scoreboard objectives add bs.ctx dummy [{text:"BS ",color:"dark_gray"},{text:"Context",color:"aqua"}]

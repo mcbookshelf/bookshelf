@@ -22,7 +22,7 @@ The command shows each issue with its file and line. Most messages tell you how 
 *   - **Layout**
     - The module has its required files. Each function starts with the [license header](#contribute-license-header). Each file is a declared feature or a [private file](#contribute-public-and-private-files)
 *   - **References**
-    - Each Bookshelf ID in a file belongs to a known feature. No feature uses the private files of another feature
+    - Each Bookshelf ID in a file belongs to a known feature. No feature uses the functions or private files of another feature
 *   - **Changelog**
     - The [changelog](project:changelog.md) has an `Unreleased` section. It has a line for each change since the last release
 *   - **Documentation**

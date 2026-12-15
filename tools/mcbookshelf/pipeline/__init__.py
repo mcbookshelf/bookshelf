@@ -8,7 +8,7 @@ from mcbookshelf.workspace import Workspace
 
 from .artifacts import write_manifest, write_stub
 from .config import Build, bundle_config, guide_config, module_config
-from .fingerprint import fingerprint
+from .fingerprint import fingerprint, stub_fingerprint
 
 type Report = Callable[[str, str | None], None]
 
@@ -25,7 +25,9 @@ def build(
     try:
         ws = workspace.current()
         config = config_for(name, options, output=output)
-        if name in ws.modules() and (options.stub or (output and not options.zipped)):
+        if name in ws.modules() and options.stub:
+            config.meta["fingerprint"] = stub_fingerprint(ws, name)
+        elif name in ws.modules() and output and not options.zipped:
             config.meta["fingerprint"] = fingerprint(ws, name, options)
         if name in ws.guides():
             config.meta["release"] = str(local_release(ws))

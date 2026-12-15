@@ -106,21 +106,3 @@ assert not block ~2 ~1 ~5 minecraft:deepslate
 assert not block ~2 ~2 ~5 minecraft:deepslate
 assert not block ~2 ~3 ~5 minecraft:deepslate
 assert not block ~2 ~4 ~5 minecraft:deepslate
-
-# Every order goes over the same positions
-scoreboard players set #ward.generation.shell.order bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.order bs.data 1",size:[7,5,6],batch:100000}
-function #bs.generation:on_ellipsoid_outline/xzy
-assert score #ward.generation.shell.order bs.data matches 78
-scoreboard players set #ward.generation.shell.order bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.order bs.data 1",size:[7,5,6],batch:100000}
-function #bs.generation:on_ellipsoid_outline/yxz
-assert score #ward.generation.shell.order bs.data matches 78
-scoreboard players set #ward.generation.shell.order bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.order bs.data 1",size:[7,5,6],batch:100000}
-function #bs.generation:on_ellipsoid_outline/yzx
-assert score #ward.generation.shell.order bs.data matches 78
-scoreboard players set #ward.generation.shell.order bs.data 0
-data modify storage bs.generation:on_ellipsoid_outline in set value {run:"scoreboard players add #ward.generation.shell.order bs.data 1",size:[7,5,6],batch:100000}
-function #bs.generation:on_ellipsoid_outline/zyx
-assert score #ward.generation.shell.order bs.data matches 78

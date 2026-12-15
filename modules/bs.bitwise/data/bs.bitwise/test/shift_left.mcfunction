@@ -13,23 +13,15 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs.bitwise:shift_left in set value {n:5,by:3}
-assert result 40 run compute default integer bs.bitwise:shift_left
+# @cases [ \
+  {in:{n:5,by:3},result:40}, \
+  {in:{n:-8,by:2},result:-32}, \
+  {in:{n:1,by:0},result:1}, \
+  {in:{n:2147483647,by:1},result:-2}, \
+  {in:{n:-2147483648,by:1},result:0}, \
+  {in:{n:1,by:30},result:1073741824}, \
+  {in:{n:3,by:31},result:-2147483648} \
+]
 
-data modify storage bs.bitwise:shift_left in set value {n:-8,by:2}
-assert result -32 run compute default integer bs.bitwise:shift_left
-
-data modify storage bs.bitwise:shift_left in set value {n:1,by:0}
-assert result 1 run compute default integer bs.bitwise:shift_left
-
-data modify storage bs.bitwise:shift_left in set value {n:2147483647,by:1}
-assert result -2 run compute default integer bs.bitwise:shift_left
-
-data modify storage bs.bitwise:shift_left in set value {n:-2147483648,by:1}
-assert result 0 run compute default integer bs.bitwise:shift_left
-
-data modify storage bs.bitwise:shift_left in set value {n:1,by:30}
-assert result 1073741824 run compute default integer bs.bitwise:shift_left
-
-data modify storage bs.bitwise:shift_left in set value {n:3,by:31}
-assert result -2147483648 run compute default integer bs.bitwise:shift_left
+$data modify storage bs.bitwise:shift_left in set value $(in)
+$assert result $(result) run compute default integer bs.bitwise:shift_left

@@ -54,11 +54,12 @@ class Location:
 
 @dataclass(frozen=True, slots=True)
 class Occurrence:
-    """One reference found in a file, and what it resolved to."""
+    """One reference found in a file, what it resolved to, and whether it names a feature."""
 
     path: str
     reference: Reference
     resolution: Resolution
+    named: bool = False
 
     @property
     def reason(self) -> str:
@@ -94,7 +95,7 @@ class Ownership:
             for owner, occurrences in self.references.items()
             for occurrence in occurrences
             if isinstance(target := occurrence.resolution, Owner)
-            and _private(occurrence.reference, entries=target.module == self.module.id)
+            and _private(occurrence, entries=target.module == self.module.id)
             and target not in {owner, self.shared, *self.parents(owner), *self.called(owner)}
         ]
 
@@ -177,8 +178,8 @@ def analyze(ws: Workspace, name: str, files: Iterable[FileText] | None = None) -
         if text is None or location.hook:
             continue
         for reference in scan(text):
-            resolution = known.resolve(reference)
-            occurrences[owner].append(Occurrence(path, reference, resolution))
+            resolution, named = known.resolve(reference), known.named(reference)
+            occurrences[owner].append(Occurrence(path, reference, resolution, named))
     files_by_owner = {owner: sorted(paths) for owner, paths in owned.items()}
     return Ownership(module, files_by_owner, dict(occurrences))
 
@@ -233,12 +234,12 @@ def locate(path: str, features: Collection[str] = ()) -> Location:
     return Location(resource, tuple(rest), feature)
 
 
-def _private(reference: Reference, *, entries: bool) -> bool:
-    """Whether a reference reaches a private file: entries of features are public in `entries`."""
-    *folders, name = reference.static.split("/")
+def _private(occurrence: Occurrence, *, entries: bool) -> bool:
+    """Whether a reference reaches a private file: any but a feature, or its entry in `entries`."""
+    *folders, name = occurrence.reference.static.split("/")
     if entries and name in ENTRIES:
         return any(part.startswith(constants.PRIVATE_PREFIX) for part in folders)
-    return any(part.startswith(constants.PRIVATE_PREFIX) for part in (*folders, name))
+    return not occurrence.named
 
 
 def pack_files(ctx: Context, name: str) -> Iterator[FileText]:

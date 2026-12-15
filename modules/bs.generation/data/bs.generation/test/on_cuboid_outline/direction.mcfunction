@@ -13,31 +13,19 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# On every order, a negative size on each axis stays in the cube that ends at the origin
+# @cases [ \
+  {order:"xyz"}, \
+  {order:"xzy"}, \
+  {order:"yxz"}, \
+  {order:"yzx"}, \
+  {order:"zxy"}, \
+  {order:"zyx"} \
+]
+
 kill @e[tag=ward.generation.cuboid_outline.direction]
 execute align xyz run summon minecraft:marker ~.5 ~.5 ~.5 {Tags:["ward.generation.cuboid_outline.direction"]}
 scoreboard players set #ward.generation.cuboid_outline.direction bs.data 0
 data modify storage bs.generation:on_cuboid_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid_outline.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.cuboid_outline.direction bs.data matches 54
-scoreboard players set #ward.generation.cuboid_outline.direction bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid_outline.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_cuboid_outline/xzy
-assert score #ward.generation.cuboid_outline.direction bs.data matches 54
-scoreboard players set #ward.generation.cuboid_outline.direction bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid_outline.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_cuboid_outline/yxz
-assert score #ward.generation.cuboid_outline.direction bs.data matches 54
-scoreboard players set #ward.generation.cuboid_outline.direction bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid_outline.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_cuboid_outline/yzx
-assert score #ward.generation.cuboid_outline.direction bs.data matches 54
-scoreboard players set #ward.generation.cuboid_outline.direction bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid_outline.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_cuboid_outline/zxy
-assert score #ward.generation.cuboid_outline.direction bs.data matches 54
-scoreboard players set #ward.generation.cuboid_outline.direction bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"execute if entity @e[type=minecraft:marker,tag=ward.generation.cuboid_outline.direction,dx=4,dy=4,dz=4] run scoreboard players add #ward.generation.cuboid_outline.direction bs.data 1",size:[-5,-4,-3],batch:1000000}
-function #bs.generation:on_cuboid_outline/zyx
+$function #bs.generation:on_cuboid_outline/$(order)
 assert score #ward.generation.cuboid_outline.direction bs.data matches 54
 kill @e[tag=ward.generation.cuboid_outline.direction]

@@ -13,25 +13,9 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-$data modify storage bs.id:get_uuid out set from storage bs.id: uuids."$(uuid)"
+$data modify storage bs.id:get_uuid out set from storage bs.id: uuids."$(UUID)"
 execute if data storage bs.id:get_uuid out run return 1
-data modify storage bs.id: bytes.b0 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[0]"},right:16777216},right:256}
-data modify storage bs.id: bytes.b1 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[0]"},right:65536},right:256}
-data modify storage bs.id: bytes.b2 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[0]"},right:256},right:256}
-data modify storage bs.id: bytes.b3 set compute default integer {type:"floor_mod",left:{type:"storage",storage:"bs.id:",path:"uuid[0]"},right:256}
-data modify storage bs.id: bytes.b4 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[1]"},right:16777216},right:256}
-data modify storage bs.id: bytes.b5 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[1]"},right:65536},right:256}
-data modify storage bs.id: bytes.b6 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[1]"},right:256},right:256}
-data modify storage bs.id: bytes.b7 set compute default integer {type:"floor_mod",left:{type:"storage",storage:"bs.id:",path:"uuid[1]"},right:256}
-data modify storage bs.id: bytes.b8 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[2]"},right:16777216},right:256}
-data modify storage bs.id: bytes.b9 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[2]"},right:65536},right:256}
-data modify storage bs.id: bytes.b10 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[2]"},right:256},right:256}
-data modify storage bs.id: bytes.b11 set compute default integer {type:"floor_mod",left:{type:"storage",storage:"bs.id:",path:"uuid[2]"},right:256}
-data modify storage bs.id: bytes.b12 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[3]"},right:16777216},right:256}
-data modify storage bs.id: bytes.b13 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[3]"},right:65536},right:256}
-data modify storage bs.id: bytes.b14 set compute default integer {type:"floor_mod",left:{type:"floor_div",left:{type:"storage",storage:"bs.id:",path:"uuid[3]"},right:256},right:256}
-data modify storage bs.id: bytes.b15 set compute default integer {type:"floor_mod",left:{type:"storage",storage:"bs.id:",path:"uuid[3]"},right:256}
-function bs.id:get_uuid/hex with storage bs.id: bytes
-function bs.id:get_uuid/join with storage bs.id: chars
-$data modify storage bs.id: uuids."$(uuid)" set from storage bs.id:get_uuid out
+data modify entity B5-0-0-0-2 {} merge from storage bs.id: display
+data modify storage bs.id:get_uuid out set from entity B5-0-0-0-2 text.insertion
+$data modify storage bs.id: uuids."$(UUID)" set from storage bs.id:get_uuid out
 return 1

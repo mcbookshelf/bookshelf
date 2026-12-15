@@ -13,10 +13,10 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-scoreboard objectives remove bs.data
-scoreboard objectives remove bs.out
-scoreboard objectives remove bs.ctx
-scoreboard objectives remove bs.const
+kill B5-0-0-0-1
+setblock -30000000 0 1606 minecraft:air
+forceload remove -30000000 1600
 
-data remove storage bs:in string
-data remove storage bs:data string
+scoreboard objectives remove bs.ctx
+
+data remove storage bs.string: _

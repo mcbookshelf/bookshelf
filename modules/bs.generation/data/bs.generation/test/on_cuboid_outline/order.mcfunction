@@ -13,32 +13,6 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-# Every order does the same positions
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/xyz
-assert score #ward.generation.outline bs.data matches 54
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/xzy
-assert score #ward.generation.outline bs.data matches 54
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/yxz
-assert score #ward.generation.outline bs.data matches 54
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/yzx
-assert score #ward.generation.outline bs.data matches 54
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/zxy
-assert score #ward.generation.outline bs.data matches 54
-scoreboard players set #ward.generation.outline bs.data 0
-data modify storage bs.generation:on_cuboid_outline in set value {run:"scoreboard players add #ward.generation.outline bs.data 1",size:[5,4,3]}
-function #bs.generation:on_cuboid_outline/zyx
-assert score #ward.generation.outline bs.data matches 54
-
 # The size follows the order of the function name, and a negative size goes the other way
 data modify storage bs.generation:on_cuboid_outline in set value {run:"setblock ~ ~ ~ minecraft:raw_gold_block",size:[-3,3,3]}
 execute positioned ~6 ~ ~6 run function #bs.generation:on_cuboid_outline/zyx

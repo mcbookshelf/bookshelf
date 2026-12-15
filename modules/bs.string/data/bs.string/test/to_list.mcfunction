@@ -13,6 +13,15 @@
 # For more details, refer to the MPL v2.0.
 # ------------------------------------------------------------------------------------------------------------
 
-data modify storage bs:in string.to_list.str set value "le mot"
-function #bs.string:to_list
-assert data storage bs:out string{to_list:["l","e"," ","m","o","t"]}
+# @cases [ \
+  {in:{str:"le mot"},expect:{out:["l","e"," ","m","o","t"]}}, \
+  {in:{str:"é★Ｗ"},expect:{out:["é","★","Ｗ"]}}, \
+  {in:{str:"a"},expect:{out:["a"]}}, \
+  {in:{str:""},expect:{out:[]}}, \
+  {in:{str:'a"\'\\'},expect:{out:["a",'"',"'","\\"]}} \
+]
+
+$data modify storage bs.string:to_list in set value $(in)
+assert run function #bs.string:to_list
+$assert data storage bs.string:to_list $(expect)
+$assert data storage bs.string:to_list {in:$(in)}
