@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- ⚠️ `#bs.time:get` writes the time to the storage `bs.time:get out` as `{hours:<int>,minutes:<int>,seconds:<int>}`, instead of the `$time.hours`, `$time.minutes` and `$time.seconds` scores of `bs.out`
-- ✨ `#bs.time:get` fails when the time can't be read yet, such as in the tick the module loads
+- ⚠️ `#bs.time:get` writes the time to the storage `bs.time:get out` as `{hours:<int>,minutes:<int>,seconds:<int>}`, instead of the `$time.hours`, `$time.minutes` and `$time.seconds` scores of `bs.out` ([#627](https://github.com/mcbookshelf/bookshelf/pull/627))
+- ✨ `#bs.time:get` fails when the time can't be read yet, such as in the tick the module loads ([#627](https://github.com/mcbookshelf/bookshelf/pull/627))
 
 ## `v4.3.0`
 
